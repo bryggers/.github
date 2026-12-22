@@ -1,4 +1,4 @@
-### Moin
+### godmorgen
 
 <img src="grafik/symbol-bryggers.svg" width="80" align="right" alt="">
 
