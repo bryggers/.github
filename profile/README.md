@@ -2,7 +2,7 @@
 
 <img src="grafik/symbol-bryggers.svg" width="80" align="right" alt="">
 
-*Bryggers* ist Dänisch und heißt Hauswirtschaftsraum. Hier liegen die Apps, die sich bei uns zu Hause um Wartung und Alarme kümmern.
+*Bryggers* ist Dänisch und heißt Hauswirtschaftsraum. Hier kümmern sich Pleje und Vink um Wartung und Alarme. Mit Hus schalten wir das Licht und sehen, welche Türen noch offen stehen.
 Einkauf, Vorrat und Essen macht [Styr](https://github.com/sty-re). Das hat seine eigene Org, gehört aber dazu.<br clear="right">
 
 <h2 align="center">Vier Apps, ein Haus</h2>
@@ -32,7 +32,7 @@ Auf iPhone und iPad liegen sie als Web-App auf dem Home-Bildschirm.
 
 ### Wie sie zusammenarbeiten
 
-Drei Beispiele aus dem Alltag.
+Vier Beispiele aus dem Alltag.
 
 #### Eine Batterie wird leer
 
@@ -51,6 +51,10 @@ Danach springt der Zähler zurück. Pleje merkt das, hakt die Aufgabe ab und zie
 
 Der Außenwasserhahn muss zu, bevor es friert. Pleje liest die Wettervorhersage aus Home Assistant und zieht die Aufgabe vor, sobald in den nächsten Tagen Frost angesagt ist.
 Die Pyrolyse im Backofen macht es umgekehrt. Sie wartet auf einen sonnigen Tag, weil dann genug Strom vom Dach kommt.
+
+#### Die Spülmaschinentabs gehen zur Neige
+
+Nach jedem Spülgang zählt Pleje einen Tab weniger. Den Zähler liefert Home Assistant. Sind nur noch fünf Tabs da, erinnert Pleje ans Nachkaufen. Ab wie vielen, legt man selbst fest. Ein Tipp in Pleje setzt die Tabs in Styr auf die Einkaufsliste.
 
 #### Und sonst
 
@@ -71,12 +75,12 @@ Styr, Pleje und Vink laufen auch allein. Zum Verbinden trägt man Adresse und Sc
 
 ### Was man braucht
 
-Pflicht ist nur Docker. Der Rest kommt dazu, wenn er schon da ist.
+Für Styr, Pleje und Vink reicht Docker. Hus braucht außerdem Home Assistant.
 
 | Vorhanden | Dann geht |
 |---|---|
 | nur Docker | Styr, Pleje und Vink |
-| Home Assistant | Pleje mit Zählern, Batterien und Wetter, Vink mit Alarmen aus dem Haus |
+| Home Assistant | Pleje mit Zählern, Batterien und Wetter, Vink mit Alarmen aus dem Haus, Hus zum Schalten |
 | Alertmanager | Vink mit allen Alarmen aus dem Monitoring |
 
 Nicht nötig, aber sinnvoll:
@@ -95,10 +99,10 @@ Fehler und Wünsche gern als Issue im jeweiligen Repo. Alles steht unter der AGP
   <source media="(max-width: 1011px) and (prefers-color-scheme: dark)" srcset="grafik/hus-dunkel.png" width="620">
   <source media="(max-width: 1011px)" srcset="grafik/hus-hell.png" width="620">
   <source media="(prefers-color-scheme: dark)" srcset="grafik/hus-dunkel.png" width="340">
-  <img src="grafik/hus-hell.png" width="340" align="right" alt="Ein Haus als Bild, mit Dachboden, zwei Etagen, Garage und Garten. Zimmer mit Licht sind gelb, offene Fenster und Türen tragen ein Zeichen.">
+  <img src="grafik/hus-hell.png" width="340" align="right" alt="Blick ins Haus mit Möbeln und Rollläden. In Küche, Flur und Wohnzimmer brennt Licht. Terrassentür und Garagentor stehen offen.">
 </picture>
 
-Hus zeigt das Haus als Bild. Wo Licht brennt, leuchtet das Zimmer, und was offen steht, trägt ein Zeichen. Geschaltet wird über Home Assistant.
+In Hus schaut man ins Haus wie in eine Puppenstube. Im Wohnzimmer brennt noch Licht, die Rollläden sind zum Teil unten und die Terrassentür steht offen. Ein Tipp aufs Zimmer zeigt die Schalter für Licht und Rollläden.
 
 Abends reicht ein Tipp auf „Ins Bett gehen“. Home Assistant macht das Garagentor zu, schließt ab und löscht unten das Licht. Hus prüft hinterher, ob das alles geklappt hat.
 
