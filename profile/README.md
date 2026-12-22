@@ -82,6 +82,6 @@ Klap steht daneben, weil es bisher nur mit Home Assistant spricht. Darüber schr
 Wie man sie installiert, steht im Repo der jeweiligen App. Für Home Assistant hat jede eine Integration: [Styr](https://github.com/sty-re/styr-homeassistant), [Pleje](https://github.com/bryggers/pleje-homeassistant), [Vink](https://github.com/bryggers/vink-homeassistant) und [Klap](https://github.com/bryggers/klap-homeassistant).
 
 Fertige Produkte sind das nicht. Wir benutzen sie, und vielleicht kann jemand etwas davon gebrauchen.
-Fehler und Wünsche gern als Issue im jeweiligen Repo. Die Apps und Integrationen stehen unter der AGPL-3.0, nur [klap-homeassistant](https://github.com/bryggers/klap-homeassistant) unter MIT.
+Fehler und Wünsche gern als Issue im jeweiligen Repo. Alles steht unter der AGPL-3.0.
 
 <p align="center"><sub><a href="https://www.marienfeldt.net">marienfeldt.net</a> · gebaut mit Claude Code</sub></p>
