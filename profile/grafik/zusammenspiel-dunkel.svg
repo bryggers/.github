@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 536" width="880" height="536" font-family="-apple-system,BlinkMacSystemFont,&quot;Segoe UI&quot;,Helvetica,Arial,sans-serif" role="img" aria-label="Wie Styr, Pleje, Vink und Klap mit Home Assistant zusammenarbeiten">
+<defs>
+<marker id="p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#7d8590"/></marker>
+<marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#d29922"/></marker>
+</defs>
+<rect x="24" y="158" width="632" height="176" rx="18" fill="#151b23" stroke="#3d444d"/>
+<rect x="24" y="20" width="832" height="62" rx="14" fill="#151b23" stroke="#3d444d"/>
+<text x="440.0" y="47" text-anchor="middle" font-size="16" font-weight="600" fill="#f0f6fc">Home Assistant</text>
+<text x="440.0" y="66" text-anchor="middle" font-size="13" fill="#9198a1">Geräte, Zähler, Batterien, Wetter</text>
+<rect x="240" y="398" width="416" height="62" rx="14" fill="#151b23" stroke="#3d444d"/>
+<text x="448.0" y="425" text-anchor="middle" font-size="16" font-weight="600" fill="#f0f6fc">VictoriaMetrics oder Prometheus</text>
+<text x="448.0" y="444" text-anchor="middle" font-size="13" fill="#9198a1">mit vmalert oder Alertmanager</text>
+<path d="M130,85 L130,189" fill="none" stroke="#7d8590" stroke-width="1.75" marker-start="url(#p)" marker-end="url(#p)"/>
+<path d="M340,85 L340,189" fill="none" stroke="#7d8590" stroke-width="1.75" marker-start="url(#p)" marker-end="url(#p)"/>
+<path d="M550,85 L550,189" fill="none" stroke="#7d8590" stroke-width="1.75" marker-end="url(#p)"/>
+<path d="M760,189 L760,85" fill="none" stroke="#7d8590" stroke-width="1.75" marker-end="url(#p)"/>
+<path d="M172,230 L298,230" fill="none" stroke="#7d8590" stroke-width="1.75" marker-start="url(#p)" marker-end="url(#p)"/>
+<path d="M382,230 L508,230" fill="none" stroke="#7d8590" stroke-width="1.75" marker-end="url(#p)"/>
+<path d="M340,318 L340,395" fill="none" stroke="#7d8590" stroke-width="1.75" marker-end="url(#p)"/>
+<path d="M550,395 L550,318" fill="none" stroke="#7d8590" stroke-width="1.75" marker-end="url(#p)"/>
+<path d="M620,334 C620,382 760,382 760,320" fill="none" stroke="#d29922" stroke-width="1.75" stroke-dasharray="5 5" marker-end="url(#g)"/>
+<rect x="62.6" y="108" width="134.8" height="24" rx="12" fill="#0d1117" stroke="#3d444d"/>
+<text x="130" y="124.5" text-anchor="middle" font-size="13" fill="#9198a1">Liste, Essensplan</text>
+<rect x="272.6" y="108" width="134.8" height="24" rx="12" fill="#0d1117" stroke="#3d444d"/>
+<text x="340" y="124.5" text-anchor="middle" font-size="13" fill="#9198a1">Zähler, Batterien</text>
+<rect x="519.8" y="108" width="60.5" height="24" rx="12" fill="#0d1117" stroke="#3d444d"/>
+<text x="550" y="124.5" text-anchor="middle" font-size="13" fill="#9198a1">Alarme</text>
+<rect x="733.1" y="108" width="53.8" height="24" rx="12" fill="#0d1117" stroke="#3d444d"/>
+<text x="760" y="124.5" text-anchor="middle" font-size="13" fill="#9198a1">Tafel</text>
+<rect x="194.6" y="196" width="80.8" height="24" rx="12" fill="#0d1117" stroke="#3d444d"/>
+<text x="235.0" y="212.5" text-anchor="middle" font-size="13" fill="#9198a1">Batterien</text>
+<rect x="394.5" y="196" width="101.0" height="24" rx="12" fill="#0d1117" stroke="#3d444d"/>
+<text x="445.0" y="212.5" text-anchor="middle" font-size="13" fill="#9198a1">Überfälliges</text>
+<rect x="299.6" y="354" width="80.8" height="24" rx="12" fill="#0d1117" stroke="#3d444d"/>
+<text x="340" y="370.5" text-anchor="middle" font-size="13" fill="#9198a1">Messwerte</text>
+<rect x="519.8" y="354" width="60.5" height="24" rx="12" fill="#0d1117" stroke="#3d444d"/>
+<text x="550" y="370.5" text-anchor="middle" font-size="13" fill="#9198a1">Alarme</text>
+<rect x="633.5" y="360" width="209.0" height="24" rx="12" fill="#0d1117" stroke="#3d444d"/>
+<text x="738" y="376.5" text-anchor="middle" font-size="13" fill="#d29922">geplant: Alarme, Küchentimer</text>
+<image href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIiB3aWR0aD0iMTI4IiBoZWlnaHQ9IjEyOCI+CjxkZWZzPjxjbGlwUGF0aCBpZD0iciI+PHJlY3Qgd2lkdGg9IjEwMCIgaGVpZ2h0PSIxMDAiIHJ4PSIyMi41Ii8+PC9jbGlwUGF0aD48L2RlZnM+CjxnIGNsaXAtcGF0aD0idXJsKCNyKSI+PHN2ZyB2aWV3Qm94PSIwIDAgMTAwIDEwMCIgd2lkdGg9IjEwMCIgaGVpZ2h0PSIxMDAiPgogIAogIDxyZWN0IHdpZHRoPSIxMDAiIGhlaWdodD0iMTAwIiBmaWxsPSIjMGI2Mjc0Ii8+CiAgPHJlY3QgeD0iMzEiIHk9IjE1IiB3aWR0aD0iMzgiIGhlaWdodD0iMTIiIHJ4PSI0IiBmaWxsPSIjZjNlYWQ4Ii8+CiAgPHJlY3QgeD0iMjMiIHk9IjMxIiB3aWR0aD0iNTQiIGhlaWdodD0iNTUiIHJ4PSIxNCIgZmlsbD0iI2YzZWFkOCIvPgogIDxwb2x5bGluZSBwb2ludHM9IjM2LDU5IDQ2LDY5IDY0LDQ5IiBmaWxsPSJub25lIiBzdHJva2U9IiMwYjYyNzQiIHN0cm9rZS13aWR0aD0iOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+Cjwvc3ZnPjwvZz4KPC9zdmc+Cg==" x="94" y="194" width="72" height="72"/>
+<rect x="94.5" y="194.5" width="71" height="71" rx="16.2" fill="none" stroke="#3d444d"/>
+<text x="130" y="288" text-anchor="middle" font-size="15" font-weight="600" fill="#f0f6fc">Styr</text>
+<text x="130" y="307" text-anchor="middle" font-size="13" fill="#9198a1">Einkauf, Vorrat, Essen</text>
+<image href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIiB3aWR0aD0iMTI4IiBoZWlnaHQ9IjEyOCI+CjxkZWZzPjxjbGlwUGF0aCBpZD0iciI+PHJlY3Qgd2lkdGg9IjEwMCIgaGVpZ2h0PSIxMDAiIHJ4PSIyMi41Ii8+PC9jbGlwUGF0aD48L2RlZnM+CjxnIGNsaXAtcGF0aD0idXJsKCNyKSI+PHN2ZyB2aWV3Qm94PSIwIDAgMTAwIDEwMCIgd2lkdGg9IjEwMCIgaGVpZ2h0PSIxMDAiPgoKPHJlY3Qgd2lkdGg9IjEwMCIgaGVpZ2h0PSIxMDAiIGZpbGw9IiM2RTNCN0UiLz4KPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNTAgNTIpIHNjYWxlKDAuNzYpIHRyYW5zbGF0ZSgtNTAuMyAtNTcpIj4KCTxwYXRoIGQ9Ik0zMyA2MSBMMTIgMzgiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSI3IiBzdHJva2UtbGluZWNhcD0icm91bmQiIGZpbGw9Im5vbmUiLz4KCTxwYXRoIGQ9Ik0xMiA0NiBDMTUuMiA1MC4yIDE2LjYgNTIuNiAxNi42IDU0LjggQTQuNiA0LjYgMCAwIDEgNy40IDU0LjggQzcuNCA1Mi42IDguOCA1MC4yIDEyIDQ2WiIgZmlsbD0iI2ZmZiIvPgoJPHBvbHlnb24gcG9pbnRzPSIzNiw1NCA3Miw1NCA2MywzOCA0NSwzOCIgZmlsbD0iI2ZmZiIvPgoJPHJlY3QgeD0iNDgiIHk9IjI3IiB3aWR0aD0iMTIiIGhlaWdodD0iMTMiIHJ4PSIyLjUiIGZpbGw9IiNmZmYiLz4KCTxyZWN0IHg9IjI5IiB5PSI1MiIgd2lkdGg9IjUwIiBoZWlnaHQ9IjM1IiByeD0iOCIgZmlsbD0iI2ZmZiIvPgoJPHBhdGggZD0iTTc5IDU5IGgzIGE4IDggMCAwIDEgOCA4IHY1IGE4IDggMCAwIDEgLTggOCBoLTMiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSI2LjUiIGZpbGw9Im5vbmUiLz4KPC9nPgo8L3N2Zz48L2c+Cjwvc3ZnPgo=" x="304" y="194" width="72" height="72"/>
+<rect x="304.5" y="194.5" width="71" height="71" rx="16.2" fill="none" stroke="#3d444d"/>
+<text x="340" y="288" text-anchor="middle" font-size="15" font-weight="600" fill="#f0f6fc">Pleje</text>
+<text x="340" y="307" text-anchor="middle" font-size="13" fill="#9198a1">Was im Haus dran ist</text>
+<image href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIiB3aWR0aD0iMTI4IiBoZWlnaHQ9IjEyOCI+CjxkZWZzPjxjbGlwUGF0aCBpZD0iciI+PHJlY3Qgd2lkdGg9IjEwMCIgaGVpZ2h0PSIxMDAiIHJ4PSIyMi41Ii8+PC9jbGlwUGF0aD48L2RlZnM+CjxnIGNsaXAtcGF0aD0idXJsKCNyKSI+PHN2ZyB2aWV3Qm94PSIwIDAgNTEyIDUxMiIgd2lkdGg9IjEwMCIgaGVpZ2h0PSIxMDAiPgo8ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB5MT0iMCIgeDI9IjAiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNlMDM5MmIiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNhMzE3MGYiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz4KPHJlY3Qgd2lkdGg9IjUxMiIgaGVpZ2h0PSI1MTIiIGZpbGw9InVybCgjZykiLz4KPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjU2IDI2Mikgc2NhbGUoNS42KSB0cmFuc2xhdGUoLTI4IC0yOCkiIGZpbGw9IiNmZmYiPjxwYXRoIGQ9Ik05LjQzIDQzLjI1TDQ2LjU3IDQzLjI1QzQ4LjggNDMuMjUgNTAuMTEgNDIuMSA1MC4xMSA0MC40MUM1MC4xMSAzOC4wNyA0Ny43NSAzNS45NiA0NS43MSAzMy44N0M0NC4xNiAzMi4yNSA0My43NCAyOC45MyA0My41NyAyNi4yM0M0My4zOSAxNy4yMyA0MS4wMiAxMS4wMiAzNC43NiA4Ljc3QzMzLjg5IDUuNzIgMzEuNDYgMy4yOSAyOC4wMSAzLjI5QzI0LjU0IDMuMjkgMjIuMTMgNS43MiAyMS4yNCA4Ljc3QzE1IDExLjAyIDEyLjYxIDE3LjIzIDEyLjQ1IDI2LjIzQzEyLjI2IDI4LjkzIDExLjg2IDMyLjI1IDEwLjI5IDMzLjg3QzguMjggMzUuOTYgNS44OSAzOC4wNyA1Ljg5IDQwLjQxQzUuODkgNDIuMSA3LjIyIDQzLjI1IDkuNDMgNDMuMjVaTTIwLjg2IDQ2LjQzQzIxLjE0IDQ5Ljg2IDI0LjAzIDUyLjcxIDI4LjAxIDUyLjcxQzMxLjk3IDUyLjcxIDM0Ljg2IDQ5Ljg2IDM1LjE2IDQ2LjQzWiIvPjwvZz4KPC9zdmc+PC9nPgo8L3N2Zz4K" x="514" y="194" width="72" height="72"/>
+<rect x="514.5" y="194.5" width="71" height="71" rx="16.2" fill="none" stroke="#3d444d"/>
+<text x="550" y="288" text-anchor="middle" font-size="15" font-weight="600" fill="#f0f6fc">Vink</text>
+<text x="550" y="307" text-anchor="middle" font-size="13" fill="#9198a1">Alarm</text>
+<image href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIiB3aWR0aD0iMTI4IiBoZWlnaHQ9IjEyOCI+CjxkZWZzPjxjbGlwUGF0aCBpZD0iciI+PHJlY3Qgd2lkdGg9IjEwMCIgaGVpZ2h0PSIxMDAiIHJ4PSIyMi41Ii8+PC9jbGlwUGF0aD48L2RlZnM+CjxnIGNsaXAtcGF0aD0idXJsKCNyKSI+PHN2ZyB2aWV3Qm94PSIwIDAgMTAwIDEwMCIgd2lkdGg9IjEwMCIgaGVpZ2h0PSIxMDAiPjxyZWN0IHdpZHRoPSIxMDAiIGhlaWdodD0iMTAwIiBmaWxsPSIjMTExMTEzIi8+PHBvbHlnb24gcG9pbnRzPSIxOC44MiwxNC40OCAzMS44NSwxNC40OCAzNi4xOSwxOC44MiAzNi4xOSwzMS44NSAzMS44NSwzNi4xOSAxOC44MiwzNi4xOSAxNC40OCwzMS44NSAxNC40OCwxOC44MiIgZmlsbD0iI2NmZTgzYSIvPjxwb2x5Z29uIHBvaW50cz0iNDMuNDksMTQuNDggNTYuNTEsMTQuNDggNjAuODUsMTguODIgNjAuODUsMzEuODUgNTYuNTEsMzYuMTkgNDMuNDksMzYuMTkgMzkuMTUsMzEuODUgMzkuMTUsMTguODIiIGZpbGw9IiMyYjJiMmYiLz48cG9seWdvbiBwb2ludHM9IjY4LjE1LDE0LjQ4IDgxLjE4LDE0LjQ4IDg1LjUyLDE4LjgyIDg1LjUyLDMxLjg1IDgxLjE4LDM2LjE5IDY4LjE1LDM2LjE5IDYzLjgxLDMxLjg1IDYzLjgxLDE4LjgyIiBmaWxsPSIjMmIyYjJmIi8+PHBvbHlnb24gcG9pbnRzPSIxOC44MiwzOS4xNSAzMS44NSwzOS4xNSAzNi4xOSw0My40OSAzNi4xOSw1Ni41MSAzMS44NSw2MC44NSAxOC44Miw2MC44NSAxNC40OCw1Ni41MSAxNC40OCw0My40OSIgZmlsbD0iI2NmZTgzYSIvPjxwb2x5Z29uIHBvaW50cz0iNDMuNDksMzkuMTUgNTYuNTEsMzkuMTUgNjAuODUsNDMuNDkgNjAuODUsNTYuNTEgNTYuNTEsNjAuODUgNDMuNDksNjAuODUgMzkuMTUsNTYuNTEgMzkuMTUsNDMuNDkiIGZpbGw9IiNjZmU4M2EiLz48cG9seWdvbiBwb2ludHM9IjY4LjE1LDM5LjE1IDgxLjE4LDM5LjE1IDg1LjUyLDQzLjQ5IDg1LjUyLDU2LjUxIDgxLjE4LDYwLjg1IDY4LjE1LDYwLjg1IDYzLjgxLDU2LjUxIDYzLjgxLDQzLjQ5IiBmaWxsPSIjMmIyYjJmIi8+PHBvbHlnb24gcG9pbnRzPSIxOC44Miw2My44MSAzMS44NSw2My44MSAzNi4xOSw2OC4xNSAzNi4xOSw4MS4xOCAzMS44NSw4NS41MiAxOC44Miw4NS41MiAxNC40OCw4MS4xOCAxNC40OCw2OC4xNSIgZmlsbD0iI2NmZTgzYSIvPjxwb2x5Z29uIHBvaW50cz0iNDMuNDksNjMuODEgNTYuNTEsNjMuODEgNjAuODUsNjguMTUgNjAuODUsODEuMTggNTYuNTEsODUuNTIgNDMuNDksODUuNTIgMzkuMTUsODEuMTggMzkuMTUsNjguMTUiIGZpbGw9IiNjZmU4M2EiLz48cG9seWdvbiBwb2ludHM9IjY4LjE1LDYzLjgxIDgxLjE4LDYzLjgxIDg1LjUyLDY4LjE1IDg1LjUyLDgxLjE4IDgxLjE4LDg1LjUyIDY4LjE1LDg1LjUyIDYzLjgxLDgxLjE4IDYzLjgxLDY4LjE1IiBmaWxsPSIjY2ZlODNhIi8+PC9zdmc+PC9nPgo8L3N2Zz4K" x="724" y="194" width="72" height="72"/>
+<rect x="724.5" y="194.5" width="71" height="71" rx="16.2" fill="none" stroke="#3d444d"/>
+<text x="760" y="288" text-anchor="middle" font-size="15" font-weight="600" fill="#f0f6fc">Klap</text>
+<text x="760" y="307" text-anchor="middle" font-size="13" fill="#9198a1">Zeug aufs Flipdot</text>
+<rect x="24" y="482" width="832" height="42" rx="12" fill="#151b23" stroke="#3d444d"/>
+<text x="440.0" y="508" text-anchor="middle" font-size="13.5" fill="#9198a1"><tspan font-weight="600" fill="#f0f6fc">Ein Gerüst für alle</tspan>  SvelteKit · OpenID Connect · Metriken · App auf dem Home-Bildschirm</text>
+</svg>
