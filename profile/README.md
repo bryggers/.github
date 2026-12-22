@@ -73,6 +73,11 @@ Pflicht ist nur Docker. Der Rest kommt dazu, wenn er schon da ist.
 | Home Assistant | Pleje mit Zählern, Batterien und Wetter, Vink mit Alarmen aus dem Haus |
 | Alertmanager | Vink mit allen Alarmen aus dem Monitoring |
 
+Nicht nötig, aber sinnvoll:
+
+- Home Assistant kann seine Messwerte auch nach VictoriaMetrics schreiben. Das macht die Integration [InfluxDB](https://www.home-assistant.io/integrations/influxdb/), VictoriaMetrics [versteht das Format](https://docs.victoriametrics.com/victoriametrics/integrations/influxdb/). Erst damit findet Pleje dort alte Zählerstände, und Regeln gehen auch. Unsere merkt, wenn der Gefrierschrank im Bryggers mehr Strom zieht als sonst.
+- [Grafana](https://grafana.com/oss/grafana/) macht aus den Werten Kurven. Unseres weiß, wie viel Kaffee wir trinken.
+
 Wie man sie installiert, steht im Repo der jeweiligen App. Für Home Assistant hat jede eine Integration: [Styr](https://github.com/sty-re/styr-homeassistant), [Pleje](https://github.com/bryggers/pleje-homeassistant) und [Vink](https://github.com/bryggers/vink-homeassistant).
 
 Fertige Produkte sind das nicht. Wir benutzen sie, und vielleicht kann jemand etwas davon gebrauchen.
