@@ -1,7 +1,5 @@
 ### Moin
 
-> Das ist eine Vorschau. Hier wird gerade noch gebaut.
-
 <img src="grafik/symbol-bryggers.svg" width="80" align="right" alt="">
 
 *Bryggers* ist Dänisch und heißt Hauswirtschaftsraum. Hier liegen die Apps, die sich bei uns zu Hause um Wartung, Alarme und eine Flipdot-Tafel kümmern.
@@ -39,9 +37,9 @@ Drei Beispiele aus dem Alltag.
 #### Eine Batterie wird leer
 
 1. Home Assistant merkt, dass der Fenstersensor im Bad schwach wird.
-2. Vink meldet das aufs Handy.
-3. In Pleje steht, welche Zelle hineingehört und ob in Styr noch eine im Vorrat ist. Wenn nicht, setzt ein Tipp sie auf die Einkaufsliste.
-4. Nach dem Wechsel trägt Pleje das Datum ein, Styr hat eine Zelle weniger, und die Mitteilung verschwindet.
+2. Vink meldet das aufs Handy. In der Mitteilung steht gleich, welche Zelle hineingehört und ob noch eine da ist. Den Typ kennt Pleje, den Vorrat Styr.
+3. Ist keine mehr da, setzt ein Tipp sie in Styr auf die Einkaufsliste.
+4. Nach dem Wechsel tippt man auf „Batterie gewechselt“. Pleje trägt es ein, Styr hat eine Zelle weniger, und Vink gibt Ruhe.
 
 #### Die Kaffeemaschine will entkalkt werden
 
@@ -56,21 +54,21 @@ Die Pyrolyse im Backofen macht es umgekehrt. Sie wartet auf einen sonnigen Tag, 
 
 #### Und sonst
 
-- Bleibt eine wichtige Wartung liegen, meldet sich Vink.
+- Bleibt eine wichtige Wartung liegen, meldet sich Vink. Abhaken kann man sie gleich dort.
 - Fehlt in den nächsten 30 Tagen ein Filter, steht er in Pleje unter „Bestellen“, mit Teilenummer und Link.
-- In Home Assistant stehen Einkaufsliste und Essensplan als normale Entitäten, für Dashboards und Automationen.
+- In Home Assistant stehen Einkaufsliste, Essensplan, Wartung und Alarme als normale Entitäten, für Dashboards und Automationen.
 
-Styr und Pleje verbindet man nur auf einer Seite, mit Adresse und Schlüssel. Die andere App kennt den Rest dann auch. Jede läuft aber auch allein.
+Styr, Pleje und Vink laufen auch allein. Zum Verbinden trägt man Adresse und Schlüssel auf einer Seite ein, die andere kennt den Rest dann auch.
 
 Klap steht daneben, weil es bisher nur mit Home Assistant spricht. Darüber schreibt es auf die Flipdot-Tafel, Ruhezeiten und Vorrang regelt die Integration [klap-homeassistant](https://github.com/bryggers/klap-homeassistant).
 Geplant ist, dass Vink und Styr auch auf die Tafel schreiben, Alarme und den Küchentimer.
 
 <p align="center">
   <picture>
-    <source media="(min-width: 601px) and (prefers-color-scheme: dark)" srcset="grafik/zusammenspiel-dunkel.svg?v=3">
-    <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="grafik/zusammenspiel-schmal-dunkel.svg?v=3">
-    <source media="(max-width: 600px)" srcset="grafik/zusammenspiel-schmal-hell.svg?v=3">
-    <img src="grafik/zusammenspiel-hell.svg?v=3" width="100%" alt="Home Assistant liefert Zähler und Batterien an Pleje, Listen an Styr und Alarme an Vink. Styr und Pleje teilen den Batterievorrat, Pleje meldet Überfälliges an Vink. Klap steht daneben und schreibt über Home Assistant auf die Tafel.">
+    <source media="(min-width: 601px) and (prefers-color-scheme: dark)" srcset="grafik/zusammenspiel-dunkel.svg?v=4">
+    <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="grafik/zusammenspiel-schmal-dunkel.svg?v=4">
+    <source media="(max-width: 600px)" srcset="grafik/zusammenspiel-schmal-hell.svg?v=4">
+    <img src="grafik/zusammenspiel-hell.svg?v=4" width="100%" alt="Home Assistant liefert Zähler und Batterien an Pleje, Listen an Styr und Alarme an Vink. Styr und Pleje teilen den Batterievorrat, Pleje meldet Überfälliges an Vink. Klap steht daneben und schreibt über Home Assistant auf die Tafel.">
   </picture>
 </p>
 
@@ -78,9 +76,9 @@ Geplant ist, dass Vink und Styr auch auf die Tafel schreiben, Alarme und den Kü
 
 | Vorhanden | Dann geht |
 |---|---|
-| Home Assistant | Styr und Pleje, dazu Klap mit einer Flipdot-Tafel |
-| vmalert oder Alertmanager | Vink mit allen Alarmen aus dem Monitoring |
-| nur Docker | Styr |
+| nur Docker | Styr, Pleje und Vink |
+| Home Assistant | Pleje mit Zählern, Batterien und Wetter, Vink mit Alarmen aus dem Haus, Klap mit einer Flipdot-Tafel |
+| Prometheus, VictoriaMetrics oder Grafana | Vink mit allen Alarmen aus dem Monitoring |
 
 Styr kann man schon installieren, die Integration für die Flipdot-Tafel auch. Pleje, Vink und Klap laufen bei uns, ihr Quellcode ist noch nicht öffentlich.
 

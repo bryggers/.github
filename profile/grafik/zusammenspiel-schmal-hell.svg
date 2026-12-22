@@ -9,10 +9,10 @@
 <text transform="translate(340.5 255.0) rotate(-90)" text-anchor="middle" font-size="13.5" font-weight="600" fill="#1f2328">VictoriaMetrics, Prometheus</text>
 <path d="M47,58 L189,58" fill="none" stroke="#8c959f" stroke-width="1.6" marker-start="url(#p)" marker-end="url(#p)"/>
 <path d="M47,184 L189,184" fill="none" stroke="#8c959f" stroke-width="1.6" marker-start="url(#p)" marker-end="url(#p)"/>
-<path d="M47,310 L189,310" fill="none" stroke="#8c959f" stroke-width="1.6" marker-end="url(#p)"/>
+<path d="M47,310 L189,310" fill="none" stroke="#8c959f" stroke-width="1.6" marker-start="url(#p)" marker-end="url(#p)"/>
 <path d="M47,434 L189,434" fill="none" stroke="#8c959f" stroke-width="1.6" marker-start="url(#p)" marker-end="url(#p)"/>
 <path d="M222,112 L222,151" fill="none" stroke="#8c959f" stroke-width="1.6" marker-start="url(#p)" marker-end="url(#p)"/>
-<path d="M222,238 L222,277" fill="none" stroke="#8c959f" stroke-width="1.6" marker-end="url(#p)"/>
+<path d="M222,238 L222,277" fill="none" stroke="#8c959f" stroke-width="1.6" marker-start="url(#p)" marker-end="url(#p)"/>
 <path d="M255,184 L313,184" fill="none" stroke="#8c959f" stroke-width="1.6" marker-end="url(#p)"/>
 <path d="M313,310 L255,310" fill="none" stroke="#8c959f" stroke-width="1.6" marker-end="url(#p)"/>
 <rect x="59.8" y="47" width="92.4" height="22" rx="11" fill="#ffffff" stroke="#d1d9e0"/>

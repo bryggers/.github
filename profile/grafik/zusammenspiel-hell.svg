@@ -11,10 +11,10 @@
 <text x="448.0" y="444" text-anchor="middle" font-size="13" fill="#59636e">mit vmalert oder Alertmanager</text>
 <path d="M130,85 L130,189" fill="none" stroke="#8c959f" stroke-width="1.75" marker-start="url(#p)" marker-end="url(#p)"/>
 <path d="M340,85 L340,189" fill="none" stroke="#8c959f" stroke-width="1.75" marker-start="url(#p)" marker-end="url(#p)"/>
-<path d="M550,85 L550,189" fill="none" stroke="#8c959f" stroke-width="1.75" marker-end="url(#p)"/>
+<path d="M550,85 L550,189" fill="none" stroke="#8c959f" stroke-width="1.75" marker-start="url(#p)" marker-end="url(#p)"/>
 <path d="M760,85 L760,189" fill="none" stroke="#8c959f" stroke-width="1.75" marker-start="url(#p)" marker-end="url(#p)"/>
 <path d="M172,230 L298,230" fill="none" stroke="#8c959f" stroke-width="1.75" marker-start="url(#p)" marker-end="url(#p)"/>
-<path d="M382,230 L508,230" fill="none" stroke="#8c959f" stroke-width="1.75" marker-end="url(#p)"/>
+<path d="M382,230 L508,230" fill="none" stroke="#8c959f" stroke-width="1.75" marker-start="url(#p)" marker-end="url(#p)"/>
 <path d="M340,318 L340,395" fill="none" stroke="#8c959f" stroke-width="1.75" marker-end="url(#p)"/>
 <path d="M550,395 L550,318" fill="none" stroke="#8c959f" stroke-width="1.75" marker-end="url(#p)"/>
 <rect x="62.6" y="108" width="134.8" height="24" rx="12" fill="#ffffff" stroke="#d1d9e0"/>
