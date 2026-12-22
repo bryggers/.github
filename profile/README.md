@@ -5,13 +5,18 @@
 *Bryggers* ist Dänisch und heißt Hauswirtschaftsraum. Hier liegen die Apps, die sich bei uns zu Hause um Wartung und Alarme kümmern.
 Einkauf, Vorrat und Essen macht [Styr](https://github.com/sty-re). Das hat seine eigene Org, gehört aber dazu.<br clear="right">
 
-<h2 align="center">Drei Apps, ein Haus</h2>
+<h2 align="center">Vier Apps, ein Haus</h2>
 
 <table align="center">
   <tr>
-    <td align="center" valign="top" width="150"><a href="https://github.com/sty-re/styr"><img src="grafik/symbol-styr.svg" width="72" alt="Styr"></a><br><b>Styr</b><br><sub>Einkauf, Vorrat, Essen</sub></td>
-    <td align="center" valign="top" width="150"><a href="https://github.com/bryggers/pleje"><img src="grafik/symbol-pleje.svg" width="72" alt="Pleje"></a><br><b>Pleje</b><br><sub>Was im Haus dran ist</sub></td>
-    <td align="center" valign="top" width="150"><a href="https://github.com/bryggers/vink"><img src="grafik/symbol-vink.svg" width="72" alt="Vink"></a><br><b>Vink</b><br><sub>Alarm</sub></td>
+    <th colspan="3"><sub>arbeiten zusammen</sub></th>
+    <th><sub>im&nbsp;Bau</sub></th>
+  </tr>
+  <tr>
+    <td align="center" valign="top" width="150"><a href="https://github.com/sty-re/styr"><picture><source media="(max-width: 600px)" srcset="grafik/symbol-styr.svg" width="36"><img src="grafik/symbol-styr.svg" width="72" alt="Styr"></picture></a><br><b>Styr</b><br><sub>Einkauf, Vorrat, Essen</sub></td>
+    <td align="center" valign="top" width="150"><a href="https://github.com/bryggers/pleje"><picture><source media="(max-width: 600px)" srcset="grafik/symbol-pleje.svg" width="36"><img src="grafik/symbol-pleje.svg" width="72" alt="Pleje"></picture></a><br><b>Pleje</b><br><sub>Wartung, Filter, Batterien</sub></td>
+    <td align="center" valign="top" width="150"><a href="https://github.com/bryggers/vink"><picture><source media="(max-width: 600px)" srcset="grafik/symbol-vink.svg" width="36"><img src="grafik/symbol-vink.svg" width="72" alt="Vink"></picture></a><br><b>Vink</b><br><sub>Alarme, Verlauf, Ruhe</sub></td>
+    <td align="center" valign="top" width="150"><a href="#hus-ist-noch-im-bau"><picture><source media="(max-width: 600px)" srcset="grafik/symbol-hus.svg" width="36"><img src="grafik/symbol-hus.svg" width="72" alt="Hus"></picture></a><br><b>Hus</b><br><sub>Licht, Türen, Strom</sub></td>
   </tr>
 </table>
 
@@ -20,6 +25,7 @@ Auch die anderen Namen sind dänisch.
 - **Styr** heißt Steuerung. Gemeint sind Essensplanung, Vorratshaltung sowie Rezepte samt Kochmodus.
 - **Pleje** heißt Pflege. Gemeint sind Filter, Rauchmelder, Dachrinne und was man sonst gern vergisst.
 - **Vink** heißt Wink oder Hinweis. Gemeint sind freundliche Hinweise, die so anfallen, damit man sie im Blick hat.
+- **Hus** heißt Haus, auf Platt genauso. Gemeint sind Licht, Rollläden, Türen und Strom.
 
 Gebaut sind alle gleich, mit SvelteKit in Docker, Anmeldung per OpenID Connect und Metriken.
 Auf iPhone und iPad liegen sie als Web-App auf dem Home-Bildschirm.
@@ -56,10 +62,10 @@ Styr, Pleje und Vink laufen auch allein. Zum Verbinden trägt man Adresse und Sc
 
 <p align="center">
   <picture>
-    <source media="(min-width: 601px) and (prefers-color-scheme: dark)" srcset="grafik/zusammenspiel-dunkel.svg?v=6">
-    <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="grafik/zusammenspiel-schmal-dunkel.svg?v=6">
-    <source media="(max-width: 600px)" srcset="grafik/zusammenspiel-schmal-hell.svg?v=6">
-    <img src="grafik/zusammenspiel-hell.svg?v=6" width="100%" alt="Home Assistant tauscht mit Styr Liste und Essensplan aus, mit Pleje Zähler und Aufgaben, mit Vink Alarme. Styr und Pleje teilen sich Batterien und Fälliges, Pleje und Vink Batterien und Überfälliges. Alle drei schicken Metriken an VictoriaMetrics oder Prometheus. Pleje holt sich dort alte Zählerstände, Vink die Kurve zum Alarm. Alarme von dort laufen über Alertmanager zu Vink, und Vink schaltet dort stumm.">
+    <source media="(min-width: 601px) and (prefers-color-scheme: dark)" srcset="grafik/zusammenspiel-dunkel.svg?v=7">
+    <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="grafik/zusammenspiel-schmal-dunkel.svg?v=7">
+    <source media="(max-width: 600px)" srcset="grafik/zusammenspiel-schmal-hell.svg?v=7">
+    <img src="grafik/zusammenspiel-hell.svg?v=7" width="100%" alt="Home Assistant tauscht mit Styr Liste und Essensplan aus, mit Pleje Zähler und Aufgaben, mit Vink Alarme. Styr und Pleje teilen sich Batterien und Fälliges, Pleje und Vink Batterien und Überfälliges. Alle drei schicken Metriken an VictoriaMetrics oder Prometheus. Pleje holt sich dort alte Zählerstände, Vink die Kurve zum Alarm. Alarme von dort laufen über Alertmanager zu Vink, und Vink schaltet dort stumm.">
   </picture>
 </p>
 
@@ -78,9 +84,24 @@ Nicht nötig, aber sinnvoll:
 - Home Assistant kann seine Messwerte auch nach VictoriaMetrics schreiben. Das macht die Integration [InfluxDB](https://www.home-assistant.io/integrations/influxdb/), VictoriaMetrics [versteht das Format](https://docs.victoriametrics.com/victoriametrics/integrations/influxdb/). Erst damit findet Pleje dort alte Zählerstände, und Regeln gehen auch. Unsere merkt, wenn der Gefrierschrank im Bryggers mehr Strom zieht als sonst.
 - [Grafana](https://grafana.com/oss/grafana/) macht aus den Werten Kurven. Unseres weiß, wie viel Kaffee wir trinken.
 
-Wie man sie installiert, steht im Repo der jeweiligen App. Für Home Assistant hat jede eine Integration: [Styr](https://github.com/sty-re/styr-homeassistant), [Pleje](https://github.com/bryggers/pleje-homeassistant) und [Vink](https://github.com/bryggers/vink-homeassistant).
+Wie man sie installiert, steht im Repo der jeweiligen App. Für Home Assistant haben [Styr](https://github.com/sty-re/styr-homeassistant), [Pleje](https://github.com/bryggers/pleje-homeassistant) und [Vink](https://github.com/bryggers/vink-homeassistant) je eine Integration.
 
 Fertige Produkte sind das nicht. Wir benutzen sie, und vielleicht kann jemand etwas davon gebrauchen.
 Fehler und Wünsche gern als Issue im jeweiligen Repo. Alles steht unter der AGPL-3.0.
+
+### Hus ist noch im Bau
+
+<picture>
+  <source media="(max-width: 1011px) and (prefers-color-scheme: dark)" srcset="grafik/hus-dunkel.png" width="620">
+  <source media="(max-width: 1011px)" srcset="grafik/hus-hell.png" width="620">
+  <source media="(prefers-color-scheme: dark)" srcset="grafik/hus-dunkel.png" width="340">
+  <img src="grafik/hus-hell.png" width="340" align="right" alt="Ein Haus als Bild, mit Dachboden, zwei Etagen, Garage und Garten. Zimmer mit Licht sind gelb, offene Fenster und Türen tragen ein Zeichen.">
+</picture>
+
+Hus zeigt das Haus als Bild. Wo Licht brennt, leuchtet das Zimmer, und was offen steht, trägt ein Zeichen. Geschaltet wird über Home Assistant.
+
+Abends reicht ein Tipp auf „Ins Bett gehen“. Home Assistant macht das Garagentor zu, schließt ab und löscht unten das Licht. Hus prüft hinterher, ob das alles geklappt hat.
+
+Bei uns läuft es schon, fertig ist es nicht. Das Repo ist noch nicht öffentlich, und das Haus im Bild ist erfunden.<br clear="right">
 
 <p align="center"><sub><a href="https://www.marienfeldt.net">marienfeldt.net</a> · gebaut mit Claude Code</sub></p>
