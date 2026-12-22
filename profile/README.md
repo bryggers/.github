@@ -56,20 +56,22 @@ Styr, Pleje und Vink laufen auch allein. Zum Verbinden trägt man Adresse und Sc
 
 <p align="center">
   <picture>
-    <source media="(min-width: 601px) and (prefers-color-scheme: dark)" srcset="grafik/zusammenspiel-dunkel.svg?v=5">
-    <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="grafik/zusammenspiel-schmal-dunkel.svg?v=5">
-    <source media="(max-width: 600px)" srcset="grafik/zusammenspiel-schmal-hell.svg?v=5">
-    <img src="grafik/zusammenspiel-hell.svg?v=5" width="100%" alt="Home Assistant liefert Zähler und Batterien an Pleje, Listen an Styr und Alarme an Vink. Styr und Pleje teilen den Batterievorrat, Pleje meldet Überfälliges an Vink.">
+    <source media="(min-width: 601px) and (prefers-color-scheme: dark)" srcset="grafik/zusammenspiel-dunkel.svg?v=6">
+    <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="grafik/zusammenspiel-schmal-dunkel.svg?v=6">
+    <source media="(max-width: 600px)" srcset="grafik/zusammenspiel-schmal-hell.svg?v=6">
+    <img src="grafik/zusammenspiel-hell.svg?v=6" width="100%" alt="Home Assistant tauscht mit Styr Liste und Essensplan aus, mit Pleje Zähler und Aufgaben, mit Vink Alarme. Styr und Pleje teilen sich Batterien und Fälliges, Pleje und Vink Batterien und Überfälliges. Alle drei schicken Metriken an VictoriaMetrics oder Prometheus. Pleje holt sich dort alte Zählerstände, Vink die Kurve zum Alarm. Alarme von dort laufen über Alertmanager zu Vink, und Vink schaltet dort stumm.">
   </picture>
 </p>
 
-### Voraussetzungen
+### Was man braucht
+
+Pflicht ist nur Docker. Der Rest kommt dazu, wenn er schon da ist.
 
 | Vorhanden | Dann geht |
 |---|---|
 | nur Docker | Styr, Pleje und Vink |
 | Home Assistant | Pleje mit Zählern, Batterien und Wetter, Vink mit Alarmen aus dem Haus |
-| Prometheus, VictoriaMetrics oder Grafana | Vink mit allen Alarmen aus dem Monitoring |
+| Alertmanager | Vink mit allen Alarmen aus dem Monitoring |
 
 Wie man sie installiert, steht im Repo der jeweiligen App. Für Home Assistant hat jede eine Integration: [Styr](https://github.com/sty-re/styr-homeassistant), [Pleje](https://github.com/bryggers/pleje-homeassistant) und [Vink](https://github.com/bryggers/vink-homeassistant).
 
