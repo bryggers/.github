@@ -61,7 +61,6 @@ Die Pyrolyse im Backofen macht es umgekehrt. Sie wartet auf einen sonnigen Tag, 
 Styr, Pleje und Vink laufen auch allein. Zum Verbinden trägt man Adresse und Schlüssel auf einer Seite ein, die andere kennt den Rest dann auch.
 
 Klap steht daneben, weil es bisher nur mit Home Assistant spricht. Darüber schreibt es auf die Flipdot-Tafel, Ruhezeiten und Vorrang regelt die Integration [klap-homeassistant](https://github.com/bryggers/klap-homeassistant).
-Geplant ist, dass Vink und Styr auch auf die Tafel schreiben, Alarme und den Küchentimer.
 
 <p align="center">
   <picture>
