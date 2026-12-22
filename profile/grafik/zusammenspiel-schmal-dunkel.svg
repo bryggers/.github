@@ -10,7 +10,7 @@
 <path d="M47,58 L189,58" fill="none" stroke="#7d8590" stroke-width="1.6" marker-start="url(#p)" marker-end="url(#p)"/>
 <path d="M47,184 L189,184" fill="none" stroke="#7d8590" stroke-width="1.6" marker-start="url(#p)" marker-end="url(#p)"/>
 <path d="M47,310 L189,310" fill="none" stroke="#7d8590" stroke-width="1.6" marker-end="url(#p)"/>
-<path d="M189,434 L47,434" fill="none" stroke="#7d8590" stroke-width="1.6" marker-end="url(#p)"/>
+<path d="M47,434 L189,434" fill="none" stroke="#7d8590" stroke-width="1.6" marker-start="url(#p)" marker-end="url(#p)"/>
 <path d="M222,112 L222,151" fill="none" stroke="#7d8590" stroke-width="1.6" marker-start="url(#p)" marker-end="url(#p)"/>
 <path d="M222,238 L222,277" fill="none" stroke="#7d8590" stroke-width="1.6" marker-end="url(#p)"/>
 <path d="M255,184 L313,184" fill="none" stroke="#7d8590" stroke-width="1.6" marker-end="url(#p)"/>

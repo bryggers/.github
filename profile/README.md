@@ -62,7 +62,7 @@ Die Pyrolyse im Backofen macht es umgekehrt. Sie wartet auf einen sonnigen Tag, 
 
 Styr und Pleje verbindet man nur auf einer Seite, mit Adresse und Schlüssel. Die andere App kennt den Rest dann auch. Jede läuft aber auch allein.
 
-Klap steht daneben, weil es bisher nur mit Home Assistant spricht. Darüber schreibt es auf die Flipdot-Tafel, Ruhezeiten und Vorrang regelt die Integration [fluepdot-ha](https://github.com/Subnet-Zero/fluepdot-ha).
+Klap steht daneben, weil es bisher nur mit Home Assistant spricht. Darüber schreibt es auf die Flipdot-Tafel, Ruhezeiten und Vorrang regelt die Integration [klap-homeassistant](https://github.com/bryggers/klap-homeassistant).
 Geplant ist, dass Vink und Styr auch auf die Tafel schreiben, Alarme und den Küchentimer.
 
 <p align="center">
@@ -82,7 +82,7 @@ Geplant ist, dass Vink und Styr auch auf die Tafel schreiben, Alarme und den Kü
 | vmalert oder Alertmanager | Vink mit allen Alarmen aus dem Monitoring |
 | nur Docker | Styr |
 
-Styr kann man schon installieren. Die anderen drei laufen bei uns, ihr Quellcode ist noch nicht öffentlich.
+Styr kann man schon installieren, die Integration für die Flipdot-Tafel auch. Pleje, Vink und Klap laufen bei uns, ihr Quellcode ist noch nicht öffentlich.
 
 Fertige Produkte sind das nicht. Wir benutzen sie, und vielleicht kann jemand etwas davon gebrauchen.
 
