@@ -67,10 +67,10 @@ Geplant ist, dass Vink und Styr auch auf die Tafel schreiben, Alarme und den Kü
 
 <p align="center">
   <picture>
-    <source media="(min-width: 601px) and (prefers-color-scheme: dark)" srcset="grafik/zusammenspiel-dunkel.svg">
-    <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="grafik/zusammenspiel-schmal-dunkel.svg">
-    <source media="(max-width: 600px)" srcset="grafik/zusammenspiel-schmal-hell.svg">
-    <img src="grafik/zusammenspiel-hell.svg" width="100%" alt="Home Assistant liefert Zähler und Batterien an Pleje, Listen an Styr und Alarme an Vink. Styr und Pleje teilen den Batterievorrat, Pleje meldet Überfälliges an Vink. Klap steht daneben und schreibt über Home Assistant auf die Tafel.">
+    <source media="(min-width: 601px) and (prefers-color-scheme: dark)" srcset="grafik/zusammenspiel-dunkel.svg?v=3">
+    <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="grafik/zusammenspiel-schmal-dunkel.svg?v=3">
+    <source media="(max-width: 600px)" srcset="grafik/zusammenspiel-schmal-hell.svg?v=3">
+    <img src="grafik/zusammenspiel-hell.svg?v=3" width="100%" alt="Home Assistant liefert Zähler und Batterien an Pleje, Listen an Styr und Alarme an Vink. Styr und Pleje teilen den Batterievorrat, Pleje meldet Überfälliges an Vink. Klap steht daneben und schreibt über Home Assistant auf die Tafel.">
   </picture>
 </p>
 
