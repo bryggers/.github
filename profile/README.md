@@ -2,10 +2,10 @@
 
 > Das ist eine Vorschau. Hier wird gerade noch gebaut.
 
-<img src="grafik/symbol-bryggers.svg" width="88" align="right" alt="">
+<img src="grafik/symbol-bryggers.svg" width="80" align="right" alt="">
 
 *Bryggers* ist Dänisch und heißt Hauswirtschaftsraum. Hier liegen die Apps, die sich bei uns zu Hause um Wartung, Alarme und eine Flipdot-Tafel kümmern.
-Einkauf, Vorrat und Essen macht [Styr](https://github.com/sty-re). Das hat seine eigene Org, gehört aber dazu.
+Einkauf, Vorrat und Essen macht [Styr](https://github.com/sty-re). Das hat seine eigene Org, gehört aber dazu.<br clear="right">
 
 <h2 align="center">Vier Apps, ein Haus</h2>
 
@@ -15,10 +15,10 @@ Einkauf, Vorrat und Essen macht [Styr](https://github.com/sty-re). Das hat seine
     <th><sub>nebenan</sub></th>
   </tr>
   <tr>
-    <td align="center" valign="top" width="25%"><a href="https://github.com/sty-re/styr"><img src="grafik/symbol-styr.svg" width="72" alt=""></a><br><b>Styr</b><br><sub>Einkauf, Vorrat, Essen</sub></td>
-    <td align="center" valign="top" width="25%"><img src="grafik/symbol-pleje.svg" width="72" alt=""><br><b>Pleje</b><br><sub>Was im Haus dran ist</sub></td>
-    <td align="center" valign="top" width="25%"><img src="grafik/symbol-vink.svg" width="72" alt=""><br><b>Vink</b><br><sub>Alarm</sub></td>
-    <td align="center" valign="top" width="25%"><img src="grafik/symbol-klap.svg" width="72" alt=""><br><b>Klap</b><br><sub>Zeug aufs Flipdot</sub></td>
+    <td align="center" valign="top" width="150"><a href="https://github.com/sty-re/styr"><img src="grafik/symbol-styr.svg" width="72" alt=""></a><br><b>Styr</b><br><sub>Einkauf, Vorrat, Essen</sub></td>
+    <td align="center" valign="top" width="150"><img src="grafik/symbol-pleje.svg" width="72" alt=""><br><b>Pleje</b><br><sub>Was im Haus dran ist</sub></td>
+    <td align="center" valign="top" width="150"><img src="grafik/symbol-vink.svg" width="72" alt=""><br><b>Vink</b><br><sub>Alarm</sub></td>
+    <td align="center" valign="top" width="150"><img src="grafik/symbol-klap.svg" width="72" alt=""><br><b>Klap</b><br><sub>Zeug aufs Flipdot</sub></td>
   </tr>
 </table>
 
