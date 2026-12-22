@@ -13,10 +13,10 @@ Einkauf, Vorrat und Essen macht [Styr](https://github.com/sty-re). Das hat seine
     <th><sub>nebenan</sub></th>
   </tr>
   <tr>
-    <td align="center" valign="top" width="150"><a href="https://github.com/sty-re/styr"><img src="grafik/symbol-styr.svg" width="72" alt=""></a><br><b>Styr</b><br><sub>Einkauf, Vorrat, Essen</sub></td>
-    <td align="center" valign="top" width="150"><img src="grafik/symbol-pleje.svg" width="72" alt=""><br><b>Pleje</b><br><sub>Was im Haus dran ist</sub></td>
-    <td align="center" valign="top" width="150"><img src="grafik/symbol-vink.svg" width="72" alt=""><br><b>Vink</b><br><sub>Alarm</sub></td>
-    <td align="center" valign="top" width="150"><img src="grafik/symbol-klap.svg" width="72" alt=""><br><b>Klap</b><br><sub>Zeug aufs Flipdot</sub></td>
+    <td align="center" valign="top" width="150"><a href="https://github.com/sty-re/styr"><img src="grafik/symbol-styr.svg" width="72" alt="Styr"></a><br><b>Styr</b><br><sub>Einkauf, Vorrat, Essen</sub></td>
+    <td align="center" valign="top" width="150"><a href="https://github.com/bryggers/pleje"><img src="grafik/symbol-pleje.svg" width="72" alt="Pleje"></a><br><b>Pleje</b><br><sub>Was im Haus dran ist</sub></td>
+    <td align="center" valign="top" width="150"><a href="https://github.com/bryggers/vink"><img src="grafik/symbol-vink.svg" width="72" alt="Vink"></a><br><b>Vink</b><br><sub>Alarm</sub></td>
+    <td align="center" valign="top" width="150"><a href="https://github.com/bryggers/klap"><img src="grafik/symbol-klap.svg" width="72" alt="Klap"></a><br><b>Klap</b><br><sub>Zeug aufs Flipdot</sub></td>
   </tr>
 </table>
 
@@ -76,10 +76,10 @@ Klap steht daneben, weil es bisher nur mit Home Assistant spricht. Darüber schr
 | Vorhanden | Dann geht |
 |---|---|
 | nur Docker | Styr, Pleje und Vink |
-| Home Assistant | Pleje mit Zählern, Batterien und Wetter, Vink mit Alarmen aus dem Haus, Klap mit einer Flipdot-Tafel |
+| Home Assistant | Pleje mit Zählern, Batterien und Wetter, Vink mit Alarmen aus dem Haus, Klap mit einer Flipdot-Tafel und einem Anmeldedienst (OpenID Connect) |
 | Prometheus, VictoriaMetrics oder Grafana | Vink mit allen Alarmen aus dem Monitoring |
 
-Styr kann man schon installieren, die Integration für die Flipdot-Tafel auch. Pleje, Vink und Klap laufen bei uns, ihr Quellcode ist noch nicht öffentlich.
+Wie man sie installiert, steht im Repo der jeweiligen App. Für Home Assistant hat jede eine Integration: [Styr](https://github.com/sty-re/styr-homeassistant), [Pleje](https://github.com/bryggers/pleje-homeassistant), [Vink](https://github.com/bryggers/vink-homeassistant) und [Klap](https://github.com/bryggers/klap-homeassistant).
 
 Fertige Produkte sind das nicht. Wir benutzen sie, und vielleicht kann jemand etwas davon gebrauchen.
 
