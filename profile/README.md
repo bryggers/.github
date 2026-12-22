@@ -22,9 +22,9 @@ Einkauf, Vorrat und Essen macht [Styr](https://github.com/sty-re). Das hat seine
 
 Auch die anderen Namen sind dänisch.
 
-- **Styr** heißt Steuerung. *Have styr på noget* sagt man, wenn man etwas im Griff hat.
+- **Styr** heißt Steuerung. Gemeint sind Essensplanung, Vorratshaltung sowie Rezepte samt Kochmodus.
 - **Pleje** heißt Pflege. Gemeint sind Filter, Rauchmelder, Dachrinne und was man sonst gern vergisst.
-- **Vink** heißt Wink oder Hinweis.
+- **Vink** heißt Wink oder Hinweis. Gemeint sind freundliche Hinweise, die so anfallen, damit man sie im Blick hat.
 - **Klap** heißt Klappe. Davon hat unsere Flipdot-Tafel 1840 Stück.
 
 Gebaut sind alle gleich, mit SvelteKit in Docker, Anmeldung per OpenID Connect und Metriken.
