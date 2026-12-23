@@ -99,10 +99,10 @@ Fehler und Wünsche gern als Issue im jeweiligen Repo. Alles steht unter der AGP
   <source media="(max-width: 1011px) and (prefers-color-scheme: dark)" srcset="grafik/hus-dunkel.png" width="620">
   <source media="(max-width: 1011px)" srcset="grafik/hus-hell.png" width="620">
   <source media="(prefers-color-scheme: dark)" srcset="grafik/hus-dunkel.png" width="340">
-  <img src="grafik/hus-hell.png" width="340" align="right" alt="Blick ins Haus mit Möbeln und Rollläden. In Küche, Flur und Wohnzimmer brennt Licht. Terrassentür und Garagentor stehen offen.">
+  <img src="grafik/hus-hell.png" width="340" align="right" alt="Grundriss vom Erdgeschoss mit Möbeln. In Wohnzimmer, Küche und Flur brennt Licht, die Terrassentür steht offen.">
 </picture>
 
-In Hus schaut man ins Haus wie in eine Puppenstube. Im Wohnzimmer brennt noch Licht, die Rollläden sind zum Teil unten und die Terrassentür steht offen. Ein Tipp aufs Zimmer zeigt die Schalter für Licht und Rollläden.
+Hus zeigt das Haus als Grundriss, Etage für Etage. Im Wohnzimmer brennt noch Licht, die Rollläden sind zum Teil unten und die Terrassentür steht offen. Ein Tipp aufs Zimmer zeigt die Schalter für Licht und Rollläden.
 
 Abends reicht ein Tipp auf „Ins Bett gehen“. Home Assistant macht das Garagentor zu, schließt ab und löscht unten das Licht. Hus prüft hinterher, ob das alles geklappt hat.
 
