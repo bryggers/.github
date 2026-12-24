@@ -1,4 +1,20 @@
+<p align="center">
+  <picture>
+    <source media="(max-width: 1011px) and (prefers-color-scheme: dark)" srcset="grafik/geschenk-schmal-dunkel.svg" width="480">
+    <source media="(max-width: 1011px)" srcset="grafik/geschenk-schmal-hell.svg" width="480">
+    <source media="(prefers-color-scheme: dark)" srcset="grafik/geschenk-dunkel.svg">
+    <img src="grafik/geschenk-hell.svg" width="100%" alt="Ein eingepacktes Geschenk mit roter Schleife. Auf dem Papier die Zeichen von Styr, Pleje, Vink und Hus, auf dem Anhänger steht: Für uns, Weihnachten 2026.">
+  </picture>
+</p>
+
 ### godmorgen
+
+Das hier ist das Konzept eines Mannes, der ernsthaft versucht, sich zu Hause besser einzubringen, und das auf seine Art.
+
+Der Mann bin ich. Ich bin kein Entwickler, aber KI hat es mir ermöglicht, so etwas zu bauen.
+
+Ich hoffe, dass es für mich und uns funktioniert. Frohe Weihnachten.<br>
+<sub>Stand 24. Dezember 2026</sub>
 
 <img src="grafik/symbol-bryggers.svg" width="80" align="right" alt="">
 
