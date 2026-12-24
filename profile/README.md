@@ -82,10 +82,10 @@ Styr, Pleje und Vink laufen auch allein. Zum Verbinden trägt man Adresse und Sc
 
 <p align="center">
   <picture>
-    <source media="(min-width: 601px) and (prefers-color-scheme: dark)" srcset="grafik/zusammenspiel-dunkel.svg?v=7">
-    <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="grafik/zusammenspiel-schmal-dunkel.svg?v=7">
-    <source media="(max-width: 600px)" srcset="grafik/zusammenspiel-schmal-hell.svg?v=7">
-    <img src="grafik/zusammenspiel-hell.svg?v=7" width="100%" alt="Home Assistant tauscht mit Styr Liste und Essensplan aus, mit Pleje Zähler und Aufgaben, mit Vink Alarme. Styr und Pleje teilen sich Batterien und Fälliges, Pleje und Vink Batterien und Überfälliges. Alle drei schicken Metriken an VictoriaMetrics oder Prometheus. Pleje holt sich dort alte Zählerstände, Vink die Kurve zum Alarm. Alarme von dort laufen über Alertmanager zu Vink, und Vink schaltet dort stumm.">
+    <source media="(min-width: 601px) and (prefers-color-scheme: dark)" srcset="grafik/zusammenspiel-dunkel.svg?v=8">
+    <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="grafik/zusammenspiel-schmal-dunkel.svg?v=8">
+    <source media="(max-width: 600px)" srcset="grafik/zusammenspiel-schmal-hell.svg?v=8">
+    <img src="grafik/zusammenspiel-hell.svg?v=8" width="100%" alt="Home Assistant tauscht mit Styr Liste und Essensplan aus, mit Pleje Zähler und Aufgaben, mit Vink Alarme. Hus zeigt und schaltet die Geräte aus Home Assistant. Styr und Pleje teilen sich Batterien und Fälliges, Pleje und Vink Batterien und Überfälliges. Alle vier schicken Metriken an VictoriaMetrics oder Prometheus. Pleje holt sich dort alte Zählerstände, Vink die Kurve zum Alarm, Hus die Stromkurven. Alarme von dort laufen über Alertmanager zu Vink, und Vink schaltet dort stumm.">
   </picture>
 </p>
 
