@@ -115,13 +115,25 @@ Fehler und Wünsche gern als Issue im jeweiligen Repo. Alles steht unter der AGP
   <source media="(max-width: 1011px) and (prefers-color-scheme: dark)" srcset="grafik/hus-dunkel.png" width="620">
   <source media="(max-width: 1011px)" srcset="grafik/hus-hell.png" width="620">
   <source media="(prefers-color-scheme: dark)" srcset="grafik/hus-dunkel.png" width="340">
-  <img src="grafik/hus-hell.png" width="340" align="right" alt="Grundriss vom Erdgeschoss mit Möbeln. In Wohnzimmer, Küche und Flur brennt Licht, die Terrassentür steht offen.">
+  <img src="grafik/hus-hell.png" width="340" align="right" alt="Grundriss vom Erdgeschoss mit Möbeln. In Wohnzimmer, Küche und Flur brennt Licht, die Terrassentür steht offen, die Waschmaschine läuft, und der Backofen glüht.">
 </picture>
 
-Hus zeigt das Haus als Grundriss, Etage für Etage. Im Wohnzimmer brennt noch Licht, die Rollläden sind zum Teil unten und die Terrassentür steht offen. Ein Tipp aufs Zimmer zeigt die Schalter für Licht und Rollläden.
+Hus zeigt das Haus als Grundriss, Etage für Etage. Im Wohnzimmer brennt noch Licht, die Rollläden sind zum Teil unten, und die Terrassentür steht offen. Im HWR läuft die Waschmaschine, in der Küche glüht der Backofen. Ein Tipp aufs Zimmer zeigt die Schalter für Licht und Rollläden.
 
 Abends reicht ein Tipp auf „Ins Bett gehen“. Home Assistant macht das Garagentor zu, schließt ab und löscht unten das Licht. Hus prüft hinterher, ob das alles geklappt hat.
 
 Bei uns läuft es schon, fertig ist es nicht. Das Repo ist noch nicht öffentlich, und das Haus im Bild ist erfunden.<br clear="right">
+
+#### Was es heute schon kann
+
+- Im Plan leuchtet jede Lampe dort, wo sie hängt. Wände halten das Licht auf, durch offene Türen scheint es nach nebenan.
+- Steht die Terrassentür offen, bleibt der Rollladen davor oben. So sperrt sich keiner aus.
+- Schloss und Garagentor öffnen nur mit Face ID. Schließen geht ohne.
+- Kameras gibt es live, aber nur für Erwachsene. Kinder schalten Licht, Rollläden und Szenen, sonst nichts.
+- Auf der Startseite steht, wer da ist. Sind alle weg, steht dort, ob abgeschlossen ist und ob der Backofen noch heizt.
+- Die Stromkurve mittelt nicht, sonst ginge der Wasserkocher unter. Darunter steht, welches Gerät wann lief.
+- Fällt der Strom aus, sagt Hus, um wie viel Uhr es selbst ausgeht. Dafür braucht es eine USV.
+- Für den Apple TV gibt es eine Fernbedienung, mit Wischen, Apps und Tastatur.
+- Den Grundriss rät Hus aus den Räumen in Home Assistant. Mit den Maßen aus dem Bauplan wird es das eigene Haus.
 
 <p align="center"><sub><a href="https://www.marienfeldt.net">marienfeldt.net</a> · gebaut mit Claude Code</sub></p>
