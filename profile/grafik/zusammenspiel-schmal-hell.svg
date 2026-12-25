@@ -1,17 +1,20 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 552" width="360" height="552" font-family="-apple-system,BlinkMacSystemFont,&quot;Segoe UI&quot;,Helvetica,Arial,sans-serif" role="img" aria-label="Wie Styr, Pleje, Vink und Hus mit Home Assistant und dem Monitoring zusammenarbeiten">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 686" width="360" height="686" font-family="-apple-system,BlinkMacSystemFont,&quot;Segoe UI&quot;,Helvetica,Arial,sans-serif" role="img" aria-label="Wie Styr, Pleje, Vink, Hus und Kvit mit Home Assistant, Paperless-ngx und dem Monitoring zusammenarbeiten">
 <defs><marker id="p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8c959f"/></marker></defs>
-<rect x="128" y="12" width="98" height="528" rx="16" fill="#f6f8fa" stroke="#d1d9e0"/>
-<rect x="4" y="12" width="34" height="528" rx="11" fill="#f6f8fa" stroke="#d1d9e0"/>
-<text transform="translate(25.5 276.0) rotate(-90)" text-anchor="middle" font-size="13" font-weight="600" fill="#1f2328">Home Assistant</text>
-<rect x="318" y="12" width="38" height="528" rx="11" fill="#f6f8fa" stroke="#d1d9e0"/>
-<text transform="translate(334.5 276.0) rotate(-90)" text-anchor="middle" font-size="13" font-weight="600" fill="#1f2328">VictoriaMetrics + vmalert</text>
-<text transform="translate(349 276.0) rotate(-90)" text-anchor="middle" font-size="11.5" fill="#59636e">oder Prometheus</text>
+<rect x="128" y="12" width="98" height="662" rx="16" fill="#f6f8fa" stroke="#d1d9e0"/>
+<rect x="4" y="12" width="34" height="517.5" rx="11" fill="#f6f8fa" stroke="#d1d9e0"/>
+<text transform="translate(25.5 270.75) rotate(-90)" text-anchor="middle" font-size="13" font-weight="600" fill="#1f2328">Home Assistant</text>
+<rect x="4" y="537.5" width="34" height="136.5" rx="11" fill="#f6f8fa" stroke="#d1d9e0"/>
+<text transform="translate(25.5 605.75) rotate(-90)" text-anchor="middle" font-size="13" font-weight="600" fill="#1f2328">Paperless-ngx</text>
+<rect x="318" y="12" width="38" height="662" rx="11" fill="#f6f8fa" stroke="#d1d9e0"/>
+<text transform="translate(334.5 343.0) rotate(-90)" text-anchor="middle" font-size="13" font-weight="600" fill="#1f2328">VictoriaMetrics + vmalert</text>
+<text transform="translate(349 343.0) rotate(-90)" text-anchor="middle" font-size="11.5" fill="#59636e">oder Prometheus</text>
 <rect x="247" y="276" width="28" height="100" rx="9" fill="#f6f8fa" stroke="#d1d9e0"/>
 <text transform="translate(265 326) rotate(-90)" text-anchor="middle" font-size="12" font-weight="600" fill="#1f2328">Alertmanager</text>
 <path d="M41,58 L146,58" fill="none" stroke="#8c959f" stroke-width="1.6" stroke-linejoin="round" marker-start="url(#p)" marker-end="url(#p)"/>
 <path d="M41,192 L146,192" fill="none" stroke="#8c959f" stroke-width="1.6" stroke-linejoin="round" marker-start="url(#p)" marker-end="url(#p)"/>
 <path d="M41,326 L146,326" fill="none" stroke="#8c959f" stroke-width="1.6" stroke-linejoin="round" marker-start="url(#p)" marker-end="url(#p)"/>
 <path d="M41,460 L146,460" fill="none" stroke="#8c959f" stroke-width="1.6" stroke-linejoin="round" marker-start="url(#p)" marker-end="url(#p)"/>
+<path d="M41,594 L146,594" fill="none" stroke="#8c959f" stroke-width="1.6" stroke-linejoin="round" marker-start="url(#p)" marker-end="url(#p)"/>
 <path d="M177,109 L177,161" fill="none" stroke="#8c959f" stroke-width="1.6" stroke-linejoin="round" marker-start="url(#p)" marker-end="url(#p)"/>
 <path d="M177,243 L177,295" fill="none" stroke="#8c959f" stroke-width="1.6" stroke-linejoin="round" marker-start="url(#p)" marker-end="url(#p)"/>
 <path d="M229,125.0 L315,125.0" fill="none" stroke="#8c959f" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#p)"/>
@@ -28,6 +31,8 @@
 <text x="83" y="312.0" text-anchor="middle" font-size="11.5" fill="#59636e">Alarme</text>
 <rect x="54.1" y="431.4" width="57.8" height="21.3" rx="10.6" fill="#ffffff" stroke="#d1d9e0"/>
 <text x="83" y="446.0" text-anchor="middle" font-size="11.5" fill="#59636e">Schalten</text>
+<rect x="60.1" y="565.4" width="45.9" height="21.3" rx="10.6" fill="#ffffff" stroke="#d1d9e0"/>
+<text x="83" y="580.0" text-anchor="middle" font-size="11.5" fill="#59636e">Belege</text>
 <rect x="145.1" y="124.4" width="63.8" height="21.3" rx="10.6" fill="#ffffff" stroke="#d1d9e0"/>
 <text x="177" y="139.0" text-anchor="middle" font-size="11.5" fill="#59636e">Batterien</text>
 <rect x="136.1" y="258.4" width="81.8" height="21.3" rx="10.6" fill="#ffffff" stroke="#d1d9e0"/>
@@ -50,4 +55,8 @@
 <text x="177" y="503" text-anchor="middle" font-size="14" font-weight="600" fill="#1f2328">Hus</text>
 <rect x="155.9" y="511.0" width="42.2" height="16.0" rx="8.0" fill="#ffffff" stroke="#d1d9e0"/>
 <text x="177" y="522.5" text-anchor="middle" font-size="10" fill="#59636e">im Bau</text>
+<image href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIiB3aWR0aD0iMTI4IiBoZWlnaHQ9IjEyOCI+CiAgPCEtLSBLdml0LVN5bWJvbCBhYmdlcnVuZGV0IGbDvHIgZGFzIFJFQURNRS4gUXVlbGxlOiBkb2NzL2JpbGRlci9zeW1ib2wtcnVuZC5zdmcgaW0gUmVwbyBrdml0LiAtLT4KICA8cmVjdCB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgcng9IjIyLjUiIGZpbGw9IiM0QTQyQjAiLz4KICA8cGF0aCBkPSJNMzIgMTNINjhhNCA0IDAgMCAxIDQgNFY1MEw1MCA2NSAyOCA1MFYxN2E0IDQgMCAwIDEgNC00WiIgZmlsbD0iI2ZmZiIvPgogIDxwYXRoIGQ9Ik0zOSAyN0g2MU0zOSAzOUg1NCIgc3Ryb2tlPSIjNEE0MkIwIiBzdHJva2Utd2lkdGg9IjYuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgPHBhdGggZD0iTTE0IDQ4IDUwIDcyLjUgODYgNDhWODBhNiA2IDAgMCAxLTYgNkgyMGE2IDYgMCAwIDEtNi02WiIgZmlsbD0iI2ZmZiIvPgo8L3N2Zz4K" x="151" y="568" width="52" height="52"/>
+<text x="177" y="637" text-anchor="middle" font-size="14" font-weight="600" fill="#1f2328">Kvit</text>
+<rect x="155.9" y="645.0" width="42.2" height="16.0" rx="8.0" fill="#ffffff" stroke="#d1d9e0"/>
+<text x="177" y="656.5" text-anchor="middle" font-size="10" fill="#59636e">im Bau</text>
 </svg>

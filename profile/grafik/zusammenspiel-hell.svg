@@ -1,69 +1,80 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 648" width="880" height="648" font-family="-apple-system,BlinkMacSystemFont,&quot;Segoe UI&quot;,Helvetica,Arial,sans-serif" role="img" aria-label="Wie Styr, Pleje, Vink und Hus mit Home Assistant und dem Monitoring zusammenarbeiten">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 648" width="880" height="648" font-family="-apple-system,BlinkMacSystemFont,&quot;Segoe UI&quot;,Helvetica,Arial,sans-serif" role="img" aria-label="Wie Styr, Pleje, Vink, Hus und Kvit mit Home Assistant, Paperless-ngx und dem Monitoring zusammenarbeiten">
 <defs><marker id="p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8c959f"/></marker></defs>
 <rect x="24" y="158" width="832" height="176" rx="18" fill="#f6f8fa" stroke="#d1d9e0"/>
-<rect x="24" y="20" width="832" height="62" rx="14" fill="#f6f8fa" stroke="#d1d9e0"/>
-<text x="440.0" y="47.0" text-anchor="middle" font-size="16" font-weight="600" fill="#1f2328">Home Assistant</text>
-<text x="440.0" y="66.0" text-anchor="middle" font-size="13" fill="#59636e">Geräte, Zähler, Batterien, Wetter</text>
+<rect x="24" y="20" width="658.6" height="62" rx="14" fill="#f6f8fa" stroke="#d1d9e0"/>
+<text x="353.3" y="47.0" text-anchor="middle" font-size="16" font-weight="600" fill="#1f2328">Home Assistant</text>
+<text x="353.3" y="66.0" text-anchor="middle" font-size="13" fill="#59636e">Geräte, Zähler, Batterien, Wetter</text>
+<rect x="696.6" y="20" width="159.4" height="62" rx="14" fill="#f6f8fa" stroke="#d1d9e0"/>
+<text x="776.3000000000001" y="47.0" text-anchor="middle" font-size="16" font-weight="600" fill="#1f2328">Paperless-ngx</text>
+<text x="776.3000000000001" y="66.0" text-anchor="middle" font-size="13" fill="#59636e">Post und Belege</text>
 <rect x="24" y="510" width="832" height="62" rx="14" fill="#f6f8fa" stroke="#d1d9e0"/>
 <text x="440.0" y="537.0" text-anchor="middle" font-size="16" font-weight="600" fill="#1f2328">VictoriaMetrics + vmalert oder Prometheus</text>
 <text x="440.0" y="556.0" text-anchor="middle" font-size="13" fill="#59636e">speichert Messwerte und prüft Regeln</text>
-<rect x="481" y="400" width="132" height="50" rx="14" fill="#f6f8fa" stroke="#d1d9e0"/>
-<text x="547.0" y="421.0" text-anchor="middle" font-size="16" font-weight="600" fill="#1f2328">Alertmanager</text>
-<text x="547.0" y="440.0" text-anchor="middle" font-size="13" fill="#59636e">bündelt Alarme</text>
-<path d="M119,85 L119,189" fill="none" stroke="#8c959f" stroke-width="1.75" stroke-linejoin="round" marker-start="url(#p)" marker-end="url(#p)"/>
-<path d="M333,85 L333,189" fill="none" stroke="#8c959f" stroke-width="1.75" stroke-linejoin="round" marker-start="url(#p)" marker-end="url(#p)"/>
-<path d="M547,85 L547,189" fill="none" stroke="#8c959f" stroke-width="1.75" stroke-linejoin="round" marker-start="url(#p)" marker-end="url(#p)"/>
-<path d="M761,85 L761,189" fill="none" stroke="#8c959f" stroke-width="1.75" stroke-linejoin="round" marker-start="url(#p)" marker-end="url(#p)"/>
-<path d="M161,230 L291,230" fill="none" stroke="#8c959f" stroke-width="1.75" stroke-linejoin="round" marker-start="url(#p)" marker-end="url(#p)"/>
-<path d="M375,230 L505,230" fill="none" stroke="#8c959f" stroke-width="1.75" stroke-linejoin="round" marker-start="url(#p)" marker-end="url(#p)"/>
-<path d="M226.0,337 L226.0,507" fill="none" stroke="#8c959f" stroke-width="1.75" stroke-linejoin="round" marker-end="url(#p)"/>
-<path d="M333,507 L333,318" fill="none" stroke="#8c959f" stroke-width="1.75" stroke-linejoin="round" marker-end="url(#p)"/>
-<path d="M761,507 L761,318" fill="none" stroke="#8c959f" stroke-width="1.75" stroke-linejoin="round" marker-end="url(#p)"/>
-<path d="M547,507 L547,453" fill="none" stroke="#8c959f" stroke-width="1.75" stroke-linejoin="round" marker-end="url(#p)"/>
-<path d="M547,397 L547,318" fill="none" stroke="#8c959f" stroke-width="1.75" stroke-linejoin="round" marker-start="url(#p)" marker-end="url(#p)"/>
-<path d="M654.0,507 L654.0,242 Q654.0,230 642.0,230 L589,230" fill="none" stroke="#8c959f" stroke-width="1.75" stroke-linejoin="round" marker-end="url(#p)"/>
-<rect x="51.8" y="108.0" width="134.4" height="24.1" rx="12.0" fill="#ffffff" stroke="#d1d9e0"/>
-<text x="119" y="124.5" text-anchor="middle" font-size="13" fill="#59636e">Liste, Essensplan</text>
-<rect x="269.2" y="108.0" width="127.7" height="24.1" rx="12.0" fill="#ffffff" stroke="#d1d9e0"/>
-<text x="333" y="124.5" text-anchor="middle" font-size="13" fill="#59636e">Zähler, Aufgaben</text>
-<rect x="517.0" y="108.0" width="60.1" height="24.1" rx="12.0" fill="#ffffff" stroke="#d1d9e0"/>
-<text x="547" y="124.5" text-anchor="middle" font-size="13" fill="#59636e">Alarme</text>
-<rect x="697.2" y="108.0" width="127.7" height="24.1" rx="12.0" fill="#ffffff" stroke="#d1d9e0"/>
-<text x="761" y="124.5" text-anchor="middle" font-size="13" fill="#59636e">Geräte, Schalten</text>
-<rect x="185.8" y="196.0" width="80.3" height="24.1" rx="12.0" fill="#ffffff" stroke="#d1d9e0"/>
-<text x="226.0" y="212.6" text-anchor="middle" font-size="13" fill="#59636e">Batterien</text>
-<rect x="189.2" y="240.0" width="73.6" height="24.1" rx="12.0" fill="#ffffff" stroke="#d1d9e0"/>
-<text x="226.0" y="256.6" text-anchor="middle" font-size="13" fill="#59636e">Fälliges</text>
-<rect x="399.8" y="196.0" width="80.3" height="24.1" rx="12.0" fill="#ffffff" stroke="#d1d9e0"/>
-<text x="440.0" y="212.6" text-anchor="middle" font-size="13" fill="#59636e">Batterien</text>
-<rect x="389.7" y="240.0" width="100.6" height="24.1" rx="12.0" fill="#ffffff" stroke="#d1d9e0"/>
-<text x="440.0" y="256.6" text-anchor="middle" font-size="13" fill="#59636e">Überfälliges</text>
-<rect x="265.8" y="354.0" width="134.4" height="24.1" rx="12.0" fill="#ffffff" stroke="#d1d9e0"/>
-<text x="333" y="370.6" text-anchor="middle" font-size="13" fill="#59636e">alte Zählerstände</text>
-<rect x="466.3" y="354.0" width="161.5" height="24.1" rx="12.0" fill="#ffffff" stroke="#d1d9e0"/>
-<text x="547" y="370.6" text-anchor="middle" font-size="13" fill="#59636e">Alarme, Stummschalten</text>
-<rect x="714.1" y="354.0" width="93.9" height="24.1" rx="12.0" fill="#ffffff" stroke="#d1d9e0"/>
-<text x="761" y="370.6" text-anchor="middle" font-size="13" fill="#59636e">Stromkurven</text>
-<rect x="155.4" y="413.0" width="141.2" height="24.1" rx="12.0" fill="#ffffff" stroke="#d1d9e0"/>
-<text x="226.0" y="429.6" text-anchor="middle" font-size="13" fill="#59636e">Metriken von allen</text>
-<rect x="624.0" y="413.0" width="60.1" height="24.1" rx="12.0" fill="#ffffff" stroke="#d1d9e0"/>
-<text x="654.0" y="429.6" text-anchor="middle" font-size="13" fill="#59636e">Kurven</text>
-<rect x="517.0" y="468.0" width="60.1" height="24.1" rx="12.0" fill="#ffffff" stroke="#d1d9e0"/>
-<text x="547" y="484.6" text-anchor="middle" font-size="13" fill="#59636e">Alarme</text>
-<image href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIiB3aWR0aD0iMTI4IiBoZWlnaHQ9IjEyOCI+CjxkZWZzPjxjbGlwUGF0aCBpZD0iciI+PHJlY3Qgd2lkdGg9IjEwMCIgaGVpZ2h0PSIxMDAiIHJ4PSIyMi41Ii8+PC9jbGlwUGF0aD48L2RlZnM+CjxnIGNsaXAtcGF0aD0idXJsKCNyKSI+PHN2ZyB2aWV3Qm94PSIwIDAgMTAwIDEwMCIgd2lkdGg9IjEwMCIgaGVpZ2h0PSIxMDAiPgogIAogIDxyZWN0IHdpZHRoPSIxMDAiIGhlaWdodD0iMTAwIiBmaWxsPSIjMGI2Mjc0Ii8+CiAgPHJlY3QgeD0iMzEiIHk9IjE1IiB3aWR0aD0iMzgiIGhlaWdodD0iMTIiIHJ4PSI0IiBmaWxsPSIjZjNlYWQ4Ii8+CiAgPHJlY3QgeD0iMjMiIHk9IjMxIiB3aWR0aD0iNTQiIGhlaWdodD0iNTUiIHJ4PSIxNCIgZmlsbD0iI2YzZWFkOCIvPgogIDxwb2x5bGluZSBwb2ludHM9IjM2LDU5IDQ2LDY5IDY0LDQ5IiBmaWxsPSJub25lIiBzdHJva2U9IiMwYjYyNzQiIHN0cm9rZS13aWR0aD0iOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+Cjwvc3ZnPjwvZz4KPC9zdmc+Cg==" x="83" y="194" width="72" height="72"/>
-<text x="119" y="288" text-anchor="middle" font-size="15" font-weight="600" fill="#1f2328">Styr</text>
-<text x="119" y="307" text-anchor="middle" font-size="13" fill="#59636e">Einkauf, Vorrat, Essen</text>
-<image href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIiB3aWR0aD0iMTI4IiBoZWlnaHQ9IjEyOCI+CjxkZWZzPjxjbGlwUGF0aCBpZD0iciI+PHJlY3Qgd2lkdGg9IjEwMCIgaGVpZ2h0PSIxMDAiIHJ4PSIyMi41Ii8+PC9jbGlwUGF0aD48L2RlZnM+CjxnIGNsaXAtcGF0aD0idXJsKCNyKSI+PHN2ZyB2aWV3Qm94PSIwIDAgMTAwIDEwMCIgd2lkdGg9IjEwMCIgaGVpZ2h0PSIxMDAiPgoKPHJlY3Qgd2lkdGg9IjEwMCIgaGVpZ2h0PSIxMDAiIGZpbGw9IiM2RTNCN0UiLz4KPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNTAgNTIpIHNjYWxlKDAuNzYpIHRyYW5zbGF0ZSgtNTAuMyAtNTcpIj4KCTxwYXRoIGQ9Ik0zMyA2MSBMMTIgMzgiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSI3IiBzdHJva2UtbGluZWNhcD0icm91bmQiIGZpbGw9Im5vbmUiLz4KCTxwYXRoIGQ9Ik0xMiA0NiBDMTUuMiA1MC4yIDE2LjYgNTIuNiAxNi42IDU0LjggQTQuNiA0LjYgMCAwIDEgNy40IDU0LjggQzcuNCA1Mi42IDguOCA1MC4yIDEyIDQ2WiIgZmlsbD0iI2ZmZiIvPgoJPHBvbHlnb24gcG9pbnRzPSIzNiw1NCA3Miw1NCA2MywzOCA0NSwzOCIgZmlsbD0iI2ZmZiIvPgoJPHJlY3QgeD0iNDgiIHk9IjI3IiB3aWR0aD0iMTIiIGhlaWdodD0iMTMiIHJ4PSIyLjUiIGZpbGw9IiNmZmYiLz4KCTxyZWN0IHg9IjI5IiB5PSI1MiIgd2lkdGg9IjUwIiBoZWlnaHQ9IjM1IiByeD0iOCIgZmlsbD0iI2ZmZiIvPgoJPHBhdGggZD0iTTc5IDU5IGgzIGE4IDggMCAwIDEgOCA4IHY1IGE4IDggMCAwIDEgLTggOCBoLTMiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSI2LjUiIGZpbGw9Im5vbmUiLz4KPC9nPgo8L3N2Zz48L2c+Cjwvc3ZnPgo=" x="297" y="194" width="72" height="72"/>
-<text x="333" y="288" text-anchor="middle" font-size="15" font-weight="600" fill="#1f2328">Pleje</text>
-<text x="333" y="307" text-anchor="middle" font-size="13" fill="#59636e">Wartung, Filter, Batterien</text>
-<image href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIiB3aWR0aD0iMTI4IiBoZWlnaHQ9IjEyOCI+CjxkZWZzPjxjbGlwUGF0aCBpZD0iciI+PHJlY3Qgd2lkdGg9IjEwMCIgaGVpZ2h0PSIxMDAiIHJ4PSIyMi41Ii8+PC9jbGlwUGF0aD48L2RlZnM+CjxnIGNsaXAtcGF0aD0idXJsKCNyKSI+PHN2ZyB2aWV3Qm94PSIwIDAgNTEyIDUxMiIgd2lkdGg9IjEwMCIgaGVpZ2h0PSIxMDAiPgo8ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB5MT0iMCIgeDI9IjAiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNlMDM5MmIiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNhMzE3MGYiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz4KPHJlY3Qgd2lkdGg9IjUxMiIgaGVpZ2h0PSI1MTIiIGZpbGw9InVybCgjZykiLz4KPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjU2IDI2Mikgc2NhbGUoNS42KSB0cmFuc2xhdGUoLTI4IC0yOCkiIGZpbGw9IiNmZmYiPjxwYXRoIGQ9Ik05LjQzIDQzLjI1TDQ2LjU3IDQzLjI1QzQ4LjggNDMuMjUgNTAuMTEgNDIuMSA1MC4xMSA0MC40MUM1MC4xMSAzOC4wNyA0Ny43NSAzNS45NiA0NS43MSAzMy44N0M0NC4xNiAzMi4yNSA0My43NCAyOC45MyA0My41NyAyNi4yM0M0My4zOSAxNy4yMyA0MS4wMiAxMS4wMiAzNC43NiA4Ljc3QzMzLjg5IDUuNzIgMzEuNDYgMy4yOSAyOC4wMSAzLjI5QzI0LjU0IDMuMjkgMjIuMTMgNS43MiAyMS4yNCA4Ljc3QzE1IDExLjAyIDEyLjYxIDE3LjIzIDEyLjQ1IDI2LjIzQzEyLjI2IDI4LjkzIDExLjg2IDMyLjI1IDEwLjI5IDMzLjg3QzguMjggMzUuOTYgNS44OSAzOC4wNyA1Ljg5IDQwLjQxQzUuODkgNDIuMSA3LjIyIDQzLjI1IDkuNDMgNDMuMjVaTTIwLjg2IDQ2LjQzQzIxLjE0IDQ5Ljg2IDI0LjAzIDUyLjcxIDI4LjAxIDUyLjcxQzMxLjk3IDUyLjcxIDM0Ljg2IDQ5Ljg2IDM1LjE2IDQ2LjQzWiIvPjwvZz4KPC9zdmc+PC9nPgo8L3N2Zz4K" x="511" y="194" width="72" height="72"/>
-<text x="547" y="288" text-anchor="middle" font-size="15" font-weight="600" fill="#1f2328">Vink</text>
-<text x="547" y="307" text-anchor="middle" font-size="13" fill="#59636e">Alarme, Verlauf, Ruhe</text>
-<image href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIiB3aWR0aD0iMTI4IiBoZWlnaHQ9IjEyOCI+CiAgPCEtLSBIdXMtU3ltYm9sIGFiZ2VydW5kZXQgZsO8ciBkYXMgUkVBRE1FLiBRdWVsbGU6IGRvY3MvYmlsZGVyL3N5bWJvbC1ydW5kLnN2ZyBpbSBSZXBvIGh1cy4gLS0+CiAgPHJlY3Qgd2lkdGg9IjEwMCIgaGVpZ2h0PSIxMDAiIHJ4PSIyMi41IiBmaWxsPSIjNDU1NDZBIi8+CiAgPHBhdGggZD0iTTQ1LjUgMTMuNUM0OC4zIDExLjMgNTEuNyAxMS4zIDU0LjUgMTMuNUw4OC41IDQxLjhDOTEuOCA0NC44IDkwLjMgNDkuNSA4NiA0OS41SDgyLjVWODAuNUM4Mi41IDg0LjggNzkuOCA4Ny41IDc1LjUgODcuNUgyNC41QzIwLjIgODcuNSAxNy41IDg0LjggMTcuNSA4MC41VjQ5LjVIMTRDOS43IDQ5LjUgOC4yIDQ0LjggMTEuNSA0MS44WiIgZmlsbD0iI0YzRURFMCIvPgogIDxyZWN0IHg9IjI1LjUiIHk9IjQzLjUiIHdpZHRoPSIyMS41IiBoZWlnaHQ9IjE2IiByeD0iMy4yIiBmaWxsPSIjNDU1NDZBIi8+CiAgPHJlY3QgeD0iNTMiIHk9IjQzLjUiIHdpZHRoPSIyMS41IiBoZWlnaHQ9IjE2IiByeD0iMy4yIiBmaWxsPSIjNDU1NDZBIi8+CiAgPHJlY3QgeD0iMjUuNSIgeT0iNjUuNSIgd2lkdGg9IjIxLjUiIGhlaWdodD0iMTQuNSIgcng9IjMuMiIgZmlsbD0iIzQ1NTQ2QSIvPgogIDxyZWN0IHg9IjUzIiB5PSI2NS41IiB3aWR0aD0iMjEuNSIgaGVpZ2h0PSIxNC41IiByeD0iMy4yIiBmaWxsPSIjNDU1NDZBIi8+CiAgPHJlY3QgeD0iNTUuMiIgeT0iNDUuNyIgd2lkdGg9IjE3LjEiIGhlaWdodD0iMTEuNiIgcng9IjEiIGZpbGw9IiNFOUM0NkEiLz4KPC9zdmc+Cg==" x="725" y="194" width="72" height="72"/>
-<text x="761" y="288" text-anchor="middle" font-size="15" font-weight="600" fill="#1f2328">Hus</text>
-<text x="761" y="307" text-anchor="middle" font-size="13" fill="#59636e">Licht, Türen, Strom</text>
-<rect x="782.8" y="274.2" width="46.4" height="17.6" rx="8.8" fill="#ffffff" stroke="#d1d9e0"/>
-<text x="806" y="286.9" text-anchor="middle" font-size="11" fill="#59636e">im Bau</text>
+<rect x="374.0" y="400" width="132" height="50" rx="14" fill="#f6f8fa" stroke="#d1d9e0"/>
+<text x="440.0" y="421.0" text-anchor="middle" font-size="16" font-weight="600" fill="#1f2328">Alertmanager</text>
+<text x="440.0" y="440.0" text-anchor="middle" font-size="13" fill="#59636e">bündelt Alarme</text>
+<path d="M107.2,85 L107.2,193" fill="none" stroke="#8c959f" stroke-width="1.75" stroke-linejoin="round" marker-start="url(#p)" marker-end="url(#p)"/>
+<path d="M273.6,85 L273.6,193" fill="none" stroke="#8c959f" stroke-width="1.75" stroke-linejoin="round" marker-start="url(#p)" marker-end="url(#p)"/>
+<path d="M440.0,85 L440.0,193" fill="none" stroke="#8c959f" stroke-width="1.75" stroke-linejoin="round" marker-start="url(#p)" marker-end="url(#p)"/>
+<path d="M606.4,85 L606.4,193" fill="none" stroke="#8c959f" stroke-width="1.75" stroke-linejoin="round" marker-start="url(#p)" marker-end="url(#p)"/>
+<path d="M772.8,85 L772.8,193" fill="none" stroke="#8c959f" stroke-width="1.75" stroke-linejoin="round" marker-start="url(#p)" marker-end="url(#p)"/>
+<path d="M145.2,230 L235.60000000000002,230" fill="none" stroke="#8c959f" stroke-width="1.75" stroke-linejoin="round" marker-start="url(#p)" marker-end="url(#p)"/>
+<path d="M311.6,230 L402.0,230" fill="none" stroke="#8c959f" stroke-width="1.75" stroke-linejoin="round" marker-start="url(#p)" marker-end="url(#p)"/>
+<path d="M190.4,337 L190.4,507" fill="none" stroke="#8c959f" stroke-width="1.75" stroke-linejoin="round" marker-end="url(#p)"/>
+<path d="M273.6,507 L273.6,318" fill="none" stroke="#8c959f" stroke-width="1.75" stroke-linejoin="round" marker-end="url(#p)"/>
+<path d="M606.4,507 L606.4,318" fill="none" stroke="#8c959f" stroke-width="1.75" stroke-linejoin="round" marker-end="url(#p)"/>
+<path d="M440.0,507 L440.0,453" fill="none" stroke="#8c959f" stroke-width="1.75" stroke-linejoin="round" marker-end="url(#p)"/>
+<path d="M440.0,397 L440.0,318" fill="none" stroke="#8c959f" stroke-width="1.75" stroke-linejoin="round" marker-start="url(#p)" marker-end="url(#p)"/>
+<path d="M523.2,507 L523.2,242 Q523.2,230 511.20000000000005,230 L478.0,230" fill="none" stroke="#8c959f" stroke-width="1.75" stroke-linejoin="round" marker-end="url(#p)"/>
+<rect x="46.7" y="108.9" width="121.1" height="22.2" rx="11.1" fill="#ffffff" stroke="#d1d9e0"/>
+<text x="107.2" y="124.2" text-anchor="middle" font-size="12" fill="#59636e">Liste, Essensplan</text>
+<rect x="216.2" y="108.9" width="114.8" height="22.2" rx="11.1" fill="#ffffff" stroke="#d1d9e0"/>
+<text x="273.6" y="124.2" text-anchor="middle" font-size="12" fill="#59636e">Zähler, Aufgaben</text>
+<rect x="413.8" y="108.9" width="52.4" height="22.2" rx="11.1" fill="#ffffff" stroke="#d1d9e0"/>
+<text x="440.0" y="124.2" text-anchor="middle" font-size="12" fill="#59636e">Alarme</text>
+<rect x="549.0" y="108.9" width="114.8" height="22.2" rx="11.1" fill="#ffffff" stroke="#d1d9e0"/>
+<text x="606.4" y="124.2" text-anchor="middle" font-size="12" fill="#59636e">Geräte, Schalten</text>
+<rect x="718.5" y="108.9" width="108.6" height="22.2" rx="11.1" fill="#ffffff" stroke="#d1d9e0"/>
+<text x="772.8" y="124.2" text-anchor="middle" font-size="12" fill="#59636e">Belege, Fristen</text>
+<rect x="154.8" y="196.9" width="71.2" height="22.2" rx="11.1" fill="#ffffff" stroke="#d1d9e0"/>
+<text x="190.4" y="212.2" text-anchor="middle" font-size="12" fill="#59636e">Batterien</text>
+<rect x="157.9" y="240.9" width="64.9" height="22.2" rx="11.1" fill="#ffffff" stroke="#d1d9e0"/>
+<text x="190.4" y="256.2" text-anchor="middle" font-size="12" fill="#59636e">Fälliges</text>
+<rect x="321.2" y="196.9" width="71.2" height="22.2" rx="11.1" fill="#ffffff" stroke="#d1d9e0"/>
+<text x="356.8" y="212.2" text-anchor="middle" font-size="12" fill="#59636e">Batterien</text>
+<rect x="311.9" y="240.9" width="89.9" height="22.2" rx="11.1" fill="#ffffff" stroke="#d1d9e0"/>
+<text x="356.8" y="256.2" text-anchor="middle" font-size="12" fill="#59636e">Überfälliges</text>
+<rect x="213.1" y="354.9" width="121.1" height="22.2" rx="11.1" fill="#ffffff" stroke="#d1d9e0"/>
+<text x="273.6" y="370.2" text-anchor="middle" font-size="12" fill="#59636e">alte Zählerstände</text>
+<rect x="367.0" y="354.9" width="146.0" height="22.2" rx="11.1" fill="#ffffff" stroke="#d1d9e0"/>
+<text x="440.0" y="370.2" text-anchor="middle" font-size="12" fill="#59636e">Alarme, Stummschalten</text>
+<rect x="564.6" y="354.9" width="83.6" height="22.2" rx="11.1" fill="#ffffff" stroke="#d1d9e0"/>
+<text x="606.4" y="370.2" text-anchor="middle" font-size="12" fill="#59636e">Stromkurven</text>
+<rect x="126.7" y="413.9" width="127.3" height="22.2" rx="11.1" fill="#ffffff" stroke="#d1d9e0"/>
+<text x="190.4" y="429.2" text-anchor="middle" font-size="12" fill="#59636e">Metriken von allen</text>
+<rect x="413.8" y="468.9" width="52.4" height="22.2" rx="11.1" fill="#ffffff" stroke="#d1d9e0"/>
+<text x="440.0" y="484.2" text-anchor="middle" font-size="12" fill="#59636e">Alarme</text>
+<rect x="497.0" y="468.9" width="52.4" height="22.2" rx="11.1" fill="#ffffff" stroke="#d1d9e0"/>
+<text x="523.2" y="484.2" text-anchor="middle" font-size="12" fill="#59636e">Kurven</text>
+<image href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIiB3aWR0aD0iMTI4IiBoZWlnaHQ9IjEyOCI+CjxkZWZzPjxjbGlwUGF0aCBpZD0iciI+PHJlY3Qgd2lkdGg9IjEwMCIgaGVpZ2h0PSIxMDAiIHJ4PSIyMi41Ii8+PC9jbGlwUGF0aD48L2RlZnM+CjxnIGNsaXAtcGF0aD0idXJsKCNyKSI+PHN2ZyB2aWV3Qm94PSIwIDAgMTAwIDEwMCIgd2lkdGg9IjEwMCIgaGVpZ2h0PSIxMDAiPgogIAogIDxyZWN0IHdpZHRoPSIxMDAiIGhlaWdodD0iMTAwIiBmaWxsPSIjMGI2Mjc0Ii8+CiAgPHJlY3QgeD0iMzEiIHk9IjE1IiB3aWR0aD0iMzgiIGhlaWdodD0iMTIiIHJ4PSI0IiBmaWxsPSIjZjNlYWQ4Ii8+CiAgPHJlY3QgeD0iMjMiIHk9IjMxIiB3aWR0aD0iNTQiIGhlaWdodD0iNTUiIHJ4PSIxNCIgZmlsbD0iI2YzZWFkOCIvPgogIDxwb2x5bGluZSBwb2ludHM9IjM2LDU5IDQ2LDY5IDY0LDQ5IiBmaWxsPSJub25lIiBzdHJva2U9IiMwYjYyNzQiIHN0cm9rZS13aWR0aD0iOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+Cjwvc3ZnPjwvZz4KPC9zdmc+Cg==" x="75.2" y="198" width="64" height="64"/>
+<text x="107.2" y="284" text-anchor="middle" font-size="15" font-weight="600" fill="#1f2328">Styr</text>
+<text x="107.2" y="303" text-anchor="middle" font-size="13" fill="#59636e">Einkauf, Vorrat, Essen</text>
+<image href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIiB3aWR0aD0iMTI4IiBoZWlnaHQ9IjEyOCI+CjxkZWZzPjxjbGlwUGF0aCBpZD0iciI+PHJlY3Qgd2lkdGg9IjEwMCIgaGVpZ2h0PSIxMDAiIHJ4PSIyMi41Ii8+PC9jbGlwUGF0aD48L2RlZnM+CjxnIGNsaXAtcGF0aD0idXJsKCNyKSI+PHN2ZyB2aWV3Qm94PSIwIDAgMTAwIDEwMCIgd2lkdGg9IjEwMCIgaGVpZ2h0PSIxMDAiPgoKPHJlY3Qgd2lkdGg9IjEwMCIgaGVpZ2h0PSIxMDAiIGZpbGw9IiM2RTNCN0UiLz4KPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNTAgNTIpIHNjYWxlKDAuNzYpIHRyYW5zbGF0ZSgtNTAuMyAtNTcpIj4KCTxwYXRoIGQ9Ik0zMyA2MSBMMTIgMzgiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSI3IiBzdHJva2UtbGluZWNhcD0icm91bmQiIGZpbGw9Im5vbmUiLz4KCTxwYXRoIGQ9Ik0xMiA0NiBDMTUuMiA1MC4yIDE2LjYgNTIuNiAxNi42IDU0LjggQTQuNiA0LjYgMCAwIDEgNy40IDU0LjggQzcuNCA1Mi42IDguOCA1MC4yIDEyIDQ2WiIgZmlsbD0iI2ZmZiIvPgoJPHBvbHlnb24gcG9pbnRzPSIzNiw1NCA3Miw1NCA2MywzOCA0NSwzOCIgZmlsbD0iI2ZmZiIvPgoJPHJlY3QgeD0iNDgiIHk9IjI3IiB3aWR0aD0iMTIiIGhlaWdodD0iMTMiIHJ4PSIyLjUiIGZpbGw9IiNmZmYiLz4KCTxyZWN0IHg9IjI5IiB5PSI1MiIgd2lkdGg9IjUwIiBoZWlnaHQ9IjM1IiByeD0iOCIgZmlsbD0iI2ZmZiIvPgoJPHBhdGggZD0iTTc5IDU5IGgzIGE4IDggMCAwIDEgOCA4IHY1IGE4IDggMCAwIDEgLTggOCBoLTMiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSI2LjUiIGZpbGw9Im5vbmUiLz4KPC9nPgo8L3N2Zz48L2c+Cjwvc3ZnPgo=" x="241.60000000000002" y="198" width="64" height="64"/>
+<text x="273.6" y="284" text-anchor="middle" font-size="15" font-weight="600" fill="#1f2328">Pleje</text>
+<text x="273.6" y="303" text-anchor="middle" font-size="13" fill="#59636e">Wartung, Filter, Batterien</text>
+<image href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIiB3aWR0aD0iMTI4IiBoZWlnaHQ9IjEyOCI+CjxkZWZzPjxjbGlwUGF0aCBpZD0iciI+PHJlY3Qgd2lkdGg9IjEwMCIgaGVpZ2h0PSIxMDAiIHJ4PSIyMi41Ii8+PC9jbGlwUGF0aD48L2RlZnM+CjxnIGNsaXAtcGF0aD0idXJsKCNyKSI+PHN2ZyB2aWV3Qm94PSIwIDAgNTEyIDUxMiIgd2lkdGg9IjEwMCIgaGVpZ2h0PSIxMDAiPgo8ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB5MT0iMCIgeDI9IjAiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNlMDM5MmIiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNhMzE3MGYiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz4KPHJlY3Qgd2lkdGg9IjUxMiIgaGVpZ2h0PSI1MTIiIGZpbGw9InVybCgjZykiLz4KPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjU2IDI2Mikgc2NhbGUoNS42KSB0cmFuc2xhdGUoLTI4IC0yOCkiIGZpbGw9IiNmZmYiPjxwYXRoIGQ9Ik05LjQzIDQzLjI1TDQ2LjU3IDQzLjI1QzQ4LjggNDMuMjUgNTAuMTEgNDIuMSA1MC4xMSA0MC40MUM1MC4xMSAzOC4wNyA0Ny43NSAzNS45NiA0NS43MSAzMy44N0M0NC4xNiAzMi4yNSA0My43NCAyOC45MyA0My41NyAyNi4yM0M0My4zOSAxNy4yMyA0MS4wMiAxMS4wMiAzNC43NiA4Ljc3QzMzLjg5IDUuNzIgMzEuNDYgMy4yOSAyOC4wMSAzLjI5QzI0LjU0IDMuMjkgMjIuMTMgNS43MiAyMS4yNCA4Ljc3QzE1IDExLjAyIDEyLjYxIDE3LjIzIDEyLjQ1IDI2LjIzQzEyLjI2IDI4LjkzIDExLjg2IDMyLjI1IDEwLjI5IDMzLjg3QzguMjggMzUuOTYgNS44OSAzOC4wNyA1Ljg5IDQwLjQxQzUuODkgNDIuMSA3LjIyIDQzLjI1IDkuNDMgNDMuMjVaTTIwLjg2IDQ2LjQzQzIxLjE0IDQ5Ljg2IDI0LjAzIDUyLjcxIDI4LjAxIDUyLjcxQzMxLjk3IDUyLjcxIDM0Ljg2IDQ5Ljg2IDM1LjE2IDQ2LjQzWiIvPjwvZz4KPC9zdmc+PC9nPgo8L3N2Zz4K" x="408.0" y="198" width="64" height="64"/>
+<text x="440.0" y="284" text-anchor="middle" font-size="15" font-weight="600" fill="#1f2328">Vink</text>
+<text x="440.0" y="303" text-anchor="middle" font-size="13" fill="#59636e">Alarme, Verlauf, Ruhe</text>
+<image href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIiB3aWR0aD0iMTI4IiBoZWlnaHQ9IjEyOCI+CiAgPCEtLSBIdXMtU3ltYm9sIGFiZ2VydW5kZXQgZsO8ciBkYXMgUkVBRE1FLiBRdWVsbGU6IGRvY3MvYmlsZGVyL3N5bWJvbC1ydW5kLnN2ZyBpbSBSZXBvIGh1cy4gLS0+CiAgPHJlY3Qgd2lkdGg9IjEwMCIgaGVpZ2h0PSIxMDAiIHJ4PSIyMi41IiBmaWxsPSIjNDU1NDZBIi8+CiAgPHBhdGggZD0iTTQ1LjUgMTMuNUM0OC4zIDExLjMgNTEuNyAxMS4zIDU0LjUgMTMuNUw4OC41IDQxLjhDOTEuOCA0NC44IDkwLjMgNDkuNSA4NiA0OS41SDgyLjVWODAuNUM4Mi41IDg0LjggNzkuOCA4Ny41IDc1LjUgODcuNUgyNC41QzIwLjIgODcuNSAxNy41IDg0LjggMTcuNSA4MC41VjQ5LjVIMTRDOS43IDQ5LjUgOC4yIDQ0LjggMTEuNSA0MS44WiIgZmlsbD0iI0YzRURFMCIvPgogIDxyZWN0IHg9IjI1LjUiIHk9IjQzLjUiIHdpZHRoPSIyMS41IiBoZWlnaHQ9IjE2IiByeD0iMy4yIiBmaWxsPSIjNDU1NDZBIi8+CiAgPHJlY3QgeD0iNTMiIHk9IjQzLjUiIHdpZHRoPSIyMS41IiBoZWlnaHQ9IjE2IiByeD0iMy4yIiBmaWxsPSIjNDU1NDZBIi8+CiAgPHJlY3QgeD0iMjUuNSIgeT0iNjUuNSIgd2lkdGg9IjIxLjUiIGhlaWdodD0iMTQuNSIgcng9IjMuMiIgZmlsbD0iIzQ1NTQ2QSIvPgogIDxyZWN0IHg9IjUzIiB5PSI2NS41IiB3aWR0aD0iMjEuNSIgaGVpZ2h0PSIxNC41IiByeD0iMy4yIiBmaWxsPSIjNDU1NDZBIi8+CiAgPHJlY3QgeD0iNTUuMiIgeT0iNDUuNyIgd2lkdGg9IjE3LjEiIGhlaWdodD0iMTEuNiIgcng9IjEiIGZpbGw9IiNFOUM0NkEiLz4KPC9zdmc+Cg==" x="574.4" y="198" width="64" height="64"/>
+<text x="606.4" y="284" text-anchor="middle" font-size="15" font-weight="600" fill="#1f2328">Hus</text>
+<text x="606.4" y="303" text-anchor="middle" font-size="13" fill="#59636e">Licht, Türen, Strom</text>
+<rect x="628.2" y="270.2" width="46.4" height="17.6" rx="8.8" fill="#ffffff" stroke="#d1d9e0"/>
+<text x="651.4" y="282.9" text-anchor="middle" font-size="11" fill="#59636e">im Bau</text>
+<image href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIiB3aWR0aD0iMTI4IiBoZWlnaHQ9IjEyOCI+CiAgPCEtLSBLdml0LVN5bWJvbCBhYmdlcnVuZGV0IGbDvHIgZGFzIFJFQURNRS4gUXVlbGxlOiBkb2NzL2JpbGRlci9zeW1ib2wtcnVuZC5zdmcgaW0gUmVwbyBrdml0LiAtLT4KICA8cmVjdCB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgcng9IjIyLjUiIGZpbGw9IiM0QTQyQjAiLz4KICA8cGF0aCBkPSJNMzIgMTNINjhhNCA0IDAgMCAxIDQgNFY1MEw1MCA2NSAyOCA1MFYxN2E0IDQgMCAwIDEgNC00WiIgZmlsbD0iI2ZmZiIvPgogIDxwYXRoIGQ9Ik0zOSAyN0g2MU0zOSAzOUg1NCIgc3Ryb2tlPSIjNEE0MkIwIiBzdHJva2Utd2lkdGg9IjYuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgPHBhdGggZD0iTTE0IDQ4IDUwIDcyLjUgODYgNDhWODBhNiA2IDAgMCAxLTYgNkgyMGE2IDYgMCAwIDEtNi02WiIgZmlsbD0iI2ZmZiIvPgo8L3N2Zz4K" x="740.8" y="198" width="64" height="64"/>
+<text x="772.8" y="284" text-anchor="middle" font-size="15" font-weight="600" fill="#1f2328">Kvit</text>
+<text x="772.8" y="303" text-anchor="middle" font-size="13" fill="#59636e">Post, Rechnungen, Fristen</text>
+<rect x="794.6" y="270.2" width="46.4" height="17.6" rx="8.8" fill="#ffffff" stroke="#d1d9e0"/>
+<text x="817.8" y="282.9" text-anchor="middle" font-size="11" fill="#59636e">im Bau</text>
 <rect x="24" y="594" width="832" height="42" rx="12" fill="#f6f8fa" stroke="#d1d9e0"/>
 <text x="440" y="620" text-anchor="middle" font-size="13.5" fill="#59636e"><tspan font-weight="600" fill="#1f2328">Ein Gerüst für alle</tspan>  SvelteKit · OpenID Connect · Metriken · App auf dem Home-Bildschirm</text>
 </svg>
