@@ -134,7 +134,7 @@ Wie man eine App installiert, steht in ihrem Repo.
 - Mit Alertmanager zeigt Vink alle Alarme aus dem Monitoring.
 - Home Assistant kann seine Messwerte auch nach VictoriaMetrics schreiben. Das macht die Integration [InfluxDB](https://www.home-assistant.io/integrations/influxdb/), VictoriaMetrics [versteht das Format](https://docs.victoriametrics.com/victoriametrics/integrations/influxdb/). Erst damit findet Pleje dort alte Zählerstände, und Regeln gehen auch. Unsere merkt, wenn der Gefrierschrank im Bryggers mehr Strom zieht als sonst.
 - [Grafana](https://grafana.com/oss/grafana/) macht aus den Werten Kurven. Unseres weiß, wie viel Kaffee wir trinken.
-- Mit einem Schlüssel für die [Claude-API](https://platform.claude.com) liest Kvit Betrag, Frist und Bankverbindung. Der Text geht dafür an Anthropic. Dokumenttypen wie die Lohnabrechnung kann man ausnehmen. Ohne Schlüssel steht an Rechnungen meist nur „Bitte ansehen“.
+- Mit einem Schlüssel für die [Claude-API](https://platform.claude.com) liest Kvit Betrag, Frist und Bankverbindung. Der Text geht dafür an Anthropic, von Kassenbons auch das Bild. Dokumenttypen wie die Lohnabrechnung kann man ausnehmen. Ohne Schlüssel steht an Rechnungen meist nur „Bitte ansehen“.
 
 </details>
 <br clear="right">
@@ -145,10 +145,10 @@ Styr, Pleje und Vink laufen auch allein. Zum Verbinden trägt man Adresse und Sc
 
 <p align="center">
   <picture>
-    <source media="(min-width: 601px) and (prefers-color-scheme: dark)" srcset="grafik/zusammenspiel-dunkel.svg?v=9">
-    <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="grafik/zusammenspiel-schmal-dunkel.svg?v=9">
-    <source media="(max-width: 600px)" srcset="grafik/zusammenspiel-schmal-hell.svg?v=9">
-    <img src="grafik/zusammenspiel-hell.svg?v=9" width="100%" alt="Home Assistant tauscht mit Styr Liste und Essensplan aus, mit Pleje Zähler und Aufgaben, mit Vink Alarme. Hus zeigt und schaltet die Geräte aus Home Assistant. Kvit holt Belege aus Paperless-ngx und trägt Betrag und Frist dort ein. Styr und Pleje teilen sich Batterien und Fälliges, Pleje und Vink Batterien und Überfälliges. Alle fünf schicken Metriken an VictoriaMetrics oder Prometheus. Pleje holt sich dort alte Zählerstände, Vink die Kurve zum Alarm, Hus die Stromkurven. Alarme von dort laufen über Alertmanager zu Vink, und Vink schaltet dort stumm.">
+    <source media="(min-width: 601px) and (prefers-color-scheme: dark)" srcset="grafik/zusammenspiel-dunkel.svg?v=10">
+    <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="grafik/zusammenspiel-schmal-dunkel.svg?v=10">
+    <source media="(max-width: 600px)" srcset="grafik/zusammenspiel-schmal-hell.svg?v=10">
+    <img src="grafik/zusammenspiel-hell.svg?v=10" width="100%" alt="Home Assistant tauscht mit Styr Liste und Essensplan aus, mit Pleje Zähler und Aufgaben, mit Vink Alarme. Hus zeigt und schaltet die Geräte aus Home Assistant. Kvit holt Belege aus Paperless-ngx, trägt Betrag und Frist dort ein und räumt in Styr ein, was auf Kassenbons steht. Styr und Pleje teilen sich Batterien und Fälliges, Pleje und Vink Batterien und Überfälliges. Alle fünf schicken Metriken an VictoriaMetrics oder Prometheus. Pleje holt sich dort alte Zählerstände, Vink die Kurve zum Alarm, Hus die Stromkurven. Alarme von dort laufen über Alertmanager zu Vink, und Vink schaltet dort stumm.">
   </picture>
 </p>
 
@@ -161,6 +161,7 @@ Styr, Pleje und Vink laufen auch allein. Zum Verbinden trägt man Adresse und Sc
 
 **Und sonst:**
 
+- Den Kassenbon scannt man wie jeden anderen Beleg. Kvit liest ihn, und ein Tipp räumt den Einkauf in Styr in den Vorrat. Von der Einkaufsliste ist er dann auch weg.
 - Bleibt eine wichtige Wartung liegen, meldet sich Vink. Abhaken kann man sie gleich dort.
 - Fehlt in den nächsten 30 Tagen ein Filter, steht er in Pleje unter „Bestellen“, mit Teilenummer und Link.
 - In Home Assistant stehen Einkaufsliste, Essensplan, Wartung und Alarme als normale Entitäten, für Dashboards und Automationen.
