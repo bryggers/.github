@@ -168,6 +168,17 @@ Styr, Pleje und Vink laufen auch allein. Zum Verbinden trägt man Adresse und Sc
 
 </details>
 
+### An der Tür klappert es
+
+<picture>
+  <source media="(max-width: 1011px)" srcset="grafik/klap.svg" width="620">
+  <img src="grafik/klap.svg" width="340" align="right" alt="Eine Flipdot-Tafel mit gelben Punkten fragt: Ist hier noch frei?">
+</picture>
+
+Das ist **[Klap](https://github.com/Subnet-Zero/klap)**. Es bringt Text und Zeichnungen auf unser Flipdot, eine Tafel mit 1840 Klappen. Gern wäre es die sechste App im Haus, nur weiß ich bis heute nicht, was es mit den anderen zu besprechen hätte.
+
+Der Platz bleibt frei, bis&nbsp;mir&nbsp;etwas&nbsp;einfällt.<br clear="right">
+
 ### Zum Mitnehmen
 
 Fertige Produkte sind das nicht. Wir benutzen sie, und vielleicht kann jemand etwas davon gebrauchen. Fehler und Wünsche gern als Issue im jeweiligen Repo. Alles steht unter der AGPL-3.0.
