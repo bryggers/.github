@@ -14,7 +14,7 @@
 
 Ich bin kein Entwickler. Die Apps habe ich mit KI gebaut.
 
-[Styr](#keine-mehr-im-vorrat), [Pleje](#gewechselt-und-jetzt) und [Vink](#eine-batterie-wird-leer) kann jeder benutzen. [Hus](#unten-brennt-noch-licht) und [Kvit](#der-schornsteinfeger-war-da) sind noch im Bau: Bei uns laufen sie schon, ihre Repos sind aber noch nicht öffentlich.
+[Styr](#keine-mehr-im-vorrat), [Pleje](#gewechselt-und-jetzt), [Vink](#eine-batterie-wird-leer) und [Kvit](#der-schornsteinfeger-war-da) kann jeder benutzen. [Hus](#unten-brennt-noch-licht) ist noch im Bau: Bei uns läuft es schon, das Repo ist aber noch nicht öffentlich.
 
 Gebaut sind alle gleich, mit SvelteKit in Docker, Anmeldung per OpenID Connect und Metriken. Auf iPhone und iPad liegen sie als Web-App auf dem Home-Bildschirm.<br clear="right">
 
@@ -70,7 +70,7 @@ Seine Rechnung kommt per Mail. Kurz darauf meldet **Kvit** aufs Handy „Schorns
 
 Wer überwiesen hat, hakt sie ab, und der andere erfährt es auch. Selbst überweist Kvit nichts, und Zugang zu einem Konto hat es auch nicht.
 
-Repo: noch nicht öffentlich
+Repo: [kvit](https://github.com/bryggers/kvit)
 
 <details>
 <summary>Was Kvit noch kann</summary>
@@ -145,10 +145,10 @@ Styr, Pleje und Vink laufen auch allein. Zum Verbinden trägt man Adresse und Sc
 
 <p align="center">
   <picture>
-    <source media="(min-width: 601px) and (prefers-color-scheme: dark)" srcset="grafik/zusammenspiel-dunkel.svg?v=10">
-    <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="grafik/zusammenspiel-schmal-dunkel.svg?v=10">
-    <source media="(max-width: 600px)" srcset="grafik/zusammenspiel-schmal-hell.svg?v=10">
-    <img src="grafik/zusammenspiel-hell.svg?v=10" width="100%" alt="Home Assistant tauscht mit Styr Liste und Essensplan aus, mit Pleje Zähler und Aufgaben, mit Vink Alarme. Hus zeigt und schaltet die Geräte aus Home Assistant. Kvit holt Belege aus Paperless-ngx, trägt Betrag und Frist dort ein und räumt in Styr ein, was auf Kassenbons steht. Styr und Pleje teilen sich Batterien und Fälliges, Pleje und Vink Batterien und Überfälliges. Alle fünf schicken Metriken an VictoriaMetrics oder Prometheus. Pleje holt sich dort alte Zählerstände, Vink die Kurve zum Alarm, Hus die Stromkurven. Alarme von dort laufen über Alertmanager zu Vink, und Vink schaltet dort stumm.">
+    <source media="(min-width: 601px) and (prefers-color-scheme: dark)" srcset="grafik/zusammenspiel-dunkel.svg?v=11">
+    <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="grafik/zusammenspiel-schmal-dunkel.svg?v=11">
+    <source media="(max-width: 600px)" srcset="grafik/zusammenspiel-schmal-hell.svg?v=11">
+    <img src="grafik/zusammenspiel-hell.svg?v=11" width="100%" alt="Home Assistant tauscht mit Styr Liste und Essensplan aus, mit Pleje Zähler und Aufgaben, mit Vink Alarme. Hus zeigt und schaltet die Geräte aus Home Assistant. Kvit holt Belege aus Paperless-ngx, trägt Betrag und Frist dort ein und räumt in Styr ein, was auf Kassenbons steht. Styr und Pleje teilen sich Batterien und Fälliges, Pleje und Vink Batterien und Überfälliges. Alle fünf schicken Metriken an VictoriaMetrics oder Prometheus. Pleje holt sich dort alte Zählerstände, Vink die Kurve zum Alarm, Hus die Stromkurven. Alarme von dort laufen über Alertmanager zu Vink, und Vink schaltet dort stumm.">
   </picture>
 </p>
 
