@@ -1,0 +1,14 @@
+name: Etwas vorschlagen
+description: Eine Funktion oder ein Hinweis in der Anleitung fehlt.
+body:
+  - type: textarea
+    id: beispiel
+    attributes:
+      label: Was möchtest du tun?
+      description: Bitte beschreibe ein Beispiel mit erfundenen Daten.
+    validations:
+      required: true
+  - type: textarea
+    id: heute
+    attributes:
+      label: Wie machst du das bisher?
