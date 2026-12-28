@@ -71,11 +71,15 @@ for paar in "${seiten[@]}"; do
   url="https://$HAUS:$port"
   seite=$(curl --cacert probe.crt -fsSL -o /dev/null -w '%{url_effective}' "$url/")
   if test "$app" = kvit; then
-    [[ "$seite" = "$url/anmelden"* ]]
-    test "$(curl --cacert probe.crt -sS -o /dev/null -w '%{http_code}' -H "Origin: $url" \
-      --data 'benutzername=anna&passwort=probewelt&weiter=/neu' "$url/anmelden")" = 303
+    [[ "$seite" = "$url/anmelden"* ]] || { echo 'Kvit zeigt die Anmeldung nicht.'; exit 1; }
+    echo 'Kvit zeigt die Anmeldung.'
+    # Wie das Formular im Browser HTML anfordern. Bei JSON liefert
+    # SvelteKit die Weiterleitung als Ergebnis der Aktion zurück.
+    ziel=$(curl --cacert probe.crt -sSL -b '' -o /dev/null -w '%{http_code} %{url_effective}' \
+      -H "Origin: $url" -H 'Accept: text/html' --data 'benutzername=anna&passwort=probewelt&weiter=/neu' "$url/anmelden")
+    [[ "$ziel" = "200 $url/neu" ]] || { echo "Kvit erreicht Neu nicht (HTTP ${ziel%% *})."; exit 1; }
   else
-    [[ "$seite" = "$url/einrichten"* ]]
+    [[ "$seite" = "$url/einrichten"* ]] || { echo "$app zeigt die Einrichtung nicht."; exit 1; }
   fi
   echo "$app erreicht die erste Seite."
 done
