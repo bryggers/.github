@@ -19,8 +19,16 @@ Portgrenzen hinweg. Betreibe dort nur Dienste, denen du vertraust.
 Die erste Person, die Styr, Pleje oder Vink öffnet, kann das erste Konto anlegen.
 
 Setze `HAUS` auf den vollständigen DNS-Namen des Rechners. Wer bereits einen
-HTTPS-Proxy hat, nimmt dessen Namen und leitet die vier Ports unten jeweils an
-denselben Port auf `127.0.0.1` weiter. In diesem Fall entfällt der Tailscale-Block.
+HTTPS-Proxy hat, nimmt dessen Namen und überspringt den Tailscale-Block.
+Die vier HTTPS-Ports in der Tabelle und in `ORIGIN` bleiben gleich.
+
+Läuft der Proxy direkt auf dem Rechner und lauscht nur auf dessen Netzadresse,
+kann er jeden Port an denselben Port auf `127.0.0.1` weiterleiten. Lauscht er auf
+allen Adressen, braucht Docker freie lokale Ports. Ändere dann vor dem Start
+zum Beispiel in `styr/.env` nur `STYR_PORT=127.0.0.1:13000` und leite HTTPS auf
+Port 3000 an `http://127.0.0.1:13000` weiter. Verfahre mit den anderen Apps genauso.
+In einem Proxy-Container zeigt `127.0.0.1` auf den Proxy selbst. Verwende dort
+ein gemeinsames Docker-Netz und die internen Dienstadressen.
 
 ```bash
 read -rp 'DNS-Name des Rechners: ' HAUS
@@ -41,15 +49,16 @@ vorbereiten() {
   local org=$1 app=$2 port=$3
   mkdir "$app" || return 1
   curl -fsSL "https://raw.githubusercontent.com/$org/$app/main/docker/docker-compose.yml" -o "$app/docker-compose.yml" || return 1
-  printf 'ORIGIN=https://%s:%s\n%s_PORT=127.0.0.1:%s\n' "${HAUS:?}" "$port" "${app^^}" "$port" > "$app/.env"
+  printf 'ORIGIN=https://%s:%s\n%s_PORT=127.0.0.1:%s\n' "${HAUS:?}" "$port" "$(printf '%s' "$app" | tr '[:lower:]' '[:upper:]')" "$port" > "$app/.env"
 }
 vorbereiten sty-re styr 3000 &&
 vorbereiten bryggers pleje 3100 &&
 vorbereiten bryggers vink 3300
 ```
 
-Wer kein Paperless hat, überspringt diesen Block. Für Kvit brauchst du ein eigenes Konto
-in Paperless mit Zugriff auf die Belege, die es verarbeiten soll. Die Adresse des Archivs
+Wer kein Paperless hat, überspringt diesen Block und die Schritte für Kvit.
+Lege für Kvit ein eigenes Dienstkonto in Paperless an. Gib ihm Zugriff auf die
+Belege, die es verarbeiten soll. Die Adresse des Archivs
 und den API-Token trägst du nach dem Start in Kvit ein. Falls der Browser für Paperless
 eine andere Adresse braucht als der Container, trage sie nach diesem Block vor dem Start
 als `PAPERLESS_LINK=https://papier.example.net` in `kvit/.env` ein.
@@ -72,8 +81,8 @@ done
 ```
 
 Für Kvit zeigt `(cd kvit && docker compose exec kvit cat /tmp/kvit-einrichten)`
-den einmaligen Link. Öffne ihn nur selbst. Trage die Adresse aus Sicht des Containers
-und den API-Token aus dem Paperless-Profil ein. Auf demselben Rechner erreicht Kvit
+den einmaligen Link. Öffne ihn nur selbst in einem neuen Tab. Trage die Adresse aus
+Sicht des Containers und den API-Token aus dem Profil des Dienstkontos ein. Auf demselben Rechner erreicht Kvit
 Paperless beispielsweise unter `http://host.docker.internal:8000`. Lass „Nur lesen“ zum Ausprobieren an.
 [So erlaubst du Kvit später Änderungen](https://github.com/bryggers/kvit/blob/main/docs/betrieb.md#einrichten).
 
@@ -83,24 +92,63 @@ Paperless beispielsweise unter `http://host.docker.internal:8000`. Lass „Nur l
 |---|---|
 | `https://haus.example.net:3000` | In Styr das erste Konto anlegen und etwas auf die Einkaufsliste setzen. |
 | `https://haus.example.net:3100` | In Pleje ein Konto und ein Gerät anlegen. Für Batterien aus Home Assistant brauchst du Battery Notes. |
-| `https://haus.example.net:3300` | In Vink das Konto anlegen und unter Quellen einen Meldeweg einrichten. |
-| `https://haus.example.net:3400` | In Kvit mit dem Konto aus Paperless anmelden. Das Archiv bleibt in Paperless. |
+| `https://haus.example.net:3300` | In Vink das erste Konto anlegen. Ohne eigenes Monitoring kannst du „Quellen“ überspringen und unten mit Pleje den ersten Alarm ausprobieren. |
+| `https://haus.example.net:3400` | In Kvit mit dem persönlichen Paperless-Konto anmelden. Suche unter „Ablage“ nach einem bekannten Beleg. „Neu“ kann anfangs leer sein. |
 
 Für Mitteilungen auf dem iPhone die jeweilige App in Safari über „Teilen“ zum
 Home-Bildschirm hinzufügen, dort öffnen und Mitteilungen erlauben.
 
+## Eine zweite Person einladen
+
+Öffne in Styr, Pleje und Vink jeweils **Profilbild › Personen › Person einladen**.
+Gib der zweiten Person die drei Links direkt weiter. Jeder Link gilt sieben Tage
+und lässt sich einmal verwenden. Die Person legt in jeder App ein eigenes Konto an.
+In Styr dürfen alle mit einem lokalen Konto weitere Personen einladen. Eine
+besondere Kinderrolle gibt es dort nicht.
+
+Zum Ausprobieren setzt du in Styr Milch auf die Liste. Die zweite Person hakt
+sie ab. Sobald du die Milch im Wagen siehst, ergänze Brot. Es sollte bei der
+anderen Person ohne Neuladen erscheinen.
+
+Für Kvit braucht jede Person ein eigenes Paperless-Konto mit Leserechten.
+Kvit zeigt eigene Belege und solche ohne Besitzer. Einzelne Freigaben aus
+Paperless übernimmt Kvit nicht. Behaltet den API-Token beim Dienstkonto.
+
 ## Verbinden
 
 In Pleje auf das Profilbild tippen. Unter „Gefunden“ stehen Styr und Vink.
-Kvit findet Styr in den Einstellungen. Dafür musst du mit einem Konto
-angemeldet sein, das in Paperless Superuser ist. Vergleiche die Adresse mit der Tabelle.
-Auf „Verbinden“ tippen, in der anderen App die Zahl vergleichen und erlauben.
+Vergleiche die Adresse mit der Tabelle. Auf „Verbinden“ tippen, in der
+anderen App die Zahl vergleichen und bei Übereinstimmung erlauben.
+
+**Kvit ohne KI.** Mit festen Regeln erkennt Kvit unter anderem Zahlungsdaten
+aus E-Rechnungen und GiroCodes. Einzelne Artikel aus Kassenbons brauchen
+eine KI, die Bilder lesen kann. Ohne sie kannst du die Verbindung zu Styr
+überspringen. `KI_ANBIETER=aus` schaltet die KI aus. „Nur lesen“ regelt
+unabhängig davon, ob Kvit das Archiv ändern darf.
+
+Wer Kvit mit Styr verbinden möchte, findet Styr in den Einstellungen von Kvit.
+Dafür muss die angemeldete Person in Paperless Superuser sein. Prüfe wie bei
+Pleje die Adresse und die Zahl.
 
 Fehlt ein Eintrag, müssen auch die Container den DNS-Namen erreichen und dem
 HTTPS-Zertifikat vertrauen. Bei getrennten internen Adressen hilft
 `EIGENE_ADRESSE` in der jeweiligen `.env`. `localhost` im Container meint nur
 diesen Container. Hinter einem Proxy die Ports auf dem Rechner an
 `127.0.0.1` gebunden lassen.
+
+## Der erste Alarm ohne Alertmanager
+
+1. Verbinde Pleje mit Vink. Prüfe in Pleje unter **Verbindungen › Vink**,
+   ob **Überfälliges melden** eingeschaltet ist.
+2. Lege in Pleje aus den Vorlagen eine Spülmaschine als Testgerät an.
+   Tippe auf **Geräte**. Siehst du noch die Vorlagen, tippe erneut auf
+   **Geräte**. Öffne die Spülmaschine, tippe auf **Sieb reinigen** und
+   sichere eine letzte Reinigung vor etwa 80 Tagen.
+3. Öffne **Sieb reinigen** erneut. Schalte unter **Aufgabe bearbeiten**
+   den Schalter **Wichtig** ein und sichere die Aufgabe.
+4. In Vink erscheint unter **Aktiv** der Alarm für das überfällige Sieb.
+   Trage in Pleje die Reinigung für heute ein. Der Alarm verschwindet wieder.
+   Sind keine weiteren Alarme aktiv, steht dort „Alles ruhig“.
 
 ## Sichern und aktualisieren
 
