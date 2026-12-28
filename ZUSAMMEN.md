@@ -40,7 +40,7 @@ umask 077
 vorbereiten() {
   local org=$1 app=$2 port=$3
   mkdir "$app" || return 1
-  curl -fsSL "https://raw.githubusercontent.com/$org/$app/${BRYGGERS_STAND:-main}/docker/docker-compose.yml" -o "$app/docker-compose.yml" || return 1
+  curl -fsSL "https://raw.githubusercontent.com/$org/$app/main/docker/docker-compose.yml" -o "$app/docker-compose.yml" || return 1
   printf 'ORIGIN=https://%s:%s\n%s_PORT=127.0.0.1:%s\n' "${HAUS:?}" "$port" "${app^^}" "$port" > "$app/.env"
 }
 vorbereiten sty-re styr 3000 &&
@@ -48,22 +48,14 @@ vorbereiten bryggers pleje 3100 &&
 vorbereiten bryggers vink 3300
 ```
 
-Kvit braucht die Adresse von Paperless aus Sicht des Containers. Auf demselben
-Rechner ist das zum Beispiel `http://host.docker.internal:8000`. Setze dann auch
-`PAPERLESS_LINK` für den Browser in `kvit/.env`. Lege in Paperless ein eigenes
-Konto an. Es braucht Zugriff auf alle Belege, die es verarbeiten soll.
-Starte im Lesebetrieb. Erst wenn Kvit in Paperless schreiben darf, entfernst du
-`PAPERLESS_NUR_LESEN=an` und startest Kvit erneut. Wer kein Paperless hat,
-überspringt den nächsten Block.
+Wer kein Paperless hat, überspringt diesen Block. Für Kvit brauchst du ein eigenes Konto
+in Paperless mit Zugriff auf die Belege, die es verarbeiten soll. Die Adresse des Archivs
+und den API-Token trägst du nach dem Start in Kvit ein. Falls der Browser für Paperless
+eine andere Adresse braucht als der Container, trage sie nach diesem Block vor dem Start
+als `PAPERLESS_LINK=https://papier.example.net` in `kvit/.env` ein.
 
 ```bash
-vorbereiten bryggers kvit 3400 && {
-read -rp 'Adresse von Paperless: ' PAPIER
-read -rsp 'API-Token aus dem Paperless-Profil: ' ZUGANG
-printf '\n'
-printf 'PAPERLESS_URL=%s\nPAPERLESS_TOKEN=%s\nPAPERLESS_NUR_LESEN=an\n' "${PAPIER:?}" "${ZUGANG:?}" >> kvit/.env
-unset ZUGANG
-}
+vorbereiten bryggers kvit 3400
 ```
 
 ## Starten
@@ -78,6 +70,12 @@ for app in styr pleje vink kvit; do
   fi
 done
 ```
+
+Für Kvit zeigt `(cd kvit && docker compose exec kvit cat /tmp/kvit-einrichten)`
+den einmaligen Link. Öffne ihn nur selbst. Trage die Adresse aus Sicht des Containers
+und den API-Token aus dem Paperless-Profil ein. Auf demselben Rechner erreicht Kvit
+Paperless beispielsweise unter `http://host.docker.internal:8000`. Lass „Nur lesen“ zum Ausprobieren an.
+[So erlaubst du Kvit später Änderungen](https://github.com/bryggers/kvit/blob/main/docs/betrieb.md#einrichten).
 
 Öffne die Adressen mit deinem DNS-Namen anstelle von `haus.example.net`.
 

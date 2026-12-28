@@ -13,7 +13,7 @@ permissions:
 jobs:
   installation:
     strategy:
-      max-parallel: 1
+      max-parallel: 2
       fail-fast: false
       matrix:
         paperless: ['ja', 'nein']
@@ -30,4 +30,16 @@ jobs:
       - run: bash .github/probe/zusammen.sh
         env:
           MIT_PAPERLESS: ${{ matrix.paperless }}
-          BRYGGERS_STAND: ${{ github.head_ref == 'zusammen' && 'haushalte' || 'main' }}
+
+  umstieg:
+    strategy:
+      fail-fast: false
+      matrix:
+        app: [pleje, vink, styr]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - run: bash .github/probe/umstieg.sh "${{ matrix.app }}"

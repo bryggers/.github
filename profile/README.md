@@ -126,7 +126,7 @@ Repo: noch nicht öffentlich
 
 Hus braucht außerdem [Home Assistant](https://www.home-assistant.io). Pleje bekommt von dort Zähler, Batterien und Wetter, Vink die Alarme aus dem Haus. Kvit braucht [Paperless-ngx](https://github.com/paperless-ngx/paperless-ngx), das Archiv für Post und Belege.
 
-Wie man eine App installiert, steht in ihrem Repo.
+Wie Styr, Pleje, Vink und Kvit auf einem Rechner laufen, zeigt die [gemeinsame Anleitung](https://github.com/bryggers/.github/blob/main/ZUSAMMEN.md). Wie man eine App installiert, steht in ihrem Repo.
 
 <details>
 <summary>Nicht nötig, aber sinnvoll</summary>

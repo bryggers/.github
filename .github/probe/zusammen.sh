@@ -13,8 +13,8 @@ node "$hier/.github/probe/https.mjs" &
 proxy=$!
 trap 'kill "$proxy" 2>/dev/null || true' EXIT
 
-# Die Apps nacheinander bauen. Auf einem Testzweig gehört auch die
-# Compose-Datei zum getesteten Stand. Sonst gilt die Fassung von main.
+# Ein neuer Haushalt lädt die öffentlichen Abbilder mit der Compose-Datei.
+# Die Quellen dienen nur zum Abgleich und für das nachgestellte Paperless.
 apps=(styr pleje vink)
 seiten=(styr:3000 pleje:3100 vink:3300)
 wege=(styr:3100 pleje:3000 pleje:3300 vink:3100)
@@ -28,10 +28,8 @@ for app in "${apps[@]}"; do
   org=bryggers
   if test "$app" = styr; then org=sty-re; fi
   repo="https://github.com/$org/$app.git"
-  git clone --quiet --depth 1 --branch "${BRYGGERS_STAND:-main}" "$repo" "quellen/$app"
+  git clone --quiet --depth 1 --branch main "$repo" "quellen/$app"
   git -C "quellen/$app" rev-parse HEAD
-  docker build -q -t "$app:probe" "quellen/$app/app"
-  export "${app^^}_IMAGE=$app:probe"
 done
 if test "$MIT_PAPERLESS" = ja; then
   (
@@ -50,7 +48,7 @@ awk '/^```bash$/ {an=1; n++; next} /^```$/ {an=0} an {print > ("schritt" n)} END
 source schritt1 <<< "$HAUS"
 source schritt2
 if test "$MIT_PAPERLESS" = ja; then
-  source schritt3 <<< $'http://host.docker.internal:59110\nprobewelt'
+  source schritt3
 fi
 for app in "${apps[@]}"; do
   cmp "$app/docker-compose.yml" "quellen/$app/docker/docker-compose.yml"
@@ -71,6 +69,13 @@ for paar in "${seiten[@]}"; do
   url="https://$HAUS:$port"
   seite=$(curl --cacert probe.crt -fsSL -o /dev/null -w '%{url_effective}' "$url/")
   if test "$app" = kvit; then
+    [[ "$seite" = "$url/einrichten" ]]
+    link=$(cd kvit && docker compose exec -T kvit cat /tmp/kvit-einrichten)
+    test "${link%#*}" = "$seite"
+    seite=$(curl --cacert probe.crt -fsSL -o /dev/null -w '%{url_effective}' \
+      -H "Origin: $url" -H 'Accept: text/html' --data-urlencode "code=${link#*#}" \
+      --data 'adresse=http://host.docker.internal:59110&token=probewelt&lesen=an' "$seite")
+    unset link
     [[ "$seite" = "$url/anmelden"* ]] || { echo 'Kvit zeigt die Anmeldung nicht.'; exit 1; }
     echo 'Kvit zeigt die Anmeldung.'
     # Wie das Formular im Browser HTML anfordern. Bei JSON liefert
