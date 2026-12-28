@@ -12,6 +12,11 @@ permissions:
 
 jobs:
   installation:
+    strategy:
+      max-parallel: 1
+      fail-fast: false
+      matrix:
+        paperless: ['nein']
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
@@ -24,4 +29,5 @@ jobs:
           package-manager-cache: false
       - run: bash .github/probe/zusammen.sh
         env:
+          MIT_PAPERLESS: ${{ matrix.paperless }}
           BRYGGERS_STAND: ${{ github.head_ref == 'zusammen' && 'haushalte' || 'main' }}

@@ -15,8 +15,16 @@ trap 'kill "$proxy" 2>/dev/null || true' EXIT
 
 # Die Apps nacheinander bauen. Auf einem Testzweig gehört auch die
 # Compose-Datei zum getesteten Stand. Sonst gilt die Fassung von main.
+apps=(styr pleje vink)
+seiten=(styr:3000 pleje:3100 vink:3300)
+wege=(styr:3100 pleje:3000 pleje:3300 vink:3100)
+if test "$MIT_PAPERLESS" = ja; then
+  apps+=(kvit)
+  seiten+=(kvit:3400)
+  wege+=(kvit:3000 styr:3400)
+fi
 mkdir quellen
-for app in styr pleje vink kvit; do
+for app in "${apps[@]}"; do
   org=bryggers
   if test "$app" = styr; then org=sty-re; fi
   repo="https://github.com/$org/$app.git"
@@ -25,12 +33,14 @@ for app in styr pleje vink kvit; do
   docker build -q -t "$app:probe" "quellen/$app/app"
   export "${app^^}_IMAGE=$app:probe"
 done
-(
-  cd quellen/kvit/app
-  exec env WELT_ADRESSE=0.0.0.0 node --experimental-strip-types werkzeuge/probewelt/server.ts
-) > welt.log 2>&1 &
-papier=$!
-trap 'kill "$proxy" "$papier" 2>/dev/null || true' EXIT
+if test "$MIT_PAPERLESS" = ja; then
+  (
+    cd quellen/kvit/app
+    exec env WELT_ADRESSE=0.0.0.0 node --experimental-strip-types werkzeuge/probewelt/server.ts
+  ) > welt.log 2>&1 &
+  papier=$!
+  trap 'kill "$proxy" "$papier" 2>/dev/null || true' EXIT
+fi
 # Der lokale HTTPS-Proxy übernimmt die Rolle von Tailscale Serve.
 # Dessen Block wird auf Syntax geprüft, aber nicht mit einem Konto verbunden.
 awk '/^```bash tailscale$/ {an=1; next} /^```$/ {an=0} an' "$hier/ZUSAMMEN.md" > tailscale.sh
@@ -39,8 +49,10 @@ bash -n tailscale.sh
 awk '/^```bash$/ {an=1; n++; next} /^```$/ {an=0} an {print > ("schritt" n)} END {exit n!=4}' "$hier/ZUSAMMEN.md"
 source schritt1 <<< "$HAUS"
 source schritt2
-source schritt3 <<< $'http://host.docker.internal:59110\nprobewelt'
-for app in styr pleje vink kvit; do
+if test "$MIT_PAPERLESS" = ja; then
+  source schritt3 <<< $'http://host.docker.internal:59110\nprobewelt'
+fi
+for app in "${apps[@]}"; do
   cmp "$app/docker-compose.yml" "quellen/$app/docker/docker-compose.yml"
   cat > "$app/docker-compose.override.yml" <<YML
 services:
@@ -53,7 +65,7 @@ YML
 done
 source schritt4
 
-for paar in styr:3000 pleje:3100 vink:3300 kvit:3400; do
+for paar in "${seiten[@]}"; do
   app=${paar%:*}
   port=${paar#*:}
   url="https://$HAUS:$port"
@@ -68,7 +80,7 @@ for paar in styr:3000 pleje:3100 vink:3300 kvit:3400; do
   echo "$app erreicht die erste Seite."
 done
 
-for paar in styr:3100 pleje:3000 pleje:3300 vink:3100 kvit:3000 styr:3400; do
+for paar in "${wege[@]}"; do
   (cd "${paar%:*}" && docker compose exec -T "${paar%:*}" node --input-type=module -e '
     const url = new URL(process.env.ORIGIN);
     url.port = process.argv[1];
