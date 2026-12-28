@@ -35,11 +35,16 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        app: [pleje, vink, styr]
+        app: [pleje, vink, styr, kvit]
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
+      - if: matrix.app == 'kvit'
+        uses: actions/setup-node@v7
+        with:
+          node-version: 26
+          package-manager-cache: false
       - run: bash .github/probe/umstieg.sh "${{ matrix.app }}"
