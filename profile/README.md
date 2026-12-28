@@ -143,12 +143,14 @@ Wie man eine App installiert, steht in ihrem Repo.
 
 Styr, Pleje und Vink laufen auch allein. Zum Verbinden trägt man Adresse und Schlüssel auf einer Seite ein, die andere kennt den Rest dann auch.
 
+Im Bild zeigt die Farbe, von welcher App etwas kommt. Grau kommt von den anderen Programmen.
+
 <p align="center">
   <picture>
-    <source media="(min-width: 601px) and (prefers-color-scheme: dark)" srcset="grafik/zusammenspiel-dunkel.svg?v=11">
-    <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="grafik/zusammenspiel-schmal-dunkel.svg?v=11">
-    <source media="(max-width: 600px)" srcset="grafik/zusammenspiel-schmal-hell.svg?v=11">
-    <img src="grafik/zusammenspiel-hell.svg?v=11" width="100%" alt="Home Assistant tauscht mit Styr Liste und Essensplan aus, mit Pleje Zähler und Aufgaben, mit Vink Alarme. Hus zeigt und schaltet die Geräte aus Home Assistant. Kvit holt Belege aus Paperless-ngx, trägt Betrag und Frist dort ein und räumt in Styr ein, was auf Kassenbons steht. Styr und Pleje teilen sich Batterien und Fälliges, Pleje und Vink Batterien und Überfälliges. Alle fünf schicken Metriken an VictoriaMetrics oder Prometheus. Pleje holt sich dort alte Zählerstände, Vink die Kurve zum Alarm, Hus die Stromkurven. Alarme von dort laufen über Alertmanager zu Vink, und Vink schaltet dort stumm.">
+    <source media="(min-width: 1012px) and (prefers-color-scheme: dark)" srcset="grafik/zusammenspiel-dunkel.svg?v=12">
+    <source media="(max-width: 1011px) and (prefers-color-scheme: dark)" srcset="grafik/zusammenspiel-schmal-dunkel.svg?v=12" width="400">
+    <source media="(max-width: 1011px)" srcset="grafik/zusammenspiel-schmal-hell.svg?v=12" width="400">
+    <img src="grafik/zusammenspiel-hell.svg?v=12" width="100%" alt="Kvit holt Belege aus Paperless-ngx, trägt Betrag und Frist dort ein und räumt in Styr ein, was auf Kassenbons steht. Styr sagt Pleje, welche Batterien im Vorrat sind. Pleje bucht dort Verbrauchtes aus, setzt Fehlendes auf die Einkaufsliste und sagt, was fällig ist. Vink erfährt von Pleje, was überfällig ist, welche Batterie ein Gerät braucht und ob noch eine da ist. Zurück kommt, was erledigt ist und was fehlt. Home Assistant schickt Zähler, Batterien und Wetter an Pleje, Alarme aus dem Haus an Vink, den Stand der Geräte an Hus und Änderungen an Liste und Essensplan an Styr. Es bekommt Liste und Essensplan von Styr, Aufgaben von Pleje und alle Alarme von Vink, und Hus schaltet darüber die Geräte. Alle fünf schicken Metriken an VictoriaMetrics oder Prometheus. Pleje holt sich dort alte Zählerstände, Vink die Kurve zum Alarm, Hus die Stromkurven. Alarme von dort laufen über Alertmanager zu Vink, und Vink schaltet dort stumm.">
   </picture>
 </p>
 
