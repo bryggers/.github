@@ -67,3 +67,32 @@ console.log(`${RUNDEN * 2} Runden in ${Math.round((performance.now() - ab) / 100
 assert.equal(schief.length, 0, schief.join('\n'));
 assert.ok(zahl['verbunden/verbunden'] >= 2);
 console.log('Beide Seiten stimmen in allen Runden überein.');
+
+// Beim ersten Verbinden von Kvit und Styr gibt nur Styr Zugriff.
+// Beide müssen dieselbe Zahl zeigen und die Verbindung anschließend kennen.
+if (process.env.MIT_PAPERLESS === 'ja') {
+	W.kvit = basis + ':3400';
+	SEITE.kvit = '/einstellungen';
+	const r = await fetch(W.kvit + '/anmelden', {
+		method: 'POST', redirect: 'manual', headers: { origin: W.kvit, accept: 'text/html' },
+		body: new URLSearchParams({ benutzername: 'anna', passwort: 'probewelt' })
+	});
+	assert.equal(r.status, 303, 'Anmeldung bei Kvit');
+	kekse.kvit = r.headers.getSetCookie().map((k) => k.split(';')[0]).join('; ');
+	const weg = '/einstellungen/klopfen';
+	let zustand;
+	for (let i = 0; i < 40; i++) {
+		zustand = await holen('kvit', weg);
+		if (zustand.gefunden) break;
+		await warten(500);
+	}
+	assert.ok(zustand.gefunden?.some((n) => n.url === W.styr && n.klopfen), 'Styr unter Gefunden');
+	assert.equal(await tun('kvit', 'klopfen', { app: 'styr', url: W.styr }), 'success');
+	const [frage] = await fragen('styr', 'kvit');
+	const lage = await holen('kvit', weg + '?app=styr');
+	assert.ok(frage && frage.zahl && frage.zahl === lage.zahl, 'Gleiche Zahl in Kvit und Styr');
+	assert.equal(await tun('styr', 'klopfen_erlauben', { app: 'kvit', nr: frage.nr }), 'success');
+	assert.equal((await holen('kvit', weg)).verbunden, true);
+	assert.ok((await holen('styr', '/einstellungen/verbindungen/klopfen')).verbunden.includes('kvit'));
+	console.log('Kvit und Styr zeigen dieselbe Zahl und bestätigen die Verbindung.');
+}

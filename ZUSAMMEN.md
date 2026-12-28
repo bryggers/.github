@@ -94,7 +94,8 @@ Home-Bildschirm hinzufügen, dort öffnen und Mitteilungen erlauben.
 ## Verbinden
 
 In Pleje auf das Profilbild tippen. Unter „Gefunden“ stehen Styr und Vink.
-Kvit findet Styr in den Einstellungen. Vergleiche die Adresse mit der Tabelle.
+Kvit findet Styr in den Einstellungen. Dafür musst du mit einem Konto
+angemeldet sein, das in Paperless Superuser ist. Vergleiche die Adresse mit der Tabelle.
 Auf „Verbinden“ tippen, in der anderen App die Zahl vergleichen und erlauben.
 
 Fehlt ein Eintrag, müssen auch die Container den DNS-Namen erreichen und dem
