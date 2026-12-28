@@ -16,7 +16,7 @@ jobs:
       max-parallel: 1
       fail-fast: false
       matrix:
-        paperless: ['nein']
+        paperless: ['ja', 'nein']
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
