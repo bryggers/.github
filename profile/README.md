@@ -16,7 +16,7 @@ Ich bin kein Entwickler. Die Apps habe ich mit KI gebaut.
 
 [Styr](#keine-mehr-im-vorrat), [Pleje](#gewechselt-und-jetzt), [Vink](#eine-batterie-wird-leer) und [Kvit](#der-schornsteinfeger-war-da) kann jeder benutzen. [Hus](#unten-brennt-noch-licht) ist noch im Bau: Bei uns läuft es schon, das Repo ist aber noch nicht öffentlich.
 
-Gebaut sind alle gleich, mit SvelteKit in Docker, Anmeldung per OpenID Connect und Metriken. Auf iPhone und iPad liegen sie als Web-App auf dem Home-Bildschirm.<br clear="right">
+[Welche App brauche ich?](https://github.com/bryggers/.github/blob/main/EINSTIEG.md) · [Vier Apps auf einem Rechner installieren](https://github.com/bryggers/.github/blob/main/ZUSAMMEN.md)<br clear="right">
 
 ### Eine Batterie wird leer
 
@@ -134,14 +134,14 @@ Wie Styr, Pleje, Vink und Kvit auf einem Rechner laufen, zeigt die [gemeinsame A
 - Mit Alertmanager zeigt Vink alle Alarme aus dem Monitoring.
 - Home Assistant kann seine Messwerte auch nach VictoriaMetrics schreiben. Das macht die Integration [InfluxDB](https://www.home-assistant.io/integrations/influxdb/), VictoriaMetrics [versteht das Format](https://docs.victoriametrics.com/victoriametrics/integrations/influxdb/). Erst damit findet Pleje dort alte Zählerstände, und Regeln gehen auch. Unsere merkt, wenn der Gefrierschrank im Bryggers mehr Strom zieht als sonst.
 - [Grafana](https://grafana.com/oss/grafana/) macht aus den Werten Kurven. Unseres weiß, wie viel Kaffee wir trinken.
-- Mit einem Schlüssel für die [Claude-API](https://platform.claude.com) liest Kvit Betrag, Frist und Bankverbindung. Der Text geht dafür an Anthropic, von Kassenbons auch das Bild. Dokumenttypen wie die Lohnabrechnung kann man ausnehmen. Ohne Schlüssel steht an Rechnungen meist nur „Bitte ansehen“.
+- Kvit erkennt Zahlungsdaten aus E-Rechnungen und GiroCodes auch ohne KI. Für die einzelnen Artikel auf einem Kassenbon braucht es eine KI, die Bilder lesen kann. [Welche Daten wohin gehen](https://github.com/bryggers/kvit/blob/main/docs/betrieb.md#lesen-mit-und-ohne-ki)
 
 </details>
 <br clear="right">
 
 ### Wie sie zusammenarbeiten
 
-Styr, Pleje und Vink laufen auch allein. Zum Verbinden trägt man Adresse und Schlüssel auf einer Seite ein, die andere kennt den Rest dann auch.
+Styr, Pleje und Vink laufen auch allein. Auf einem Rechner finden sich die Apps über ihre Standardports. Zum Verbinden prüfst du die Adresse und vergleichst die Zahl auf beiden Seiten.
 
 Im Bild zeigt die Farbe, von welcher App etwas kommt. Grau kommt von den anderen Programmen.
 
@@ -163,7 +163,7 @@ Im Bild zeigt die Farbe, von welcher App etwas kommt. Grau kommt von den anderen
 
 **Und sonst:**
 
-- Den Kassenbon scannt man wie jeden anderen Beleg. Kvit liest ihn, und ein Tipp räumt den Einkauf in Styr in den Vorrat. Von der Einkaufsliste ist er dann auch weg.
+- Den Kassenbon scannt man wie jeden anderen Beleg. Mit einer passenden KI liest Kvit die Artikel, und ein Tipp räumt den Einkauf in Styr in den Vorrat. Von der Einkaufsliste ist er dann auch weg.
 - Bleibt eine wichtige Wartung liegen, meldet sich Vink. Abhaken kann man sie gleich dort.
 - Fehlt in den nächsten 30 Tagen ein Filter, steht er in Pleje unter „Bestellen“, mit Teilenummer und Link.
 - In Home Assistant stehen Einkaufsliste, Essensplan, Wartung und Alarme als normale Entitäten, für Dashboards und Automationen.
@@ -183,7 +183,7 @@ Der Platz bleibt frei, bis&nbsp;mir&nbsp;etwas&nbsp;einfällt.<br clear="right">
 
 ### Zum Mitnehmen
 
-Fertige Produkte sind das nicht. Wir benutzen sie, und vielleicht kann jemand etwas davon gebrauchen. Fehler und Wünsche gern als Issue im jeweiligen Repo. Alles steht unter der AGPL-3.0.
+Fertige Produkte sind das nicht. Wir benutzen sie, und vielleicht kann jemand etwas davon gebrauchen. [Fehler und Wünsche](https://github.com/bryggers/.github/blob/main/EINSTIEG.md#fehler-oder-wunsch-melden) gern mit einem erfundenen Beispiel. Die Meldungen sind öffentlich. Alles steht unter der AGPL-3.0.
 
 Das Haus und der Schornsteinfeger auf den Bildern sind erfunden, die Apps nicht.
 

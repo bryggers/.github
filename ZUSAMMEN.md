@@ -2,7 +2,8 @@
 
 Styr führt Einkaufsliste und Vorrat. Pleje kennt die Geräte und ihre Batterien.
 Vink meldet Alarme. Kvit liest Belege aus Paperless-ngx. Jede App hat ihre
-eigene Datenbank und funktioniert auch allein.
+eigene Datenbank und funktioniert auch allein. Wenn du erst einmal eine
+App ausprobieren möchtest, hilft dir [die Auswahl](EINSTIEG.md).
 
 Du brauchst Linux mit Docker Compose ab 2.24, Bash und curl. Für Kvit brauchst
 du außerdem [Paperless-ngx ab 3.1](https://github.com/bryggers/kvit/blob/main/docs/betrieb.md).
@@ -20,7 +21,8 @@ Die erste Person, die Styr, Pleje oder Vink öffnet, kann das erste Konto anlege
 
 Setze `HAUS` auf den vollständigen DNS-Namen des Rechners. Wer bereits einen
 HTTPS-Proxy hat, nimmt dessen Namen und überspringt den Tailscale-Block.
-Die vier HTTPS-Ports in der Tabelle und in `ORIGIN` bleiben gleich.
+Die HTTPS-Ports in der Tabelle und in `ORIGIN` bleiben gleich.
+Ohne Kvit streichst du im Tailscale-Block die 3400.
 
 Läuft der Proxy direkt auf dem Rechner und lauscht nur auf dessen Netzadresse,
 kann er jeden Port an denselben Port auf `127.0.0.1` weiterleiten. Lauscht er auf
@@ -28,7 +30,9 @@ allen Adressen, braucht Docker freie lokale Ports. Ändere dann vor dem Start
 zum Beispiel in `styr/.env` nur `STYR_PORT=127.0.0.1:13000` und leite HTTPS auf
 Port 3000 an `http://127.0.0.1:13000` weiter. Verfahre mit den anderen Apps genauso.
 In einem Proxy-Container zeigt `127.0.0.1` auf den Proxy selbst. Verwende dort
-ein gemeinsames Docker-Netz und die internen Dienstadressen.
+ein gemeinsames Docker-Netz für den Proxy und die App-Dienste. Lass die
+Datenbanken in den eigenen Netzen der jeweiligen App. Die App-Dienste
+brauchen weiterhin auch ihr eigenes Netz.
 
 ```bash
 read -rp 'DNS-Name des Rechners: ' HAUS
@@ -82,8 +86,10 @@ done
 
 Für Kvit zeigt `(cd kvit && docker compose exec kvit cat /tmp/kvit-einrichten)`
 den einmaligen Link. Öffne ihn nur selbst in einem neuen Tab. Trage die Adresse aus
-Sicht des Containers und den API-Token aus dem Profil des Dienstkontos ein. Auf demselben Rechner erreicht Kvit
-Paperless beispielsweise unter `http://host.docker.internal:8000`. Lass „Nur lesen“ zum Ausprobieren an.
+Sicht des Containers und den API-Token aus dem Profil des Dienstkontos ein.
+Auf demselben Rechner kann `http://host.docker.internal:8000` passen, wenn
+Paperless auf Port 8000 auch vom Docker-Netz aus erreichbar ist. Eine Bindung
+nur an `127.0.0.1` genügt dafür unter Linux nicht. Lass „Nur lesen“ zum Ausprobieren an.
 [So erlaubst du Kvit später Änderungen](https://github.com/bryggers/kvit/blob/main/docs/betrieb.md#einrichten).
 
 Öffne die Adressen mit deinem DNS-Namen anstelle von `haus.example.net`.
@@ -110,7 +116,9 @@ Zum Ausprobieren setzt du in Styr Milch auf die Liste. Die zweite Person hakt
 sie ab. Sobald du die Milch im Wagen siehst, ergänze Brot. Es sollte bei der
 anderen Person ohne Neuladen erscheinen.
 
-Für Kvit braucht jede Person ein eigenes Paperless-Konto mit Leserechten.
+Für Kvit braucht jede Person ein eigenes Paperless-Konto. Erlaube in
+Paperless das Ansehen von Dokumenten und UI-Einstellungen
+(`view_document` und `view_uisettings`).
 Kvit zeigt eigene Belege und solche ohne Besitzer. Einzelne Freigaben aus
 Paperless übernimmt Kvit nicht. Behaltet den API-Token beim Dienstkonto.
 
