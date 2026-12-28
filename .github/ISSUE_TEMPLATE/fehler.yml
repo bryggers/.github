@@ -1,0 +1,25 @@
+name: Fehler melden
+description: Ein Schritt funktioniert anders als erwartet.
+body:
+  - type: markdown
+    attributes:
+      value: Bitte nur erfundene Daten verwenden. Sicherheitslücken vertraulich unter **Security** melden.
+  - type: input
+    id: stand
+    attributes:
+      label: Welche Version und welche Art der Installation?
+    validations:
+      required: true
+  - type: textarea
+    id: schritte
+    attributes:
+      label: Was hast du gemacht?
+      description: Welche Schritte führen zum Fehler?
+    validations:
+      required: true
+  - type: textarea
+    id: ergebnis
+    attributes:
+      label: Was ist passiert und was hattest du erwartet?
+    validations:
+      required: true
