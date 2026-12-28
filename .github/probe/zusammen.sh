@@ -1,0 +1,80 @@
+#!/usr/bin/env bash
+# Nur auf einem neuen GitHub-Runner ohne Zugang zu einem privaten Netz.
+set -euo pipefail
+test "${GITHUB_ACTIONS:-}" = true
+hier=$PWD
+cd "$(mktemp -d)"
+export HAUS=$(ip -4 route get 192.0.2.1 | awk '/src/ {for(i=1;i<=NF;i++) if($i=="src") print $(i+1); exit}')
+test -n "$HAUS"
+openssl req -x509 -newkey rsa:2048 -nodes -days 1 -subj '/CN=Installationsprobe' \
+  -addext "subjectAltName=IP:$HAUS" -keyout probe.key -out probe.crt 2>/dev/null
+export NODE_EXTRA_CA_CERTS="$PWD/probe.crt"
+node "$hier/.github/probe/https.mjs" &
+proxy=$!
+trap 'kill "$proxy" 2>/dev/null || true' EXIT
+
+# Die Apps nacheinander bauen. Auf einem Testzweig gehört auch die
+# Compose-Datei zum getesteten Stand. Sonst gilt die Fassung von main.
+mkdir quellen
+for app in styr pleje vink kvit; do
+  org=bryggers
+  if test "$app" = styr; then org=sty-re; fi
+  repo="https://github.com/$org/$app.git"
+  git clone --quiet --depth 1 --branch "${BRYGGERS_STAND:-main}" "$repo" "quellen/$app"
+  git -C "quellen/$app" rev-parse HEAD
+  docker build -q -t "$app:probe" "quellen/$app/app"
+  export "${app^^}_IMAGE=$app:probe"
+done
+(
+  cd quellen/kvit/app
+  exec env WELT_ADRESSE=0.0.0.0 node --experimental-strip-types werkzeuge/probewelt/server.ts
+) > welt.log 2>&1 &
+papier=$!
+trap 'kill "$proxy" "$papier" 2>/dev/null || true' EXIT
+# Der lokale HTTPS-Proxy übernimmt die Rolle von Tailscale Serve.
+# Dessen Block wird auf Syntax geprüft, aber nicht mit einem Konto verbunden.
+awk '/^```bash tailscale$/ {an=1; next} /^```$/ {an=0} an' "$hier/ZUSAMMEN.md" > tailscale.sh
+test -s tailscale.sh
+bash -n tailscale.sh
+awk '/^```bash$/ {an=1; n++; next} /^```$/ {an=0} an {print > ("schritt" n)} END {exit n!=4}' "$hier/ZUSAMMEN.md"
+source schritt1 <<< "$HAUS"
+source schritt2
+source schritt3 <<< $'http://host.docker.internal:59110\nprobewelt'
+for app in styr pleje vink kvit; do
+  cmp "$app/docker-compose.yml" "quellen/$app/docker/docker-compose.yml"
+  cat > "$app/docker-compose.override.yml" <<YML
+services:
+  $app:
+    environment:
+      NODE_EXTRA_CA_CERTS: /probe.crt
+    volumes:
+      - ../probe.crt:/probe.crt:ro
+YML
+done
+source schritt4
+
+for paar in styr:3000 pleje:3100 vink:3300 kvit:3400; do
+  app=${paar%:*}
+  port=${paar#*:}
+  url="https://$HAUS:$port"
+  seite=$(curl --cacert probe.crt -fsSL -o /dev/null -w '%{url_effective}' "$url/")
+  if test "$app" = kvit; then
+    [[ "$seite" = "$url/anmelden"* ]]
+    test "$(curl --cacert probe.crt -sS -o /dev/null -w '%{http_code}' -H "Origin: $url" \
+      --data 'benutzername=anna&passwort=probewelt&weiter=/neu' "$url/anmelden")" = 303
+  else
+    [[ "$seite" = "$url/einrichten"* ]]
+  fi
+  echo "$app erreicht die erste Seite."
+done
+
+for paar in styr:3100 pleje:3000 pleje:3300 vink:3100 kvit:3000 styr:3400; do
+  (cd "${paar%:*}" && docker compose exec -T "${paar%:*}" node --input-type=module -e '
+    const url = new URL(process.env.ORIGIN);
+    url.port = process.argv[1];
+    const r = await fetch(url.origin + "/api/v1/anklopfen?von=" + encodeURIComponent(process.env.ORIGIN));
+    if (!r.ok || !(await r.json()).nachbar) throw Error("Rückweg fehlt");
+  ' "${paar#*:}")
+  echo "$paar in beiden Richtungen erreichbar."
+done
+node "$hier/.github/probe/rennen.mjs"

@@ -1,0 +1,27 @@
+name: Vier Apps auf einem Rechner
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - ZUSAMMEN.md
+      - .github/probe/**
+      - .github/workflows/zusammen.yml
+
+permissions:
+  contents: read
+
+jobs:
+  installation:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+          package-manager-cache: false
+      - run: bash .github/probe/zusammen.sh
+        env:
+          BRYGGERS_STAND: ${{ github.head_ref == 'zusammen' && 'haushalte' || 'main' }}
