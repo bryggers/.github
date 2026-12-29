@@ -5,6 +5,8 @@ assert.equal(process.env.GITHUB_ACTIONS, 'true');
 const RUNDEN = 8;
 const basis = 'https://' + process.env.HAUS;
 const W = { pleje: basis + ':3100', styr: basis + ':3000', vink: basis + ':3300' };
+// So kennen sich die Apps untereinander, im Docker-Netz aus der Anleitung.
+const NETZ = { pleje: 'http://pleje:3000', styr: 'http://styr:3000', vink: 'http://vink:3000' };
 const SEITE = { pleje: '/einstellungen', styr: '/einstellungen/verbindungen', vink: '/einstellungen/apps' };
 const kekse = {};
 const warten = (ms) => new Promise((f) => setTimeout(f, ms));
@@ -35,7 +37,7 @@ async function runde(a, b, i) {
 	const plan = [];
 	await Promise.all(wer.map(async ([k, z]) => {
 		await warten(zufall(15));
-		const klopft = tun(k, 'klopfen', { app: z, url: W[z] });
+		const klopft = tun(k, 'klopfen', { app: z, url: NETZ[z] });
 		if (i && Math.random() < 0.35) plan.push(`${k} bricht ab`), void (await warten(zufall(60)), await tun(k, 'klopfen_zurueck', { app: z }));
 		await klopft;
 		const [f] = await fragen(z, k);
@@ -86,8 +88,8 @@ if (process.env.MIT_PAPERLESS === 'ja') {
 		if (zustand.gefunden) break;
 		await warten(500);
 	}
-	assert.ok(zustand.gefunden?.some((n) => n.url === W.styr && n.klopfen), 'Styr unter Gefunden');
-	assert.equal(await tun('kvit', 'klopfen', { app: 'styr', url: W.styr }), 'success');
+	assert.ok(zustand.gefunden?.some((n) => n.url === NETZ.styr && n.klopfen), 'Styr unter Gefunden');
+	assert.equal(await tun('kvit', 'klopfen', { app: 'styr', url: NETZ.styr }), 'success');
 	const [frage] = await fragen('styr', 'kvit');
 	const lage = await holen('kvit', weg + '?app=styr');
 	assert.ok(frage && frage.zahl && frage.zahl === lage.zahl, 'Gleiche Zahl in Kvit und Styr');

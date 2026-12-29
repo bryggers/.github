@@ -15,7 +15,7 @@ brauchst du dafür nicht.
 ## Was schon da sein muss
 
 Für die [gemeinsame Installation](ZUSAMMEN.md) brauchst du einen Rechner mit
-Linux und Docker Compose ab 2.24. Die Standarddateien bringen je eine
+Linux, Docker Engine ab 25 und Compose ab 2.24. Die Standarddateien bringen je eine
 Datenbank und eine nächtliche Sicherung mit. Die Apps laufen im Browser.
 Für Mitteilungen auf dem Handy brauchst du HTTPS. Auf dem iPhone öffnest du
 die App vom Home-Bildschirm aus und erlaubst dort die Mitteilungen.
@@ -26,7 +26,7 @@ die App vom Home-Bildschirm aus und erlaubst dort die Mitteilungen.
   und [Pleje](https://github.com/bryggers/pleje-homeassistant) auch als Apps
   installieren. Für Batterien in Pleje brauchst du zusätzlich Battery Notes.
   [Vink](https://github.com/bryggers/vink-homeassistant) kann Meldungen aus
-  Home Assistant entgegennehmen.
+  Home Assistant entgegennehmen. [Docker und HA-Apps kombinieren](ZUSAMMEN.md#wenn-du-home-assistant-verwendest).
 - **Für Kvit** brauchst du ein bestehendes Paperless-ngx ab 3.1. Ohne KI
   erkennt Kvit unter anderem Zahlungsdaten aus E-Rechnungen und GiroCodes.
   Für die einzelnen Artikel auf einem Kassenbon braucht es ein Modell, das
@@ -57,9 +57,9 @@ Kvit kann Artikel von Kassenbons in den Vorrat von Styr einräumen.
 
 ## Wenn etwas schiefgeht
 
-- **Die andere App fehlt unter „Gefunden“.** Prüfe zuerst, ob beide Apps über
-  ihren Namen und Port erreichbar sind. Auch die Container müssen das Zertifikat
-  akzeptieren. [Adressen und HTTPS](ZUSAMMEN.md#https)
+- **Die andere App fehlt unter „Gefunden“.** Prüfe zuerst, ob beide Apps laufen
+  und am gemeinsamen Docker-Netz hängen. Dass eine Adresse im Browser aufgeht,
+  heißt noch nicht, dass die andere App sie erreicht. [Apps verbinden](ZUSAMMEN.md#verbinden)
 - **Das Handy bleibt still.** Sieh zuerst in der App nach, ob der Alarm oder die
   Aufgabe dort angekommen ist. Prüfe dann die Mitteilungen in der App und im
   Betriebssystem. [Mitteilungen am Beispiel von Styr](https://docs.sty.re/mitteilungen/)
@@ -69,6 +69,8 @@ Kvit kann Artikel von Kassenbons in den Vorrat von Styr einräumen.
   [Pleje](https://github.com/bryggers/pleje/blob/main/docs/installation.md#sicherung),
   [Vink](https://github.com/bryggers/vink/blob/main/docs/betrieb.md#sicherung) und
   [Kvit](https://github.com/bryggers/kvit/blob/main/docs/betrieb.md#sicherung).
+  Nach der gemeinsamen Anleitung gehören auch die zweite Compose-Datei und das
+  Docker-Netz dazu. [Sichern und aktualisieren](ZUSAMMEN.md#sichern-und-aktualisieren)
   Für Paperless brauchst du eine eigene Sicherung.
 
 ## Fehler oder Wunsch melden

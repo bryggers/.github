@@ -17,11 +17,11 @@ trap 'kill "$proxy" 2>/dev/null || true' EXIT
 # Die Quellen dienen nur zum Abgleich und für das nachgestellte Paperless.
 apps=(styr pleje vink)
 seiten=(styr:3000 pleje:3100 vink:3300)
-wege=(styr:3100 pleje:3000 pleje:3300 vink:3100)
+wege=(styr:pleje pleje:styr pleje:vink vink:pleje)
 if test "$MIT_PAPERLESS" = ja; then
   apps+=(kvit)
   seiten+=(kvit:3400)
-  wege+=(kvit:3000 styr:3400)
+  wege+=(kvit:styr styr:kvit)
 fi
 mkdir quellen
 for app in "${apps[@]}"; do
@@ -52,16 +52,16 @@ if test "$MIT_PAPERLESS" = ja; then
 fi
 for app in "${apps[@]}"; do
   cmp "$app/docker-compose.yml" "quellen/$app/docker/docker-compose.yml"
-  cat > "$app/docker-compose.override.yml" <<YML
-services:
-  $app:
-    environment:
-      NODE_EXTRA_CA_CERTS: /probe.crt
-    volumes:
-      - ../probe.crt:/probe.crt:ro
-YML
 done
 source schritt4
+# Ein zweiter Lauf lässt fertige Ordner und laufende Apps in Ruhe.
+vorher=$(cat -- */.env */docker-compose*.yml | sha256sum)
+source schritt2
+if test "$MIT_PAPERLESS" = ja; then
+  source schritt3
+fi
+source schritt4
+test "$vorher" = "$(cat -- */.env */docker-compose*.yml | sha256sum)"
 
 for paar in "${seiten[@]}"; do
   app=${paar%:*}
@@ -89,11 +89,10 @@ for paar in "${seiten[@]}"; do
   echo "$app erreicht die erste Seite."
 done
 
+# Untereinander nur über das Docker-Netz. Dem Zertifikat der Probe trauen die Container nicht.
 for paar in "${wege[@]}"; do
   (cd "${paar%:*}" && docker compose exec -T "${paar%:*}" node --input-type=module -e '
-    const url = new URL(process.env.ORIGIN);
-    url.port = process.argv[1];
-    const r = await fetch(url.origin + "/api/v1/anklopfen?von=" + encodeURIComponent(process.env.ORIGIN));
+    const r = await fetch("http://" + process.argv[1] + ":3000/api/v1/anklopfen?von=" + encodeURIComponent(process.env.EIGENE_ADRESSE));
     if (!r.ok || !(await r.json()).nachbar) throw Error("Rückweg fehlt");
   ' "${paar#*:}")
   echo "$paar in beiden Richtungen erreichbar."
