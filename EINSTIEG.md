@@ -47,13 +47,92 @@ vor dem Einladen, wem die Dokumente in Paperless gehören.
 
 ## Wie die Apps zusammenarbeiten
 
-Wenn die Reinigung der Spülmaschine überfällig ist, kann Pleje das an
-Vink melden. Sobald jemand die Reinigung einträgt, verschwindet der Alarm.
+Jede App hat ihre eigene Aufgabe. Was dazukommt, wenn du sie
+[verbindest](ZUSAMMEN.md#verbinden), zeigen ein paar Fälle aus dem Alltag.
+
+### Eine Batterie wird leer
+
+1. Der Fensterkontakt im Bad hat noch 6 %. Home Assistant meldet das an Vink,
+   und auf dem Handy steht „Fensterkontakt Bad 6 % · CR2032, keine im Vorrat“.
+2. Tippe am Alarm auf **Auf die Einkaufsliste**. Die Batterie steht dann in Styr.
+3. Tippe nach dem Wechsel am Alarm auf **Batterie gewechselt**. Pleje trägt den
+   Tag ein, und Styr nimmt die Zelle aus dem Vorrat.
+4. Vink gibt Ruhe, bis der Fensterkontakt seinen neuen Stand meldet, höchstens
+   einen Tag.
+
+Dafür brauchst du die drei Apps und Home Assistant. Schalte dort in der
+[Integration von Vink](https://github.com/bryggers/vink-homeassistant)
+**Schwache Batterien melden** ein. Welche Zelle in ein Gerät gehört, weiß
+[Battery Notes](https://github.com/andrew-codechimp/HA-Battery-Notes). In Styr
+muss der Typ im Namen stehen, etwa „Batterien CR2032“, gezählt in Stück. Ohne Vink
+geht beides auch in Pleje, unter **Batterien**.
+
+### Das Sieb ist wieder sauber
+
+Die Reinigung der Spülmaschine ist überfällig, und Pleje meldet das an Vink.
+Sobald jemand die Reinigung einträgt, in Pleje oder gleich am Alarm, verschwindet
+er für alle.
+
+Dafür genügen Pleje und Vink. Gemeldet wird, was in Pleje als **Wichtig** markiert ist.
 [So probierst du das ohne eigene Überwachung aus](ZUSAMMEN.md#der-erste-alarm-ohne-alertmanager).
 
-Fehlen Batterien, kann Pleje sie auf die Einkaufsliste in Styr setzen.
-Kvit kann Artikel von Kassenbons in den Vorrat von Styr einräumen.
-[Apps verbinden](ZUSAMMEN.md#verbinden)
+### Der Einkauf ist eingeräumt
+
+Den Kassenbon scannst du wie jeden anderen Beleg. Kvit liest die Artikel und fragt
+nach, wenn eine Menge fehlt. Ein Tipp auf **Einräumen**, und der Einkauf steht in Styr
+im Vorrat. Von der Einkaufsliste ist er dann auch weg. Preise bekommt Styr nicht.
+
+Dafür brauchst du Kvit mit Paperless-ngx, Styr und eine KI, die Bilder lesen kann.
+[Kassenbons in den Vorrat räumen](https://github.com/bryggers/kvit/blob/main/docs/betrieb.md#kassenbons-in-den-vorrat-styr)
+
+### Noch fünf Spültabs
+
+Nach jedem Spülgang zählt Pleje einen Tab weniger. Sind nur noch fünf da, erinnert
+es ans Nachkaufen. Ab wie vielen, legst du selbst fest. Ein Tipp auf **Auf die
+Einkaufsliste**, und die Tabs stehen in Styr.
+
+Dafür brauchst du Pleje, Styr und in Home Assistant einen Zähler, der mit jedem
+Spülgang um eins steigt.
+[So trägst du ihn ein](https://github.com/bryggers/pleje/blob/main/docs/verbindungen.md#was-pleje-daraus-macht)
+
+### Frost ab Donnerstag
+
+Pleje liest die Vorhersage aus Home Assistant. Ist für Donnerstag Frost angesagt, muss
+der Außenwasserhahn bis Mittwoch abgedreht sein. In Styr steht dann auf **Heute**
+„1 zu pflegen“, und ein Tipp darauf führt zu Pleje.
+
+Dafür brauchst du Pleje, Styr und Home Assistant. Die Vorlage „Außenwasserhahn“ in
+Pleje bringt die Regel schon mit.
+
+### Die Milch ist alle
+
+„Füge Milch zur Einkaufsliste hinzu“, sagst du zu Home Assistant. Die Milch steht
+sofort in Styr. Wer gerade im Laden ist, sieht sie auch.
+
+Dafür brauchst du Styr und seine Integration für Home Assistant. Wie die Liste dort
+heißen muss, steht [in der Doku von Styr](https://docs.sty.re/home-assistant/#assist).
+
+### Die Wäsche läuft noch
+
+In Hus steht auf der Seite der Waschmaschine, seit wann sie läuft, und darunter, was
+Pleje über sie weiß: Trommel reinigen, seit 6 Tagen überfällig. Hakst du es dort ab,
+ist es in Pleje erledigt.
+
+Hus liest das über die Integration von Pleje in Home Assistant. Noch ist Hus nicht
+öffentlich.
+
+### Noch mehr mit Home Assistant
+
+- **„Was gibt es heute zu essen?“** Home Assistant antwortet aus dem Essensplan in
+  Styr und nennt, was noch fehlt.
+- **Die Kaffeemaschine ist entkalkt.** Ihr Zähler springt zurück. Pleje hakt die
+  Aufgabe ab und zieht den Entkalker vom Bestand ab.
+- **Morgen kommt die Müllabfuhr.** Die Termine stehen im Kalender von Home
+  Assistant. „Müll rausbringen“ steht am Tag davor in Pleje.
+- **Nachts um drei kommen Updates.** Eine Automation schaltet in Vink vorher die
+  Wartung ein. So lange meldet sich nur Kritisches.
+- **Im Keller steht Wasser.** Vink weckt euch dann auch in der Nachtruhe, und eine
+  Automation macht das Licht im Flur an.
 
 ## Wenn etwas schiefgeht
 

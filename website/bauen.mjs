@@ -20,6 +20,7 @@ const esc = (s) =>
   s.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
 const text = (s) =>
   s
+    .replace(/<div class="weg" role="img" aria-label="([^"]+)">.*?<\/div>/g, ' ($1) ')
     .replaceAll('<wbr>', '')
     .replace(/<[^>]*>/g, ' ')
     .replace(/\s+/g, ' ')
@@ -94,6 +95,53 @@ const apps = [
   mehr,
   repo,
 }));
+
+// Was die Apps zusammen tun. Das erste Beispiel steht groß auf der Startseite. Jedes führt zu seinem Abschnitt im Kapitel
+// „Wie die Apps zusammenarbeiten“ und braucht dort dieselbe Überschrift.
+const beispiele = [
+  {
+    titel: 'Eine Batterie wird leer',
+    weg: ['Home Assistant', 'vink', 'styr', 'pleje'],
+    text: 'Home Assistant merkt, dass der Fensterkontakt im Bad nur noch 6\u00a0% hat. Zwei Tipps in Vink, den Rest sagen sich die Apps selbst.',
+    schritte: [
+      ['vink', 'Vink meldet sich', '„Fensterkontakt Bad 6\u00a0% · CR2032, keine im Vorrat“. Den Typ kennt Pleje, den Vorrat Styr.'],
+      ['styr', '„Auf die Einkaufsliste“', 'Ein Tipp am Alarm, und die Batterie steht in Styr, zwischen Mineralwasser und Spülmittel.'],
+      ['pleje', '„Batterie gewechselt“', 'Noch ein Tipp. Pleje trägt den Tag ein, und Styr hat eine Zelle weniger.'],
+      ['vink', 'Vink gibt Ruhe', 'Meldet der Kontakt seinen neuen Stand, ist der Alarm vorbei.'],
+    ],
+  },
+  {
+    titel: 'Das Sieb ist wieder sauber',
+    weg: ['pleje', 'vink'],
+    text: 'Die Reinigung der Spülmaschine ist überfällig. Pleje meldet das an Vink. Sobald jemand in Pleje die Reinigung einträgt, verschwindet der Alarm für alle.',
+  },
+  {
+    titel: 'Der Einkauf ist eingeräumt',
+    weg: ['Paperless-ngx', 'kvit', 'styr'],
+    text: 'Den Kassenbon scannst du wie jeden anderen Beleg. Kvit liest ihn mit KI, und ein Tipp räumt den Einkauf in Styrs Vorrat. Von der Liste ist er dann auch weg.',
+  },
+  {
+    titel: 'Noch fünf Spültabs',
+    weg: ['Home Assistant', 'pleje', 'styr'],
+    text: 'Nach jedem Spülgang zählt Pleje einen Tab weniger. Sind nur noch fünf da, erinnert es ans Nachkaufen. Ein Tipp, und sie stehen in Styr auf der Einkaufsliste.',
+  },
+  {
+    titel: 'Frost ab Donnerstag',
+    weg: ['Home Assistant', 'pleje', 'styr'],
+    text: 'Pleje liest die Vorhersage mit. Bis Mittwoch muss der Außenwasserhahn abgedreht sein, und in Styr steht auf „Heute“, dass etwas zu pflegen ist.',
+  },
+  {
+    titel: 'Die Milch ist alle',
+    weg: ['Home Assistant', 'styr'],
+    text: '„Füge Milch zur Einkaufsliste hinzu“, sagst du in der Küche. Home Assistant setzt sie in Styr auf die Liste. Wer gerade im Laden steht, sieht sie sofort.',
+  },
+  {
+    titel: 'Die Wäsche läuft noch',
+    weg: ['pleje', 'Home Assistant', 'hus'],
+    text: 'Seit wann, steht in Hus. Darunter erinnert Pleje daran, die Trommel zu reinigen. Abhaken geht gleich dort.',
+    hinweis: 'Hus ist noch nicht öffentlich',
+  },
+];
 
 // Ein Abschnitt der öffentlichen Anleitung wird eine Seite. Unbekannte Überschriften stoppen den Bau.
 const abschnitte = new Map();
@@ -170,6 +218,19 @@ const hus = {
   zweck: 'Das Haus im Grundriss sehen · Noch nicht öffentlich',
 };
 const familie = [...apps, hus];
+// Die App-Icons der fremden Projekte, wie sie sie selbst veröffentlichen. Eine eigene Kachel um das nackte Logo erlaubt
+// Home Assistant nicht. Quellen, Regeln und Lizenzen stehen in grafik/LOGOS.txt.
+const fremd = {
+  'Home Assistant': { bild: '<img class="fremd" src="/grafik/home-assistant.png" width="44" height="44" alt="">', link: 'https://www.home-assistant.io/' },
+  'Paperless-ngx': { bild: '<img class="fremd weiss" src="/grafik/paperless-ngx.png" width="44" height="44" alt="">', link: 'https://docs.paperless-ngx.com/' },
+};
+const wegbild = ({ weg }) => {
+  const namen = weg.map((w) => (fremd[w] ? w : familie.find((a) => a.id === w).name));
+  const teile = weg.map((w) => fremd[w]?.bild ?? symbol(w));
+  return `<div class="weg" role="img" aria-label="${namen.join(', dann ')}">${teile.join(pfeil)}</div>`;
+};
+// Der Link ist nur die Überschrift, anklicken lässt sich die ganze Karte (stil.css). So liest ein Vorleseprogramm nicht alles als Link vor.
+const lage = (b) => `<h3><a href="${docs}/zusammenspiel/#${slug(b.titel)}">${b.titel}.${pfeil}</a></h3>`;
 einstieg.md = einstieg.md.replace(tabelle.raw, '');
 // Auf GitHub stehen die Abschnitte untereinander, hier hat jeder seine Seite. Was dort nach oben oder unten
 // zeigt, bekommt deshalb einen Link. Steht eine Stelle nicht mehr in der Anleitung, stoppt der Bau.
@@ -247,6 +308,12 @@ for (const s of seiten) {
     // In einer schmalen Spalte bricht eine Adresse vor dem Rechnernamen und vor dem Port, nicht mittendrin.
     .replace(/<td><code>(https?:\/\/)([^:<]+)(:\d+)<\/code>/g, '<td><code>$1<wbr>$2<wbr>$3</code>');
 }
+const zusammenspiel = seiten.find((s) => s.id === 'zusammenspiel');
+for (const b of beispiele) {
+  const stelle = `<h3 id="${slug(b.titel)}">${b.titel}</h3>`;
+  assert(zusammenspiel.html.includes(stelle), 'Unter „Wie die Apps zusammenarbeiten“ fehlt „' + b.titel + '“');
+  zusammenspiel.html = zusammenspiel.html.replace(stelle, () => stelle + wegbild(b));
+}
 function kopf(doku) {
   return `<a class="skip" href="#inhalt">Zum Inhalt</a><header><div class="breite">
   <a class="logo" href="${web}/"><img width="148" height="36" src="/grafik/wortmarke-bryggers.svg" alt="Bryggers"></a>
@@ -254,7 +321,7 @@ function kopf(doku) {
   <nav aria-label="Hauptmenü"><a href="${web}/#apps">Apps</a><a class="gross" href="${web}/#zusammen">Zusammenspiel</a>
   ${doku ? '' : `<a href="${docs}/">Doku</a>`}<a href="${github}" aria-label="GitHub">${gitIcon}<span class="gross">GitHub</span></a></nav></div></header>`;
 }
-const fuss = `<footer><div class="breite"><span>Bryggers · Freie Software</span><a href="${web}/impressum/">Impressum</a><a href="${web}/datenschutz/">Datenschutz</a><a href="${docs}/hilfe/">Hilfe</a><a href="${github}/styleguide">Gestaltung</a><a href="/grafik/OFL.txt">Schriftlizenz</a><a href="/grafik/AGPL.txt">AGPL</a></div></footer>`;
+const fuss = `<footer><div class="breite"><span>Bryggers · Freie Software</span><a href="${web}/impressum/">Impressum</a><a href="${web}/datenschutz/">Datenschutz</a><a href="${docs}/hilfe/">Hilfe</a><a href="${github}/styleguide">Gestaltung</a><a href="/grafik/OFL.txt">Schriftlizenz</a><a href="/grafik/LOGOS.txt">Logos</a><a href="/grafik/AGPL.txt">AGPL</a></div></footer>`;
 function rechtsseite(s) {
   return `<main id="inhalt" class="breite recht"><article>
     <div class="pfad"><a href="/">Bryggers</a> <span>›</span> ${s.titel}</div>
@@ -263,6 +330,7 @@ function rechtsseite(s) {
   </article></main>`;
 }
 function start() {
+  const [gross, ...klein] = beispiele;
   return `<main id="inhalt"><div class="blau"><div class="breite auftakt">
     <div><h1>Fünf Apps,<br>ein Haus.</h1>
     <p>Einkauf, Wartung, Alarme, Post und das Licht im Flur. Vier der fünf Apps kannst du schon auf deinem eigenen Server betreiben.</p>
@@ -275,10 +343,13 @@ function start() {
   <section id="apps" class="breite"><div class="zeile"><h2>Die Apps</h2><a href="${docs}/voraussetzungen/">Was du brauchst ${pfeil}</a></div>
     <div class="karten">${familie.map((a) => `<a class="karte" href="${docs}/${a.id}/"><div>${symbol(a.id)}<h3>${a.name}</h3>${pfeil}</div><strong>${a.thema}</strong><p>${a.beispiel}</p>${a === hus ? '<small>Noch nicht öffentlich</small>' : ''}</a>`).join('')}</div>
   </section>
-  <section id="zusammen" class="breite beispiel"><div><h2>Das Sieb ist wieder sauber.</h2><p>Die Reinigung der Spülmaschine ist überfällig. Pleje meldet das an Vink. Sobald jemand in Pleje die Reinigung einträgt, verschwindet der Alarm für alle.</p>
-  <a href="${docs}/erster-alarm/">Mit Pleje und Vink ausprobieren ${pfeil}</a></div>
-  <div class="folge">${symbol('pleje')} ${pfeil} ${symbol('vink')}</div></section>
-  <section class="breite schluss"><h2>Warum Bryggers?</h2><p>So heißt auf Dänisch der Hauswirtschaftsraum. Bei uns ist es der gemeinsame Name für die Apps. Du kannst mit einer anfangen und die anderen später verbinden. Ein zentrales Konto brauchst du dafür nicht.</p><a href="${docs}/zusammenspiel/">So arbeiten die Apps zusammen ${pfeil}</a></section></main>`;
+  <section id="zusammen" class="breite"><div class="zeile"><h2>Zusammenspiel</h2><a href="${docs}/zusammenspiel/">Einrichten ${pfeil}</a></div>
+    <div class="beispiel">${lage(gross)}<p>${gross.text}</p>
+      <ol>${gross.schritte.map(([id, was, text]) => `<li>${symbol(id)}<div><strong>${was}</strong><p>${text}</p></div></li>`).join('')}</ol></div>
+    <div class="faelle">${klein.map((b) => `<div class="fall">${wegbild(b)}${lage(b)}<p>${b.text}</p>${b.hinweis ? `<small>${b.hinweis}</small>` : ''}</div>`).join('')}</div>
+    <p class="gaeste">${Object.entries(fremd).map(([name, { bild, link }]) => `<a href="${link}">${bild}${name}</a>`).join(' und ')} spielen mit, gehören aber nicht zu Bryggers.</p>
+  </section>
+  <section class="breite schluss"><h2>Warum Bryggers?</h2><p>So heißt auf Dänisch der Hauswirtschaftsraum. Bei uns ist es der gemeinsame Name für die Apps. Du kannst mit einer anfangen und die anderen später verbinden. Ein zentrales Konto brauchst du dafür nicht.</p><a href="${docs}/verbinden/">So verbindest du die Apps ${pfeil}</a></section></main>`;
 }
 const reihe = (a) =>
   `<a class="wahl" href="/${a.id}/">${symbol(a.id)}<div><strong>${a.name}</strong><span>${a.zweck}</span></div>${pfeil}</a>`;

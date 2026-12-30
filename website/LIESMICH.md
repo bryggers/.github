@@ -1,6 +1,6 @@
 # Fünf Apps, ein Haus
 
-Der Quelltext von [brygge.rs](https://brygge.rs/) und [docs.brygge.rs](https://docs.brygge.rs/). Eine statische Startseite und die Doku. Die zwei Markdown-Dateien [Welche App brauche ich?](../EINSTIEG.md) und [Vier Apps auf einem Rechner](../ZUSAMMEN.md) sind die Quelle. Neue Überschriften in der Zuordnung in [bauen.mjs](bauen.mjs) ergänzen. Dort stehen auch die kurzen Beispiele der Apps. Hus hat nur eine Beschreibung aus dem öffentlichen Profil.
+Der Quelltext von [brygge.rs](https://brygge.rs/) und [docs.brygge.rs](https://docs.brygge.rs/). Eine statische Startseite und die Doku. Die zwei Markdown-Dateien [Welche App brauche ich?](../EINSTIEG.md) und [Vier Apps auf einem Rechner](../ZUSAMMEN.md) sind die Quelle. Neue Überschriften in der Zuordnung in [bauen.mjs](bauen.mjs) ergänzen. Dort stehen auch die kurzen Beispiele der Apps und die für das Zusammenspiel. Jedes davon braucht im Kapitel „Wie die Apps zusammenarbeiten“ dieselbe Überschrift, sonst stoppt der Bau. Hus hat nur eine Beschreibung aus dem öffentlichen Profil.
 
 Auf GitHub stehen die Kapitel untereinander, hier hat jedes seine Seite. Drei Dinge regelt deshalb [bauen.mjs](bauen.mjs):
 
@@ -19,6 +19,7 @@ npm test
 - `dist/` enthält die beiden öffentlichen Seiten, `beta/` die Testfassungen mit eigenen Adressen und gesperrter Indexierung. Beide Ordner enthalten jeweils `brygge.rs/` und `docs.brygge.rs/`.
 - Suche und Kopieren nutzen JavaScript. Alle Inhalte und Links funktionieren ohne JavaScript. Die Suche läuft im Browser.
 - Symbole, Wortmarke, Albert Sans und Lizenztexte stammen aus dem [Styleguide](https://github.com/bryggers/styleguide). Die fünf App-Bilder und der Monitor in der Küche kommen aus [dem Profil](../profile/grafik/). Der Grundriss und das Bild zum Teilen liegen als fertige Dateien unter `grafik/`.
+- Die App-Icons von Home Assistant und Paperless-ngx sind die der Projekte. Um das nackte Logo von Home Assistant kommt keine eigene Kachel, das verbieten [seine Regeln](https://contributors.home-assistant.io/brand/name-and-logo/).
 
 Der [Workflow](../.github/workflows/webseiten.yml) prüft Änderungen. Einspielen ist erst aktiv, wenn `WEB_ENABLED` auf `true` gesetzt ist. Ein Push auf main aktualisiert dann die Beta. Live ist eine ausdrückliche Auswahl im manuellen Lauf auf main. Vorher braucht der Lauf noch den Schritt, der die Kontaktdaten einsetzt. Der Server erwartet getrennte, auf das jeweilige Ziel beschränkte rsync-Schlüssel. Dazu gehören die Secrets `WEB_DEPLOY_KEY_BETA` und `WEB_DEPLOY_KEY_LIVE` sowie die Variablen `WEB_HOST` und `WEB_KNOWN_HOSTS`.
 
@@ -36,4 +37,4 @@ In `dist/` und `beta/` steht an ihrer Stelle ein Entwurfshinweis, damit die Ansc
 
 ## Lizenz
 
-[AGPL-3.0-or-later](grafik/AGPL.txt), wie die Apps. Die Schrift Albert Sans steht unter der [OFL](grafik/OFL.txt).
+[AGPL-3.0-or-later](grafik/AGPL.txt), wie die Apps. Die Schrift Albert Sans steht unter der [OFL](grafik/OFL.txt). Für die beiden fremden Icons gilt, was in [LOGOS.txt](grafik/LOGOS.txt) steht.

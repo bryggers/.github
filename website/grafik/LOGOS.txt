@@ -1,0 +1,15 @@
+Fremde App-Icons auf brygge.rs und docs.brygge.rs
+
+Home Assistant und Paperless-ngx sind eigene Projekte und gehören nicht zu Bryggers.
+Ihre App-Icons zeigen hier nur, wo die Apps mit ihnen zusammenarbeiten. Die AGPL dieser
+Website gilt für sie nicht.
+
+home-assistant.png
+  Quelle: https://github.com/home-assistant/iOS, icons/release.png, nur verkleinert
+  Lizenz: Apache-2.0, Text in APACHE.txt
+  Das Logo darin ist eine Marke der Open Home Foundation. Kommerziell darf man es nur mit
+  ihrer Erlaubnis verwenden, https://contributors.home-assistant.io/brand/name-and-logo/
+
+paperless-ngx.png
+  Quelle: https://github.com/paperless-ngx/paperless-ngx, src-ui/src/apple-touch-icon.png, unverändert
+  Lizenz: GPL-3.0, Text in GPL.txt
