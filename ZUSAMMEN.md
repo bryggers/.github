@@ -10,7 +10,10 @@ curl. `docker version` und `docker compose version` zeigen beide Fassungen. Fehl
 Befehl oder ist eine zu alt, nimm Docker aus dem
 [Paketverzeichnis von Docker](https://docs.docker.com/engine/install/). Das Snap-Paket, das Ubuntu
 beim Installieren anbietet, findet die Dateien nur im eigenen Home-Ordner. Woanders
-heißt es „no configuration file provided: not found“.
+heißt es „no configuration file provided: not found“. Darf dein Benutzer `docker` nur mit
+`sudo` aufrufen, nimm ihn
+[in die Gruppe `docker` auf](https://docs.docker.com/engine/install/linux-postinstall/)
+und melde dich neu an.
 Der Rechner sollte 2 GB Arbeitsspeicher haben, Paperless nicht mitgerechnet. Mit
 1 GB laufen alle vier auch, aber ein PDF ab etwa 40 MB bringt Kvit zum Absturz.
 Für Kvit brauchst du außerdem
@@ -48,8 +51,8 @@ Vink läuft separat und hat eine [Integration](https://github.com/bryggers/vink-
 1. Auf HA OS die App-Repositories [Styr](https://github.com/sty-re/styr-homeassistant)
    und/oder [Pleje](https://github.com/bryggers/pleje-homeassistant) im App-Store
    hinzufügen. Gewünschte Apps installieren, **In Seitenleiste anzeigen**
-   einschalten, starten und dort öffnen. Nach dem Kopieren der Integrationen
-   HA einmal neu starten.
+   einschalten, starten und dort öffnen. Beim ersten Start legen sie ihre
+   Integration selbst in Home Assistant ab. Danach HA einmal neu starten.
    Unter **Einstellungen › Geräte & Dienste** zuerst Styr, dann Pleje
    bestätigen. Sind beide HA-Apps, die Verbindung zu Styr in Pleje auswählen.
 2. Für jeden Zugriff von Docker auf eine HA-App unter **Konfiguration › Netzwerk**
@@ -67,8 +70,9 @@ Vink läuft separat und hat eine [Integration](https://github.com/bryggers/vink-
    HA-Seitenleiste gilt nur für deine Sitzung. Ein interner Supervisor-Name ist von Docker aus in der
    Regel unerreichbar. Überspringe in diesem Fall die automatische Kopplung
    im HA-Dialog und verbinde die Dienste direkt.
-4. Fehlt **Gefunden**, in Pleje unter **Profilbild › Verbindungen › Schlüssel**
-   für jeden Partner einen eigenen Schlüssel mit allen Rechten erzeugen.
+4. Fehlt die andere App in Pleje unter [**Gefunden**](ZUSAMMEN.md#verbinden), dort
+   unter **Profilbild › Verbindungen › Schlüssel** für jeden Partner einen eigenen
+   Schlüssel mit allen Rechten erzeugen.
    Die direkte Pleje-Adresse und den jeweiligen Schlüssel in Styr unter
    **Einstellungen › Verbindungen** bzw. in Vink unter **Profilbild › Apps › Pleje**
    einsetzen. Bietet Pleje neben dem Schlüssel `pleje:3000` oder
@@ -83,7 +87,8 @@ Vink läuft separat und hat eine [Integration](https://github.com/bryggers/vink-
 ## HTTPS
 
 Das Beispiel nutzt [Tailscale Serve](https://tailscale.com/kb/1312/serve)
-auf dem Rechner selbst. Melde ihn und dein Telefon im selben privaten Netz an.
+auf dem Rechner selbst. [Installiere Tailscale](https://tailscale.com/download) dort und
+auf deinem Telefon und melde beide im selben privaten Netz an.
 Aktiviere MagicDNS und HTTPS. Schalte in der Tailscale-Verwaltung unter
 **Machines** für diesen Rechner „Disable key expiry“ ein, sonst fällt er nach
 180 Tagen aus dem Netz. Erlaube während der Einrichtung nur dir den Zugriff.
@@ -91,8 +96,9 @@ Unter demselben Namen teilt der Browser die Cookies über Portgrenzen hinweg.
 Betreibe dort nur Dienste, denen du vertraust.
 Die erste Person, die Styr, Pleje oder Vink öffnet, kann das erste Konto anlegen.
 
-Setze `HAUS` auf den vollständigen DNS-Namen des Rechners. Wer bereits einen
-HTTPS-Proxy hat, nimmt dessen Namen und überspringt den Tailscale-Block.
+Setze `HAUS` auf den vollständigen DNS-Namen des Rechners. Bei Tailscale steht er in der
+Verwaltung unter **Machines** auf der Seite des Rechners, etwa `haus.tail1234.ts.net`.
+Wer bereits einen HTTPS-Proxy hat, nimmt dessen Namen und überspringt den Tailscale-Block.
 Die HTTPS-Ports in der Tabelle und in `ORIGIN` bleiben gleich.
 Ohne Kvit streichst du im Tailscale-Block die 3400.
 
@@ -187,8 +193,8 @@ vorbereiten bryggers kvit 3400
 Hast du eine App vorher einzeln installiert, hängst du sie von Hand an dasselbe Netz.
 Beide Apps brauchen das, sonst fehlt der Rückweg. Das Beispiel gilt für Pleje, im
 Ordner mit der `docker-compose.yml`. Für eine andere App setzt du überall deren Namen ein.
-Läuft die App nach dem Beispiel mit Tailscale, gelten stattdessen die Schritte in der
-Anleitung dort.
+Läuft die App mit eigenem Tailscale-Container wie `pleje-ts`, gelten stattdessen die
+Schritte in der `LIESMICH.md` in ihrem Ordner.
 
 1. Gibt es das Netz noch nicht, `docker network create bryggers` ausführen.
 2. Die Datei `docker-compose.override.yml` anlegen:
@@ -262,6 +268,11 @@ Home-Bildschirm hinzufügen, dort öffnen und Mitteilungen erlauben.
 
 ## Eine zweite Person einladen
 
+Mit Tailscale braucht die zweite Person zuerst Zugang. Lade sie in dein Netz ein oder
+[gib ihr den Rechner frei](https://tailscale.com/kb/1084/sharing). Hast du den Zugriff im
+Schritt [HTTPS](ZUSAMMEN.md#https) auf dich beschränkt, erlaube ihn jetzt auch ihr. Auf
+ihrem Telefon muss Tailscale laufen.
+
 Öffne in Styr, Pleje und Vink jeweils **Profilbild › Personen › Person einladen**.
 Gib der zweiten Person die drei Links direkt weiter. Jeder Link gilt sieben Tage
 und lässt sich einmal verwenden. Die Person legt in jeder App ein eigenes Konto an.
@@ -291,8 +302,9 @@ anderen App die Zahl vergleichen und bei Übereinstimmung erlauben. Dort steht
 **Kvit ohne KI.** Mit festen Regeln erkennt Kvit unter anderem Zahlungsdaten
 aus E-Rechnungen und GiroCodes. Einzelne Artikel aus Kassenbons brauchen
 eine KI, die Bilder lesen kann. Ohne sie kannst du die Verbindung zu Styr
-überspringen. `KI_ANBIETER=aus` schaltet die KI aus. „Nur lesen“ regelt
-unabhängig davon, ob Kvit das Archiv ändern darf.
+überspringen. Ohne weitere Angaben ist die KI aus,
+[so schaltest du sie ein](https://github.com/bryggers/kvit/blob/main/docs/betrieb.md#lesen-mit-und-ohne-ki).
+„Nur lesen“ regelt unabhängig davon, ob Kvit das Archiv ändern darf.
 
 Wer Kvit mit Styr verbinden möchte, findet Styr in den Einstellungen von Kvit.
 Dafür muss die angemeldete Person in Paperless Superuser sein. Prüfe wie bei
@@ -326,6 +338,10 @@ Die Befehle oben öffnen jeden Dienst nur auf `127.0.0.1` und über HTTPS. Namen
 aus Tailscale kennt Home Assistant OS ohne weitere Schritte nicht. Erreicht die
 HA-App den Dienst so nicht, fehlt der Rückweg. Das Beispiel gibt dafür Vink auf
 einem Rechner mit der festen Adresse `192.168.1.21` frei.
+
+[Verbinde](ZUSAMMEN.md#verbinden) vorher die Docker-Apps untereinander. `EIGENE_ADRESSE`
+fasst nur eine Adresse. Nach Schritt 2 brauchen sie füreinander einen Schlüssel und den
+Namen im Docker-Netz, etwa `http://vink:3000`.
 
 1. In `vink/docker-compose.override.yml` die Zeile mit `ports` ergänzen:
 
@@ -365,10 +381,6 @@ eine andere Adresse, meldet Docker das nach Schritt 4 nicht mehr, nur die Freiga
 antwortet nicht. Trag dann die neue an beiden Stellen ein und führe
 `docker compose up -d` aus.
 
-`EIGENE_ADRESSE` fasst nur eine Adresse. Verbinde deshalb die Docker-Apps
-untereinander, bevor du die Zeile änderst. Danach brauchen sie füreinander einen
-Schlüssel und den Namen im Docker-Netz, etwa `http://vink:3000`.
-
 ## Der erste Alarm ohne Alertmanager
 
 1. Verbinde Pleje mit Vink. Prüfe in Pleje unter **Verbindungen › Vink**,
@@ -389,8 +401,9 @@ der Rechner da aus, holt sie es nach dem Einschalten nach. Sieh ab und zu nach, 
 es einen Stand von heute gibt.
 Kopiere den Ordner `sicherungen` zusammen mit den beiden Compose-Dateien und der
 privaten `.env` verschlüsselt auf einen zweiten Rechner. Paperless braucht eine
-eigene Sicherung. Läuft eine App nach dem Beispiel mit Tailscale, gilt für sie dessen
-Anleitung.
+eigene Sicherung. Läuft eine App mit eigenem Tailscale-Container wie `pleje-ts`, gilt für
+sie die `LIESMICH.md` in ihrem Ordner. Tailscale Serve aus dem Schritt
+[HTTPS](ZUSAMMEN.md#https) ist damit nicht gemeint.
 
 Zum Aktualisieren im jeweiligen Ordner. Steht in der `docker-compose.yml` noch kein
 `ENV_DATEI`, holst du vorher einmal
@@ -516,6 +529,9 @@ EIGENE_ADRESSE=http://pleje:3000
 SICHERUNGEN=/srv/sicherungen/pleje
 ENV_DATEI=stack.env
 ```
+
+Für die anderen Apps setzt du überall deren Namen ein und statt 3100 ihren Port: Styr
+3000, Vink 3300, Kvit 3400.
 
 Ohne HTTPS-Proxy lässt du die zweite und dritte Zeile weg und trägst als `ORIGIN` die
 Adresse des Rechners ein, etwa `http://192.168.1.20:3100`. Den Ordner für die
