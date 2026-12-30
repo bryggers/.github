@@ -1,0 +1,445 @@
+import { readFileSync, mkdirSync, writeFileSync, cpSync, rmSync } from 'node:fs';
+import { join, relative, dirname } from 'node:path';
+import { mitKontakt, rechtliches } from './recht.mjs';
+import { marked } from 'marked';
+import assert from 'node:assert/strict';
+
+process.chdir(import.meta.dirname);
+const beta = process.argv.includes('--beta');
+const lokal = process.argv.includes('--lokal');
+const ziel = lokal ? 'lokal' : beta ? 'beta' : 'dist';
+const web = 'https://' + (beta ? 'beta.' : '') + 'brygge.rs';
+const docs = 'https://' + (beta ? 'beta-docs.' : 'docs.') + 'brygge.rs';
+const github = 'https://github.com/bryggers';
+const lesen = (name) => readFileSync(name, 'utf8');
+function schreiben(p, s) {
+  mkdirSync(dirname(p), { recursive: true });
+  writeFileSync(p, s);
+}
+const esc = (s) =>
+  s.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
+const text = (s) =>
+  s
+    .replaceAll('<wbr>', '')
+    .replace(/<[^>]*>/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .replaceAll('&quot;', '"')
+    .replaceAll('&#39;', "'")
+    .replaceAll('&lt;', '<')
+    .replaceAll('&gt;', '>')
+    .replaceAll('&amp;', '&');
+marked.use({
+  renderer: {
+    html() {
+      throw Error('HTML ist in den beiden Anleitungen nicht vorgesehen');
+    },
+  },
+});
+const symbol = (id) => `<img class="icon" src="/grafik/${id}-rund.svg" width="44" height="44" alt="">`;
+const pfeil = '<span aria-hidden="true">→</span>';
+const buch =
+  '<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 6Q8 3 2 4v15q6-1 10 2 4-3 10-2V4q-6-1-10 2v15"/></svg>';
+const gitIcon =
+  '<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 .7a11.6 11.6 0 0 0-3.66 22.6c.58.1.79-.25.79-.56v-2.2c-3.24.7-3.92-1.37-3.92-1.37-.52-1.35-1.29-1.71-1.29-1.71-1.06-.72.08-.71.08-.71 1.16.08 1.78 1.2 1.78 1.2 1.04 1.77 2.71 1.26 3.38.96.11-.75.4-1.26.74-1.55-2.58-.29-5.3-1.29-5.3-5.74 0-1.27.46-2.3 1.2-3.12-.12-.29-.52-1.47.12-3.07 0 0 .99-.32 3.2 1.19a11.2 11.2 0 0 1 5.84 0c2.22-1.51 3.2-1.19 3.2-1.19.64 1.6.24 2.78.12 3.07.74.82 1.2 1.85 1.2 3.12 0 4.46-2.73 5.44-5.32 5.73.42.36.79 1.07.79 2.16v3.23c0 .31.2.67.8.56A11.6 11.6 0 0 0 12 .7Z"/></svg>';
+
+const apps = [
+  [
+    'styr',
+    'Styr',
+    'Einkauf und Vorrat',
+    'Wer im Laden die Milch abhakt, hakt sie für alle ab.',
+    'In der Küche',
+    'Auf der Liste stehen Mineralwasser, Batterien und Spülmittel.',
+    'Plane das Essen für die Woche. Styr zeigt dir, welche Rezepte zu den Vorräten passen. Beim Kochen kannst du die einzelnen Schritte durchgehen und Timer stellen.',
+    'https://github.com/sty-re/styr',
+  ],
+  [
+    'pleje',
+    'Pleje',
+    'Geräte und Wartung',
+    'Wann habt ihr zuletzt den Filter gewechselt? Pleje merkt es sich.',
+    'Im Hauswirtschaftsraum',
+    'Die Erinnerung für den Filter ist überfällig. Am Donnerstag droht Frost.',
+    'Lege ein Gerät aus einer Vorlage an und trage die letzte Wartung ein. Pleje berechnet den nächsten Termin. Das geht auch ohne Home Assistant.',
+    'https://github.com/bryggers/pleje',
+  ],
+  [
+    'vink',
+    'Vink',
+    'Alarme',
+    'Die Batterie im Fensterkontakt ist fast leer. Vink sagt euch Bescheid.',
+    'Im Bad',
+    'Die Batterie des Fensterkontakts hat noch sechs Prozent.',
+    'Vink nimmt Alarme von Pleje, Home Assistant oder einer eigenen Quelle entgegen. Alle Angemeldeten können die Meldungen sehen und bearbeiten. Wenn die Ursache behoben ist, gibt die Quelle Entwarnung.',
+    'https://github.com/bryggers/vink',
+  ],
+  [
+    'kvit',
+    'Kvit',
+    'Post und Rechnungen',
+    'Kvit zeigt euch, welche Rechnung noch offen ist und wann sie fällig wird.',
+    'Im Büro',
+    'Eine Rechnung vom Schornsteinfeger mit markiertem Betrag und Zahlungsfrist.',
+    'Du brauchst ein bestehendes Paperless-ngx ab 3.1. Starte mit „Nur lesen“. Kvit liest Zahlungsdaten unter anderem aus E-Rechnungen und GiroCodes. Überweisen musst du selbst.',
+    'https://github.com/bryggers/kvit',
+  ],
+].map(([id, name, thema, beispiel, raum, alt, mehr, repo]) => ({
+  id,
+  name,
+  thema,
+  beispiel,
+  raum,
+  alt,
+  mehr,
+  repo,
+}));
+
+// Ein Abschnitt der öffentlichen Anleitung wird eine Seite. Unbekannte Überschriften stoppen den Bau.
+const abschnitte = new Map();
+const slug = (titel) =>
+  titel
+    .toLowerCase()
+    .replace(/[^\p{L}\d -]/gu, '')
+    .replaceAll(' ', '-');
+for (const datei of ['EINSTIEG.md', 'ZUSAMMEN.md']) {
+  for (const [, titel, md] of lesen('../' + datei).matchAll(
+    /^#{1,2} (.+)\n([\s\S]*?)(?=^#{1,2} |(?![\s\S]))/gm,
+  )) {
+    assert(!abschnitte.has(slug(titel)));
+    abschnitte.set(slug(titel), { titel, md, datei });
+  }
+}
+const gruppen = {
+  Einstieg: [
+    ['welche-app-brauche-ich', '', 'Welche App?'],
+    ['was-schon-da-sein-muss', 'voraussetzungen', 'Voraussetzungen'],
+    ['wenn-ihr-mehrere-seid', 'haushalt', 'Mehrere Personen'],
+    ['wie-die-apps-zusammenarbeiten', 'zusammenspiel', 'Zusammenspiel'],
+  ],
+  Installation: [
+    ['vier-apps-auf-einem-rechner', 'installation', 'Docker Compose'],
+    ['https', 'https', 'HTTPS'],
+    ['ein-ordner-je-app', 'ordner', 'Ordner anlegen'],
+    ['starten', 'starten', 'Erster Start'],
+    ['eine-zweite-person-einladen', 'einladen', 'Person einladen'],
+    ['verbinden', 'verbinden', 'Apps verbinden'],
+    ['der-erste-alarm-ohne-alertmanager', 'erster-alarm', 'Erster Alarm'],
+  ],
+  'Je nach Aufbau': [
+    ['wenn-du-home-assistant-verwendest', 'home-assistant', 'Home Assistant'],
+    ['mit-portainer-oder-dockge', 'portainer', 'Portainer oder Dockge'],
+    ['docker-dienste-im-heimnetz-freigeben', 'heimnetz', 'Im Heimnetz freigeben'],
+  ],
+  Betrieb: [
+    ['sichern-und-aktualisieren', 'sicherung', 'Sichern und aktualisieren'],
+    ['wenn-etwas-schiefgeht', 'hilfe', 'Probleme lösen'],
+    ['fehler-oder-wunsch-melden', 'melden', 'Fehler melden'],
+  ],
+};
+const seiten = Object.entries(gruppen).flatMap(([gruppe, zeilen]) =>
+  zeilen.map(([key, id, kurz]) => {
+    assert(abschnitte.has(key), key);
+    return { gruppe, key, id, kurz, pfad: id ? '/' + id + '/' : '/', ...abschnitte.get(key) };
+  }),
+);
+assert.equal(new Set(seiten.map((s) => s.key)).size, abschnitte.size);
+// „Weiter“ führt nur über das, was jeder braucht. Die Kapitel „Je nach Aufbau“ hängen daneben: woher, wohin.
+const weg = seiten.filter((s) => s.gruppe !== 'Je nach Aufbau');
+const daneben = {
+  'home-assistant': ['installation', 'https'],
+  portainer: ['installation', 'starten'],
+  heimnetz: ['verbinden', 'erster-alarm'],
+};
+const einstieg = seiten[0];
+const tabelle = marked.lexer(einstieg.md).find((t) => t.type === 'table');
+assert.equal(tabelle.rows.length, apps.length);
+apps.forEach((app, i) => {
+  const [zweck, link, probe] = tabelle.rows[i];
+  const token = link.tokens[0];
+  assert(token.text.startsWith(app.name));
+  Object.assign(app, { probe: probe.text, install: token.href, aktion: token.text, zweck: zweck.text });
+});
+// Für Hus gibt es nur das öffentliche Beispiel aus dem Profil.
+const hus = {
+  id: 'hus',
+  raum: 'Im Wohnzimmer',
+  name: 'Hus',
+  thema: 'Licht und Türen',
+  beispiel: 'Unten brennt noch Licht. Hus zeigt dir, wo.',
+  zweck: 'Das Haus im Grundriss sehen · Noch nicht öffentlich',
+};
+const familie = [...apps, hus];
+einstieg.md = einstieg.md.replace(tabelle.raw, '');
+// Auf GitHub stehen die Abschnitte untereinander, hier hat jeder seine Seite. Was dort nach oben oder unten
+// zeigt, bekommt deshalb einen Link. Steht eine Stelle nicht mehr in der Anleitung, stoppt der Bau.
+const verweise = {
+  installation: [['das steht am Ende', 'hier steht, wie']],
+  'home-assistant': [
+    ['Die Befehle unten ausführen.', 'Die Befehle ab [HTTPS](/https/) ausführen.'],
+    [
+      'im Tailscale-Block und den Aufruf von `vorbereiten` weg',
+      'im [Tailscale-Block](/https/) und den [Aufruf von `vorbereiten`](/ordner/) weg',
+    ],
+    ['Die Docker-Dienste unten einrichten.', 'Die Docker-Dienste [ab HTTPS](/https/) einrichten.'],
+  ],
+  https: [
+    ['in der Tabelle', 'in der [Tabelle mit den Adressen](/starten/)'],
+    ['legt erst der nächste Abschnitt an', 'legt erst [der nächste Schritt](/ordner/) an'],
+    ['sobald es der nächste Abschnitt angelegt hat', 'sobald es [der nächste Schritt](/ordner/) angelegt hat'],
+  ],
+  starten: [
+    ['den betroffenen Block noch einmal aus', 'den betroffenen Block [bei den Ordnern](/ordner/) noch einmal aus'],
+    [
+      'unten mit Pleje den ersten Alarm ausprobieren',
+      'mit Pleje [den ersten Alarm ausprobieren](/erster-alarm/)',
+    ],
+  ],
+  verbinden: [['aus der Tabelle', 'aus der [Tabelle mit den Adressen](/starten/)']],
+  'erster-alarm': [['Verbinde Pleje mit Vink.', '[Verbinde Pleje mit Vink](/verbinden/).']],
+  heimnetz: [['Die Befehle oben öffnen', 'Die [Befehle beim Anlegen der Ordner](/ordner/) öffnen']],
+  portainer: [['aus der Anleitung oben', 'aus der [Anleitung für Docker Compose](/ordner/)']],
+  sicherung: [['folgst du dieser Anleitung bis vor', 'folgst du der [Installation](/installation/) bis vor']],
+};
+for (const id of Object.keys(verweise)) assert(seiten.some((s) => s.id === id), id);
+for (const s of seiten) {
+  let md = s.md;
+  for (const [alt, neu] of verweise[s.id] ?? []) {
+    // Die Anleitung ist umbrochen, ein Leerzeichen kann dort auch ein Zeilenende sein.
+    const stelle = new RegExp(alt.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replaceAll(' ', '\\s+'));
+    assert(stelle.test(md), s.id + ': „' + alt + '“ steht nicht mehr in der Anleitung');
+    md = md.replace(stelle, () => neu);
+  }
+  const vorher = {
+    https: 'Beginne mit den [Voraussetzungen für Docker Compose](/installation/).',
+    ordner:
+      'Lass die Bash aus dem [HTTPS-Schritt](/https/) offen. Dort ist der Rechnername in `HAUS` gesetzt. Führe die folgenden Befehle in derselben Bash aus. Wechsle vorher in einen leeren Ordner, dort kommen die Apps hinein.',
+    starten:
+      'Dafür brauchst du die [vorbereiteten Ordner](/ordner/). Führe den Block dort aus, wo sie liegen. Gibt er nichts aus, stehst du im falschen Ordner.',
+    portainer:
+      'Das ersetzt die Befehle unter [Ein Ordner je App](/ordner/) und [Starten](/starten/).',
+    heimnetz:
+      'Das brauchst du nur, wenn eine App in [Home Assistant](/home-assistant/) die anderen sonst nicht erreicht.',
+  };
+  const nachher = {
+    portainer:
+      'Laufen die Stacks, geht es mit den [Adressen und ersten Schritten](/starten/) weiter. Was Kvit in Paperless braucht, steht bei [Ein Ordner je App](/ordner/).',
+  };
+  md = [vorher[s.id], md, nachher[s.id]].filter(Boolean).join('\n\n');
+  s.html = marked
+    .parse(md)
+    .replace(/href="(EINSTIEG|ZUSAMMEN|SECURITY)\.md(?:#([^"]+))?"/g, (_, quelle, anker) => {
+      if (quelle === 'SECURITY') return `href="${github}/.github/blob/main/SECURITY.md"`;
+      const ziel = seiten.find((t) => t.datei === quelle + '.md' && (!anker || t.key === anker));
+      assert(ziel, 'Unbekannter Link ' + anker);
+      return `href="${ziel.pfad}"`;
+    })
+    // Unterkapitel bekommen ihren Namen wie auf GitHub, und ein Verweis darauf führt auf die Seite, auf der sie jetzt stehen.
+    .replace(/<h3>(.*?)<\/h3>/g, (_, t) => `<h3 id="${slug(t.replace(/<[^>]+>/g, ''))}">${t}</h3>`)
+    .replace(/href="#([^"]+)"/g, (_, roh) => {
+      const anker = decodeURIComponent(roh);
+      const ziel = seiten.find((t) => [...t.md.matchAll(/^### (.+)$/gm)].some(([, u]) => slug(u) === anker));
+      assert(ziel, 'Unbekannter Anker ' + anker);
+      return `href="${ziel === s ? '' : ziel.pfad}#${anker}"`;
+    })
+    .replaceAll('<table>', '<div class="tabelle"><table>')
+    .replaceAll('</table>', '</table></div>')
+    // In einer schmalen Spalte bricht eine Adresse vor dem Rechnernamen und vor dem Port, nicht mittendrin.
+    .replace(/<td><code>(https?:\/\/)([^:<]+)(:\d+)<\/code>/g, '<td><code>$1<wbr>$2<wbr>$3</code>');
+}
+function kopf(doku) {
+  return `<a class="skip" href="#inhalt">Zum Inhalt</a><header><div class="breite">
+  <a class="logo" href="${web}/"><img width="148" height="36" src="/grafik/wortmarke-bryggers.svg" alt="Bryggers"></a>
+  ${doku ? `<a class="dokumentation" href="/">Doku</a>` : ''}
+  <nav aria-label="Hauptmenü"><a href="${web}/#apps">Apps</a><a class="gross" href="${web}/#zusammen">Zusammenspiel</a>
+  ${doku ? '' : `<a href="${docs}/">Doku</a>`}<a href="${github}" aria-label="GitHub">${gitIcon}<span class="gross">GitHub</span></a></nav></div></header>`;
+}
+const fuss = `<footer><div class="breite"><span>Bryggers · Freie Software</span><a href="${web}/impressum/">Impressum</a><a href="${web}/datenschutz/">Datenschutz</a><a href="${docs}/hilfe/">Hilfe</a><a href="${github}/styleguide">Gestaltung</a><a href="/grafik/OFL.txt">Schriftlizenz</a><a href="/grafik/AGPL.txt">AGPL</a></div></footer>`;
+function rechtsseite(s) {
+  return `<main id="inhalt" class="breite recht"><article>
+    <div class="pfad"><a href="/">Bryggers</a> <span>›</span> ${s.titel}</div>
+    <h1>${s.titel}</h1>${s.html}
+    <p class="stand">Stand 30. Dezember 2026</p>
+  </article></main>`;
+}
+function start() {
+  return `<main id="inhalt"><div class="blau"><div class="breite auftakt">
+    <div><h1>Fünf Apps,<br>ein Haus.</h1>
+    <p>Einkauf, Wartung, Alarme, Post und das Licht im Flur. Vier der fünf Apps kannst du schon auf deinem eigenen Server betreiben.</p>
+    <div class="wege"><a class="knopf" href="${docs}/">Welche App passt? ${pfeil}</a><a href="${docs}/installation/">${buch} Installation</a></div></div>
+    <div class="garten" role="group" aria-label="Wähle eine App im Grundriss">
+    <img class="haus" src="/grafik/haus.svg" alt="Grundriss mit Küche, Hauswirtschaftsraum, Bad, Wohnzimmer und Büro">
+    ${familie.map((a) => `<a class="ort ${a.id}" href="${docs}/${a.id}/" title="${a.raum} · ${a.name}" aria-label="${a.raum} · ${a.name} · ${a.thema}">${symbol(a.id)}</a>`).join('')}
+    </div>
+  </div></div>
+  <section id="apps" class="breite"><div class="zeile"><h2>Die Apps</h2><a href="${docs}/voraussetzungen/">Was du brauchst ${pfeil}</a></div>
+    <div class="karten">${familie.map((a) => `<a class="karte" href="${docs}/${a.id}/"><div>${symbol(a.id)}<h3>${a.name}</h3>${pfeil}</div><strong>${a.thema}</strong><p>${a.beispiel}</p>${a === hus ? '<small>Noch nicht öffentlich</small>' : ''}</a>`).join('')}</div>
+  </section>
+  <section id="zusammen" class="breite beispiel"><div><h2>Das Sieb ist wieder sauber.</h2><p>Die Reinigung der Spülmaschine ist überfällig. Pleje meldet das an Vink. Sobald jemand in Pleje die Reinigung einträgt, verschwindet der Alarm für alle.</p>
+  <a href="${docs}/erster-alarm/">Mit Pleje und Vink ausprobieren ${pfeil}</a></div>
+  <div class="folge">${symbol('pleje')} ${pfeil} ${symbol('vink')}</div></section>
+  <section class="breite schluss"><h2>Warum Bryggers?</h2><p>So heißt auf Dänisch der Hauswirtschaftsraum. Bei uns ist es der gemeinsame Name für die Apps. Du kannst mit einer anfangen und die anderen später verbinden. Ein zentrales Konto brauchst du dafür nicht.</p><a href="${docs}/zusammenspiel/">So arbeiten die Apps zusammen ${pfeil}</a></section></main>`;
+}
+const reihe = (a) =>
+  `<a class="wahl" href="/${a.id}/">${symbol(a.id)}<div><strong>${a.name}</strong><span>${a.zweck}</span></div>${pfeil}</a>`;
+einstieg.html += `<div class="liste">${familie.map(reihe).join('')}</div><a class="knopf" href="/installation/">Mehrere Apps installieren ${pfeil}</a>`;
+const installation = seiten.find((s) => s.id === 'installation');
+const wofuer = {
+  'home-assistant': 'Lies das vor dem ersten Schritt.',
+  portainer: 'Das ersetzt die Befehle zum Anlegen und Starten.',
+  heimnetz: 'Nur nötig, wenn eine App in Home Assistant die anderen sonst nicht erreicht.',
+};
+const punkte = (gruppe) =>
+  seiten
+    .filter((s) => s.gruppe === gruppe && s !== installation)
+    .map((s) => `<li><a href="${s.pfad}">${s.titel}</a>${wofuer[s.id] ? '<br>' + wofuer[s.id] : ''}</li>`)
+    .join('');
+installation.html +=
+  `<h2>Schritt für Schritt</h2><ol>${punkte('Installation')}</ol>` +
+  `<h2>Je nach Aufbau</h2><ul>${punkte('Je nach Aufbau')}</ul>`;
+const einzel = apps.map((a) => ({
+  pfad: '/' + a.id + '/',
+  gruppe: 'Apps',
+  id: a.id,
+  kurz: a.name,
+  titel: a.name,
+  html: `<p>${a.beispiel} ${a.mehr}</p><div class="wege"><a class="knopf" href="${a.install}">${a.aktion} ↗</a><a href="${a.repo}">Quellcode ↗</a></div>
+  <h2>Erste Probe</h2><p>${marked.parseInline(a.probe)}</p>
+  <img class="aufnahme" alt="${a.alt}" src="/grafik/${a.id}.webp">
+  ${a.id === 'styr' ? '<p><a href="https://docs.sty.re/">Zur vollständigen Styr-Doku ↗</a></p>' : ''}`,
+}));
+einzel.push({
+  pfad: '/hus/',
+  gruppe: 'Apps',
+  id: 'hus',
+  kurz: 'Hus',
+  titel: 'Hus',
+  beschreibung: 'Hus zeigt das Haus als Grundriss. Jede Lampe leuchtet dort, wo sie hängt. Noch nicht öffentlich.',
+  html: `<p class="status">Noch nicht öffentlich</p>
+  <p>Hus zeigt das Haus als Grundriss. Jede Lampe leuchtet dort, wo sie hängt. So siehst du vom Sofa aus, ob im Flur noch Licht brennt oder die Terrassentür offen steht.</p>
+  <img class="aufnahme" alt="Grundriss in Hus am Abend. Im Wohnzimmer und im Flur ist Licht an." src="/grafik/hus.webp">
+  <h2>Am Ende des Tages</h2><p>Ein Tipp auf „Ins Bett gehen“ genügt. Home Assistant schließt das Garagentor, verriegelt die Tür und löscht unten das Licht. Hus schaut nach, ob alles geklappt hat.</p>
+  <p>Wir nutzen Hus zu Hause. Der Quellcode ist noch privat. Für Styr, Pleje, Vink und Kvit brauchst du Hus nicht.</p><a href="${github}#unten-brennt-noch-licht">Mehr über Hus auf GitHub ↗</a>`,
+});
+const alle = [...seiten, ...einzel];
+const verweis = (s, richtung) => (s ? `<a href="${s.pfad}"><small>${richtung}</small>${s.kurz}</a>` : '');
+function nachbarn(s) {
+  if (daneben[s.id]) return daneben[s.id].map((id) => seiten.find((t) => t.id === id));
+  if (s.gruppe === 'Apps') return [einstieg, s.id === 'hus' ? undefined : seiten[1]];
+  const n = weg.indexOf(s);
+  return [weg[n - 1], weg[n + 1]];
+}
+function artikel(s) {
+  const [davor, danach] = nachbarn(s);
+  const nav = [...new Set(alle.map((t) => t.gruppe))]
+    .map(
+      (g) =>
+        `<h2>${g}</h2>` +
+        alle
+          .filter((t) => t.gruppe === g)
+          .map((t) => `<a href="${t.pfad}"${s === t ? ' aria-current="page"' : ''}>${t.kurz}</a>`)
+          .join(''),
+    )
+    .join('');
+  return `<main class="breite doku" id="inhalt"><aside>
+    <button class="mobil" hidden aria-expanded="false" aria-controls="kapitel">Inhalt und Suche <span aria-hidden="true">⌄</span></button>
+    <div id="kapitel"><div class="suche" hidden><label><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="m12 12 6 6"/></svg><input aria-label="Doku durchsuchen" type="search" placeholder="Doku durchsuchen"></label></div>
+    <nav aria-label="Kapitel">${nav}</nav><div id="treffer" hidden aria-live="polite"></div></div></aside>
+    <article><div class="pfad"><a href="/">Doku</a> <span>›</span> ${s.gruppe}</div>
+    <h1>${s.gruppe === 'Apps' ? symbol(s.id) : ''}${s.titel}</h1>${s.html}
+    <nav class="weiter" aria-label="Blättern">${verweis(davor, '← Zurück')}${verweis(danach, 'Weiter →')}</nav>
+    ${s.datei ? `<a class="quelle" href="${github}/.github/blob/main/${s.datei}#${s.key}">Anleitung auf GitHub ↗</a>` : ''}</article></main>`;
+}
+rmSync(ziel, { recursive: true, force: true });
+for (const domain of [web, docs]) {
+  const doku = domain === docs;
+  const ordner = doku ? 'docs.brygge.rs' : 'brygge.rs';
+  const root = join(ziel, ordner);
+  cpSync('grafik', join(root, 'grafik'), { recursive: true });
+  const stil = lesen('stil.css');
+  schreiben(join(root, 'stil.css'), stil);
+  const datei = (url) =>
+    join(
+      ziel,
+      url.origin === web ? 'brygge.rs' : 'docs.brygge.rs',
+      url.pathname,
+      url.pathname.endsWith('/') ? 'index.html' : '',
+    );
+  if (doku) {
+    for (const a of familie)
+      cpSync('../profile/grafik/' + a.id + '.webp', join(root, 'grafik', a.id + '.webp'));
+    const index = alle.map((s) => ({
+      titel: s.titel,
+      url: lokal ? s.pfad.slice(1) + 'index.html' : s.pfad,
+      inhalt: s.kurz + ' ' + text(s.html),
+    }));
+    schreiben(join(root, 'doku.js'), 'const index = ' + JSON.stringify(index) + ';\n' + lesen('doku.js'));
+  }
+  const inhalt = doku
+    ? alle
+    : [
+        {
+          pfad: '/',
+          titel: 'Fünf Apps, ein Haus',
+          beschreibung:
+            'Styr, Pleje, Vink, Kvit und Hus für deinen Haushalt. Vier der fünf Apps kannst du schon selbst betreiben.',
+        },
+      ];
+  const links = inhalt.map((s) => domain + s.pfad);
+  schreiben(
+    join(root, 'robots.txt'),
+    beta ? 'User-agent: *\nDisallow: /\n' : 'User-agent: *\nAllow: /\nSitemap: ' + domain + '/sitemap.xml\n',
+  );
+  schreiben(
+    join(root, 'sitemap.xml'),
+    `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${links.map((l) => '<url><loc>' + l + '</loc></url>').join('')}</urlset>`,
+  );
+  schreiben(
+    join(root, 'llms.txt'),
+    '# Bryggers\n\n' + inhalt.map((s) => '- [' + s.titel + '](' + domain + s.pfad + ')').join('\n') + '\n',
+  );
+  schreiben(
+    join(root, 'llms-full.txt'),
+    doku
+      ? [
+          lesen('../EINSTIEG.md'),
+          lesen('../ZUSAMMEN.md'),
+          ...einzel.map((s) => '# ' + s.titel + '\n\n' + text(s.html)),
+        ].join('\n\n')
+      : text(start()),
+  );
+  for (const s of [
+    ...inhalt,
+    ...(doku ? [] : rechtliches(docs)),
+    { pfad: '/404.html', titel: 'Seite nicht gefunden', beschreibung: 'Diese Adresse gibt es nicht.' },
+  ]) {
+    const fehler = s.pfad === '/404.html';
+    const name = s.titel + ' · Bryggers' + (doku ? ' Doku' : '');
+    const kurz = s.beschreibung || text(s.html);
+    const beschreibung = esc(kurz.length > 160 ? kurz.slice(0, 160).replace(/ [^ ]*$/, '') + '…' : kurz);
+    const dateipfad = datei(new URL(s.pfad, domain));
+    const body = fehler
+      ? `<main id="inhalt" class="breite schluss"><h1>Seite nicht gefunden</h1><a href="/">Zur ${doku ? 'Doku' : 'Startseite'} →</a></main>`
+      : doku
+        ? artikel(s)
+        : s.pfad === '/' ? start() : rechtsseite(s);
+    let html = `<!doctype html><html lang="de"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>${esc(name)}</title><meta name="description" content="${beschreibung}">
+<meta property="og:title" content="${esc(name)}"><meta property="og:description" content="${beschreibung}">
+<meta property="og:image" content="${domain}/grafik/teilen.png"><meta property="og:image:alt" content="Fünf Apps, ein Haus. Grundriss mit den fünf Bryggers-Symbolen.">
+<meta property="og:url" content="${domain + s.pfad}"><meta property="og:locale" content="de_DE">
+${beta || fehler || lokal ? '<meta name="robots" content="noindex,nofollow">' : `<link rel="canonical" href="${domain + s.pfad}">`}
+<link rel="icon" href="/grafik/bryggers-rund.svg"><link rel="stylesheet" href="/stil.css">
+${doku && !fehler ? '<script defer src="/doku.js"></script>' : ''}</head>
+<body>${kopf(doku)}${body}${fuss}</body></html>`;
+    if (lokal)
+      html = html.replace(/(src|href)="([^"]+)"/g, (match, art, url) => {
+        const u = new URL(url, domain + s.pfad);
+        if (![web, docs].includes(u.origin) || url.startsWith('#')) return match;
+        return art + '="' + relative(dirname(dateipfad), datei(u)) + u.hash + '"';
+      });
+    schreiben(dateipfad, lokal ? mitKontakt(html) : html);
+  }
+}
+console.log(ziel + ': Startseite und ' + alle.length + ' Doku-Seiten');

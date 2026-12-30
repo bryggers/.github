@@ -1,0 +1,39 @@
+# Fünf Apps, ein Haus
+
+Der Quelltext von [brygge.rs](https://brygge.rs/) und [docs.brygge.rs](https://docs.brygge.rs/). Eine statische Startseite und die Doku. Die zwei Markdown-Dateien [Welche App brauche ich?](../EINSTIEG.md) und [Vier Apps auf einem Rechner](../ZUSAMMEN.md) sind die Quelle. Neue Überschriften in der Zuordnung in [bauen.mjs](bauen.mjs) ergänzen. Dort stehen auch die kurzen Beispiele der Apps. Hus hat nur eine Beschreibung aus dem öffentlichen Profil.
+
+Auf GitHub stehen die Kapitel untereinander, hier hat jedes seine Seite. Drei Dinge regelt deshalb [bauen.mjs](bauen.mjs):
+
+- **`verweise`** gibt Sätzen wie „die Befehle oben“ ein Ziel. Steht eine Stelle nicht mehr in der Anleitung, stoppt der Bau. Neue Sätze dieser Art findet `npm test`.
+- **`vorher` und `nachher`** sagen, was eine Seite voraussetzt und wie es weitergeht.
+- **„Je nach Aufbau“** heißt die Gruppe für Kapitel, die nicht jeder braucht. „Weiter“ führt daran vorbei, `daneben` sagt, von wo man kommt und wohin es danach geht.
+
+Mit Node 26 im Ordner dieses Dokuments ausführen.
+
+```sh
+npm ci --ignore-scripts
+npm test
+```
+
+- [Lokale Startseite](lokal/brygge.rs/index.html) und [lokale Doku](lokal/docs.brygge.rs/index.html) funktionieren auch ohne Server. Die Links nach außen brauchen eine Internetverbindung.
+- `dist/` enthält die beiden öffentlichen Seiten, `beta/` die Testfassungen mit eigenen Adressen und gesperrter Indexierung. Beide Ordner enthalten jeweils `brygge.rs/` und `docs.brygge.rs/`.
+- Suche und Kopieren nutzen JavaScript. Alle Inhalte und Links funktionieren ohne JavaScript. Die Suche läuft im Browser.
+- Symbole, Wortmarke, Albert Sans und Lizenztexte stammen aus dem [Styleguide](https://github.com/bryggers/styleguide). Die fünf App-Bilder kommen aus [dem Profil](../profile/grafik/). Der Grundriss und das Bild zum Teilen liegen als fertige Dateien unter `grafik/`.
+
+Der [Workflow](../.github/workflows/webseiten.yml) prüft Änderungen. Einspielen ist erst aktiv, wenn `WEB_ENABLED` auf `true` gesetzt ist. Ein Push auf main aktualisiert dann die Beta. Live ist eine ausdrückliche Auswahl im manuellen Lauf auf main. Vorher braucht der Lauf noch den Schritt, der die Kontaktdaten einsetzt. Der Server erwartet getrennte, auf das jeweilige Ziel beschränkte rsync-Schlüssel. Dazu gehören die Secrets `WEB_DEPLOY_KEY_BETA` und `WEB_DEPLOY_KEY_LIVE` sowie die Variablen `WEB_HOST` und `WEB_KNOWN_HOSTS`.
+
+## Lokaler Webserver
+
+Nach `npm test` startet `node vorfuehren.mjs` im Ordner der Website die [Startseite](http://127.0.0.1:4323/) und die [Doku](http://127.0.0.1:4324/). Der Server liest beim Start den aktuellen Stand aus `dist/` und passt die Adressen im Speicher an. Nach Änderungen neu bauen und den Server neu starten. Im Terminal beendet Strg+C den Prozess.
+
+## Impressum und Datenschutz
+
+[Impressum](http://127.0.0.1:4323/impressum/) und [Datenschutz](http://127.0.0.1:4323/datenschutz/) liegen auf der Hauptseite. Auch die Doku und die Fehlerseiten verlinken beide im Fuß. Die Texte stehen in [recht.mjs](recht.mjs). Die Beschreibung der Protokolle gilt für die Auslieferung mit nginx.
+
+Die optionale Datei `betreiber.lokal.json` neben dem Skript enthält die Felder `name`, `strasse`, `ort` (mit Postleitzahl), `land` und `mail`. Sie ist von Git ausgenommen. Der lokale Webserver fügt die Angaben beim Start im Arbeitsspeicher ein. In `lokal/` stehen sie nach dem Bau im HTML. Diese Fassung nicht weitergeben.
+
+In `dist/` und `beta/` steht an ihrer Stelle ein Entwurfshinweis, damit die Anschrift weder im Repo noch in einem Bau auf GitHub landet. Eingesetzt wird sie erst beim Einspielen, in einer Kopie für den Server. Ohne sie nicht veröffentlichen, der Workflow hält dann an. In den Suchindex und in die Textfassungen für Sprachmodelle gehören die Kontaktdaten nicht.
+
+## Lizenz
+
+[AGPL-3.0-or-later](grafik/AGPL.txt), wie die Apps. Die Schrift Albert Sans steht unter der [OFL](grafik/OFL.txt).

@@ -1,0 +1,72 @@
+name: Website und Doku
+on:
+  push:
+    branches: [main]
+    paths: ['website/**', 'profile/grafik/**', 'EINSTIEG.md', 'ZUSAMMEN.md', '.github/workflows/webseiten.yml']
+  pull_request:
+    paths: ['website/**', 'profile/grafik/**', 'EINSTIEG.md', 'ZUSAMMEN.md', '.github/workflows/webseiten.yml']
+  workflow_dispatch:
+    inputs:
+      ziel:
+        type: choice
+        description: Ziel
+        options: [beta, live]
+        default: beta
+permissions:
+  contents: read
+
+jobs:
+  web:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    concurrency:
+      group: web-${{ github.ref }}-${{ inputs.ziel || 'beta' }}
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '26'
+          package-manager-cache: false
+      - name: Alle drei Fassungen bauen und prüfen
+        working-directory: website
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm test
+      - name: Website und Doku einspielen
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && vars.WEB_ENABLED == 'true'
+        env:
+          WEB_HOST: ${{ vars.WEB_HOST }}
+          KNOWN_HOSTS: ${{ vars.WEB_KNOWN_HOSTS }}
+          DEPLOY_KEY: ${{ inputs.ziel == 'live' && secrets.WEB_DEPLOY_KEY_LIVE || inputs.ziel != 'live' && secrets.WEB_DEPLOY_KEY_BETA || '' }}
+          ZIEL: ${{ inputs.ziel || 'beta' }}
+        run: |
+          set -euo pipefail
+          test -n "$WEB_HOST" && test -n "$KNOWN_HOSTS" && test -n "$DEPLOY_KEY" || exit 1
+          umask 077
+          dir=$(mktemp -d)
+          trap 'rm -rf -- "$dir"' EXIT
+          printf '%s\n' "$DEPLOY_KEY" > "$dir/key"
+          printf '%s\n' "$KNOWN_HOSTS" > "$dir/known_hosts"
+          unset DEPLOY_KEY
+          if [ "$ZIEL" = live ]; then
+            quelle=website/dist
+            namen='brygge.rs docs.brygge.rs'
+          else
+            quelle=website/beta
+            namen='beta.brygge.rs beta-docs.brygge.rs'
+          fi
+          # Ohne Kontaktdaten in Impressum und Datenschutz geht nichts online.
+          for seite in impressum datenschutz; do
+            grep -qs 'href="mailto:' "$quelle/brygge.rs/$seite/index.html" ||
+              { echo "Kontaktdaten fehlen: $seite" >&2; exit 1; }
+          done
+          rsync -rlt --delete-delay --delay-updates --chmod=D755,F644 \
+            -e "ssh -i $dir/key -o UserKnownHostsFile=$dir/known_hosts -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes" \
+            "$quelle/" "bryggers-deploy@$WEB_HOST:"
+          for name in $namen; do
+            curl -fsS --max-time 20 "https://$name/" -o "$dir/seite"
+            grep -q '<title>.*Bryggers' "$dir/seite"
+          done

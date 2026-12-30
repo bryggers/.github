@@ -1,0 +1,867 @@
+@font-face {
+  font-family: Albert;
+  src: url(grafik/AlbertSans.woff2) format('woff2');
+  font-weight: 400 700;
+  font-display: swap;
+}
+:root {
+  color-scheme: light dark;
+  --papier: #fffefa;
+  --tinte: #233149;
+  --grau: #536176;
+  --linie: #dce1ea;
+  --blau: #284eae;
+  --hell: #edf2fc;
+  --karte: #fff;
+  --rand: clamp(20px, 5vw, 70px);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --papier: #161e2b;
+    --tinte: #f6f3eb;
+    --grau: #bec9da;
+    --linie: #384559;
+    --blau: #a9c5ff;
+    --hell: #263859;
+    --karte: #1d2838;
+  }
+}
+* {
+  box-sizing: border-box;
+}
+[hidden] {
+  display: none !important;
+}
+body {
+  margin: 0;
+  background: var(--papier);
+  color: var(--tinte);
+  font:
+    17px/1.56 Albert,
+    system-ui,
+    sans-serif;
+  overflow-wrap: anywhere;
+}
+.breite {
+  width: min(1140px, 100% - var(--rand) * 2);
+  margin-inline: auto;
+}
+a {
+  color: var(--blau);
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 1px;
+}
+a:hover {
+  text-decoration: underline;
+}
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+button {
+  cursor: pointer;
+  background: none;
+  border: 0;
+}
+:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 4px;
+}
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+h1,
+h2,
+h3 {
+  letter-spacing: -0.035em;
+  line-height: 1.13;
+  text-wrap: balance;
+}
+h2 {
+  font-size: clamp(28px, 2.7vw, 37px);
+}
+.skip {
+  position: absolute;
+  top: -200px;
+  left: 15px;
+  z-index: 5;
+  background: var(--karte);
+  padding: 10px;
+}
+.skip:focus {
+  top: 12px;
+}
+header .breite,
+header nav,
+header a,
+.wege,
+.wege a,
+.knopf,
+.zeile,
+.zeile a,
+.karte > div,
+.folge,
+footer .breite,
+.wahl,
+article h1,
+.suche label,
+.mobil {
+  display: flex;
+  align-items: center;
+}
+header {
+  border-bottom: 1px solid var(--linie);
+}
+header .breite {
+  height: 80px;
+}
+header nav {
+  gap: 34px;
+  margin-left: auto;
+}
+header a,
+.wege a,
+.knopf,
+.zeile a,
+.karte,
+.beispiel a,
+.schluss a,
+aside a,
+.weiter a,
+.wahl,
+footer a {
+  text-decoration: none;
+  font-weight: 600;
+}
+header a {
+  gap: 8px;
+  color: inherit;
+  min-height: 44px;
+  font-size: 16px;
+}
+.logo img {
+  height: auto;
+  width: 142px;
+  display: block;
+}
+.dokumentation {
+  border-left: 1px solid var(--linie);
+  padding-left: 17px;
+  margin-left: 17px;
+  min-height: 0;
+  font-size: 19px;
+  color: var(--blau);
+}
+.blau {
+  background:
+    linear-gradient(112deg, #18398012 15%, transparent 55%, #a7c7ff17 56%, transparent 75%),
+    radial-gradient(ellipse at 70% 20%, #4470cf66, transparent 58%), linear-gradient(116deg, #2447a2, #2b54b5);
+  color: white;
+  position: relative;
+  isolation: isolate;
+}
+.blau:before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image:
+    linear-gradient(45deg, transparent 49.4%, #d7eaff14 50%, transparent 50.6%),
+    linear-gradient(-45deg, transparent 49.4%, #d7eaff14 50%, transparent 50.6%);
+  background-size: 72px 72px;
+  mask-image: linear-gradient(100deg, #0002, #000);
+}
+.auftakt {
+  display: grid;
+  grid-template-columns: 45fr 49fr;
+  gap: 6%;
+  align-items: center;
+  padding-block: clamp(52px, 5vw, 78px);
+}
+.auftakt h1 {
+  font-size: clamp(60px, 6.65vw, 90px);
+  line-height: 0.98;
+  letter-spacing: -0.055em;
+  color: #fff8e9;
+}
+.auftakt p {
+  font-size: clamp(18px, 1.58vw, 22px);
+  max-width: 23em;
+  line-height: 1.44;
+  margin: 24px 0 30px;
+  text-wrap: pretty;
+}
+.wege {
+  gap: 14px 26px;
+  flex-wrap: wrap;
+}
+.knopf,
+.wege a {
+  display: inline-flex;
+  gap: 10px;
+  justify-content: center;
+  min-height: 48px;
+}
+.knopf {
+  background: #2b4fb0;
+  color: white;
+  border-radius: 12px;
+  padding: 12px 19px;
+}
+.knopf span,
+.zeile a span,
+.karte > div span,
+.wahl > span {
+  font-size: 1.35em;
+  line-height: 1;
+}
+.blau a {
+  color: white;
+}
+.blau .knopf {
+  background: #fff8e9;
+  color: #1f408f;
+}
+.knopf:hover {
+  filter: brightness(0.95);
+  text-decoration: none;
+}
+.garten {
+  position: relative;
+  aspect-ratio: 14.4/10.6;
+  border-radius: 6% / 8.15%;
+  background: repeating-linear-gradient(35deg, #effbc740 0 6.5%, transparent 6.5% 13%), #ccdfbc;
+  box-shadow:
+    0 24px 42px -18px #091e58a6,
+    0 4px 0 #92af8e;
+}
+.garten:before {
+  content: '';
+  position: absolute;
+  inset: 44% 91.66% 48% 0;
+  background: repeating-linear-gradient(90deg, #f7e9d8 0 27%, transparent 27% 33.333%);
+}
+.haus {
+  width: 83.3333%;
+  position: absolute;
+  left: 8.3333%;
+  top: 11.32%;
+  filter: drop-shadow(0 6px 6px #24365745);
+}
+.ort {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  translate: -50% -50%;
+  width: 11%;
+  aspect-ratio: 1;
+  top: 30.75%;
+  border-radius: 25%;
+  transition: transform 0.18s ease;
+}
+.ort img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.ort:before {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border: 4px solid white;
+  border-radius: 27%;
+  box-shadow: 0 5px 8px #152b5744;
+  pointer-events: none;
+}
+.ort:hover,
+.ort:focus-visible {
+  transform: translateY(-4px) scale(1.06);
+  outline-color: #152b57;
+}
+.styr {
+  left: 23.31%;
+}
+.pleje {
+  left: 50%;
+}
+.vink,
+.kvit {
+  left: 76.69%;
+}
+.kvit,
+.hus {
+  top: 70.57%;
+}
+.hus {
+  left: 36.66%;
+}
+#apps {
+  padding-block: 52px 60px;
+}
+.zeile,
+.karte > div,
+.weiter,
+.mobil {
+  justify-content: space-between;
+}
+.zeile a {
+  gap: 8px;
+  font-size: 16px;
+}
+.karten {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 14px;
+  margin-top: 27px;
+}
+.karte {
+  display: block;
+  color: inherit;
+  border: 1px solid var(--linie);
+  background: var(--karte);
+  border-radius: 18px;
+  padding: 20px;
+  transition:
+    border-color 0.15s,
+    transform 0.15s;
+}
+.karte > div {
+  justify-content: flex-start;
+  gap: 11px;
+  margin-bottom: 18px;
+}
+.karte > div span,
+.wahl > span {
+  color: var(--blau);
+  margin-left: auto;
+}
+.karte h3 {
+  font-size: 24px;
+}
+.karte small,
+.status {
+  display: inline-block;
+  font-size: 13px;
+  padding: 3px 8px;
+  border-radius: 6px;
+  color: var(--grau);
+  background: var(--hell);
+  font-weight: 600;
+}
+.karte small {
+  margin-top: 11px;
+  grid-column: 2/4;
+  justify-self: start;
+}
+.status {
+  font-size: 15px;
+}
+.karte:hover {
+  border-color: var(--blau);
+  transform: translateY(-3px);
+  text-decoration: none;
+}
+.karte p,
+.wahl div span {
+  font-size: 16px;
+  font-weight: 400;
+  color: var(--grau);
+  line-height: 1.45;
+  margin-top: 5px;
+}
+.beispiel {
+  background: var(--hell);
+  border-radius: 22px;
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  padding: clamp(24px, 4vw, 55px);
+  align-items: center;
+  gap: 30px;
+}
+.beispiel p,
+.schluss p {
+  margin-block: 15px;
+  max-width: 66ch;
+}
+.folge {
+  justify-content: center;
+  gap: 24px;
+  font-size: 36px;
+  color: var(--blau);
+}
+.folge img {
+  width: 72px;
+  height: 72px;
+}
+.schluss {
+  padding-block: 60px 75px;
+}
+footer {
+  border-top: 1px solid var(--linie);
+}
+footer .breite {
+  min-height: 88px;
+  padding: 24px 0;
+  gap: 12px 20px;
+  flex-wrap: wrap;
+  font-size: 14px;
+  color: var(--grau);
+}
+footer span {
+  margin-right: auto;
+}
+footer a {
+  color: inherit;
+}
+/* Doku */
+.doku {
+  display: grid;
+  grid-template-columns: 246px minmax(0, 720px);
+  gap: clamp(36px, 6vw, 92px);
+  padding-block: 44px 68px;
+}
+aside {
+  padding-right: 24px;
+  border-right: 1px solid var(--linie);
+}
+aside a {
+  display: block;
+  font-size: 16px;
+  padding: 6px 12px;
+  color: inherit;
+  font-weight: 500;
+  border-radius: 8px;
+}
+aside h2 {
+  font-size: 14px;
+  color: var(--grau);
+  margin: 26px 12px 8px;
+  letter-spacing: 0;
+}
+aside a[aria-current],
+aside a:hover,
+.wahl:hover {
+  background: var(--hell);
+  color: var(--blau);
+  text-decoration: none;
+}
+aside a[aria-current] {
+  font-weight: 700;
+}
+.suche label {
+  border-radius: 10px;
+  gap: 7px;
+  padding: 0 10px;
+  border: 1px solid var(--linie);
+  background: var(--karte);
+  color: var(--grau);
+}
+.suche input {
+  min-width: 0;
+  width: 100%;
+  min-height: 43px;
+  background: none;
+  border: 0;
+  font-size: 16px;
+  color: var(--tinte);
+}
+.suche input::placeholder {
+  color: var(--grau);
+}
+.suche svg {
+  flex: none;
+}
+#treffer {
+  margin-top: 16px;
+}
+article {
+  min-width: 0;
+  font-size: 18px;
+}
+.pfad,
+.quelle {
+  font-size: 15px;
+  color: var(--grau);
+  font-weight: 500;
+}
+.pfad span {
+  padding: 0 5px;
+}
+.pfad a {
+  text-decoration: none;
+}
+article h1 {
+  font-size: clamp(33px, 3.8vw, 48px);
+  gap: 13px;
+  margin: 12px 0 22px;
+  display: block;
+}
+article h1 img {
+  vertical-align: middle;
+  margin: 0 13px 6px 0;
+}
+article h2 {
+  font-size: 26px;
+  margin: 32px 0 10px;
+}
+article h3 {
+  margin: 28px 0 10px;
+}
+article p,
+article ul,
+article ol,
+article .wege {
+  margin: 0 0 19px;
+}
+article ul,
+article ol {
+  padding-left: 1.3em;
+}
+article li {
+  margin-bottom: 16px;
+}
+li::marker {
+  font-weight: bold;
+  color: var(--blau);
+}
+.wahl {
+  gap: 18px;
+  color: inherit;
+  padding: 20px 10px;
+  border-bottom: 1px solid var(--linie);
+}
+.wahl strong {
+  font-size: 21px;
+}
+.wahl div span {
+  display: block;
+  margin: 0;
+}
+.liste {
+  margin: 28px 0;
+  border-top: 1px solid var(--linie);
+}
+.aufnahme {
+  width: min(100%, 420px);
+  height: auto;
+  margin: 8px 0 6px;
+}
+.weiter {
+  display: flex;
+  gap: 24px;
+  border-top: 1px solid var(--linie);
+  margin: 34px 0 25px;
+  padding-top: 20px;
+}
+.weiter a:has(small):nth-child(2) {
+  text-align: right;
+}
+.weiter small {
+  display: block;
+  font-size: 14px;
+  color: var(--grau);
+}
+code,
+pre {
+  font:
+    14px/1.65 ui-monospace,
+    Menlo,
+    monospace;
+  background: var(--hell);
+  border-radius: 5px;
+  padding: 0.18em 0.3em;
+}
+pre {
+  overflow: auto;
+  padding: 17px;
+  border-radius: 12px;
+  margin: 0 0 22px;
+}
+pre code {
+  padding: 0;
+}
+article button {
+  color: var(--blau);
+  font-weight: 600;
+  padding: 10px 0;
+  font-size: 16px;
+}
+/* Wörter und Portnummern bleiben ganz. Passt es dann nicht, rollt die Tabelle seitlich. */
+.tabelle {
+  overflow: auto;
+  margin-bottom: 22px;
+}
+table {
+  border-collapse: collapse;
+  font-size: 16px;
+  overflow-wrap: normal;
+}
+th,
+td {
+  text-align: left;
+  padding: 10px;
+  border: 1px solid var(--linie);
+  vertical-align: top;
+}
+th {
+  background: var(--hell);
+}
+@media (min-width: 1051px) and (max-width: 1180px) {
+  .karte {
+    padding: 16px;
+  }
+  .karte > div {
+    gap: 9px;
+  }
+  .karte strong {
+    font-size: 16px;
+  }
+}
+@media (max-width: 1050px) {
+  .karten {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .karte:last-child {
+    grid-column: 1/-1;
+  }
+  .auftakt {
+    gap: 3%;
+    grid-template-columns: 49fr 48fr;
+  }
+  .wege {
+    gap: 8px 16px;
+    font-size: 16px;
+  }
+  .folge img {
+    width: 56px;
+    height: 56px;
+  }
+}
+@media (max-width: 760px) {
+  header .breite {
+    height: 64px;
+  }
+  header nav {
+    gap: 18px;
+  }
+  header a {
+    font-size: 15px;
+  }
+  .gross {
+    display: none;
+  }
+  .logo img {
+    width: 116px;
+  }
+  .dokumentation {
+    font-size: 16px;
+    margin-left: 9px;
+    padding-left: 9px;
+  }
+  .auftakt,
+  .beispiel,
+  .doku {
+    display: block;
+  }
+  .auftakt {
+    padding-block: 36px 39px;
+  }
+  .auftakt h1 {
+    font-size: clamp(50px, 13.7vw, 70px);
+  }
+  .auftakt p {
+    margin: 16px 0 20px;
+    max-width: 30em;
+  }
+  .garten {
+    margin: 34px auto 0;
+    max-width: 450px;
+  }
+  .ort:before {
+    inset: -3px;
+    border-width: 3px;
+  }
+  .ort:after {
+    content: '';
+    position: absolute;
+    inset: -8px;
+  }
+  #apps {
+    padding-block: 32px;
+  }
+  .zeile a {
+    font-size: 14px;
+    gap: 4px;
+  }
+  .karten {
+    gap: 12px;
+    margin-top: 18px;
+  }
+  .karte {
+    padding: 17px;
+  }
+  .karte h3 {
+    font-size: 21px;
+  }
+  .karte > div {
+    margin-bottom: 14px;
+    gap: 9px;
+  }
+  .karte .icon {
+    width: 36px;
+    height: 36px;
+  }
+  .karte strong {
+    font-size: 16px;
+  }
+  .karte p {
+    font-size: 15px;
+  }
+  .folge {
+    margin-top: 25px;
+  }
+  .schluss {
+    padding-block: 36px;
+  }
+  .doku {
+    padding: 0 0 48px;
+  }
+  aside {
+    border: 0;
+    border-bottom: 1px solid var(--linie);
+    padding: 0 0 10px;
+    margin-bottom: 22px;
+  }
+  aside a {
+    padding: 10px 12px;
+  }
+  .mobil {
+    width: 100%;
+    font-size: 16px;
+    color: var(--blau);
+    padding: 14px 0 4px;
+    font-weight: 600;
+  }
+  article {
+    font-size: 17px;
+  }
+  .wahl {
+    padding: 15px 3px;
+    gap: 12px;
+  }
+  .wahl div span {
+    font-size: 15px;
+  }
+  .wahl strong {
+    font-size: 19px;
+  }
+  .wahl > span {
+    padding-left: 4px;
+  }
+  footer span {
+    width: 100%;
+  }
+}
+@media (max-width: 530px) {
+  table {
+    font-size: 15px;
+  }
+  th,
+  td {
+    padding: 8px 6px;
+  }
+  td code {
+    font-size: 13px;
+  }
+  .karten {
+    grid-template-columns: 1fr;
+  }
+  .karte {
+    display: grid;
+    grid-template-columns: 54px 1fr auto;
+    align-items: center;
+  }
+  .karte > div {
+    display: contents;
+  }
+  .karte .icon {
+    grid-row: 1/3;
+    align-self: start;
+    width: 42px;
+    height: 42px;
+  }
+  .karte h3,
+  .karte strong,
+  .karte p {
+    grid-column: 2;
+  }
+  .karte > div span {
+    grid-column: 3;
+    grid-row: 1;
+  }
+  .karte strong {
+    margin-top: 2px;
+  }
+  .karte p {
+    grid-column: 2/4;
+  }
+}
+@media (max-width: 375px) {
+  header nav {
+    gap: 12px;
+  }
+  .zeile {
+    display: block;
+  }
+  .zeile a {
+    margin-top: 10px;
+  }
+  .wege {
+    gap: 4px 12px;
+  }
+  .knopf {
+    padding: 11px 14px;
+  }
+  .logo img {
+    width: 105px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
+
+/* Impressum und Datenschutz */
+.recht {
+  max-width: 720px;
+  padding-block: clamp(32px, 5vw, 68px);
+}
+.recht address {
+  font-style: normal;
+  margin-bottom: 20px;
+  padding-left: 18px;
+  border-left: 3px solid var(--blau);
+}
+.recht address a {
+  display: inline-block;
+  margin-top: 8px;
+}
+.recht .stand {
+  border-top: 1px solid var(--linie);
+  color: var(--grau);
+  font-size: 15px;
+  margin: 36px 0 0;
+  padding-top: 18px;
+}
+.widerspruch {
+  padding: clamp(18px, 3vw, 28px);
+  border-radius: 16px;
+  background: var(--hell);
+}
+.widerspruch h2 { margin-top: 0; }
+.widerspruch p { margin-bottom: 0; }
