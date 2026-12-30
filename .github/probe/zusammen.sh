@@ -98,3 +98,10 @@ for paar in "${wege[@]}"; do
   echo "$paar in beiden Richtungen erreichbar."
 done
 node "$hier/.github/probe/rennen.mjs"
+
+# Die Sicherung gehört, wer installiert hat. Kopieren geht ohne sudo.
+for app in "${apps[@]}"; do
+  # Der Dienst sichert nach fünf Minuten auch von selbst, dann sind es zwei.
+  (cd "$app" && docker compose stop sicherung && docker compose run --rm -T sicherung jetzt < /dev/null && cp -a sicherungen "../kopie-$app")
+  for stand in "kopie-$app/$app-"*; do test -s "$stand/daten.dump"; done
+done

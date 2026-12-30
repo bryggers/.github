@@ -15,7 +15,7 @@ brauchst du dafür nicht.
 ## Was schon da sein muss
 
 Für die [gemeinsame Installation](ZUSAMMEN.md) brauchst du einen Rechner mit
-Linux, Docker Engine ab 25 und Compose ab 2.24. Die Standarddateien bringen je eine
+Linux, Docker Engine ab 24 und Compose ab 2.20. Die Standarddateien bringen je eine
 Datenbank und eine nächtliche Sicherung mit. Die Apps laufen im Browser.
 Für Mitteilungen auf dem Handy brauchst du HTTPS. Auf dem iPhone öffnest du
 die App vom Home-Bildschirm aus und erlaubst dort die Mitteilungen.
@@ -24,7 +24,7 @@ die App vom Home-Bildschirm aus und erlaubst dort die Mitteilungen.
   Vink braucht jemanden, der Alarm schlägt. Das kann schon Pleje sein.
 - **Mit Home Assistant OS** kannst du [Styr](https://docs.sty.re/home-assistant/)
   und [Pleje](https://github.com/bryggers/pleje-homeassistant) auch als Apps
-  installieren. Für Batterien in Pleje brauchst du zusätzlich Battery Notes.
+  installieren. Welche Zelle in ein Gerät gehört, weiß Pleje mit Battery Notes.
   [Vink](https://github.com/bryggers/vink-homeassistant) kann Meldungen aus
   Home Assistant entgegennehmen. [Docker und HA-Apps kombinieren](ZUSAMMEN.md#wenn-du-home-assistant-verwendest).
 - **Für Kvit** brauchst du ein bestehendes Paperless-ngx ab 3.1. Ohne KI
@@ -63,6 +63,11 @@ Kvit kann Artikel von Kassenbons in den Vorrat von Styr einräumen.
 - **Das Handy bleibt still.** Sieh zuerst in der App nach, ob der Alarm oder die
   Aufgabe dort angekommen ist. Prüfe dann die Mitteilungen in der App und im
   Betriebssystem. [Mitteilungen am Beispiel von Styr](https://docs.sty.re/mitteilungen/)
+- **Überall steht „Internal Error“.** Oft ist die Platte voll, das zeigt `df -h`.
+  Schaffe Platz, alte Docker-Abbilder löscht `docker image prune -f`. Die Apps
+  kommen danach in etwa einer Minute von selbst zurück. Bricht
+  `docker compose logs` noch mit „invalid character“ ab, hilft im Ordner der App
+  `docker compose up -d --force-recreate`.
 - **Ein neuer Rechner soll übernehmen.** Sichere vorab auch die privaten
   Einstellungen. Wie du jede App wiederherstellst, steht bei
   [Styr](https://docs.sty.re/sicherung/),
