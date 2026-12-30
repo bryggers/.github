@@ -319,6 +319,9 @@ einzel.push({
   <p>Hus zeigt das Haus als Grundriss. Jede Lampe leuchtet dort, wo sie hängt. So siehst du vom Sofa aus, ob im Flur noch Licht brennt oder die Terrassentür offen steht.</p>
   <img class="aufnahme" alt="Grundriss in Hus am Abend. Im Wohnzimmer und im Flur ist Licht an." src="/grafik/hus.webp">
   <h2>Am Ende des Tages</h2><p>Ein Tipp auf „Ins Bett gehen“ genügt. Home Assistant schließt das Garagentor, verriegelt die Tür und löscht unten das Licht. Hus schaut nach, ob alles geklappt hat.</p>
+  <h2>Nur gucken, nicht anfassen</h2><p>Bei uns in der Küche hängt ein Monitor, über der Tür zum Bryggers. Mit Absicht kein Touchscreen: Zum Schalten sind die Schalter an der Wand da und zur Not das Handy. Auf dem Monitor zeigt Hus, was man im Vorbeigehen wissen will. Oben ist noch ein Fenster gekippt, die Waschmaschine läuft bis 17:35, und der Biomüll ist in zwei Tagen dran.</p>
+  <img class="aufnahme" alt="Hus auf einem Monitor in der Küche: Uhr, Wetter, ein gekipptes Fenster, Strom, Biomüll, Spülmaschine, Waschmaschine, Auto und beide Grundrisse." src="/grafik/monitor.webp">
+  <p>Wer zu Hause ist und was die Kameras sehen, steht dort nicht. In der Küche steht auch mal Besuch.</p>
   <p>Wir nutzen Hus zu Hause. Der Quellcode ist noch privat. Für Styr, Pleje, Vink und Kvit brauchst du Hus nicht.</p><a href="${github}#unten-brennt-noch-licht">Mehr über Hus auf GitHub ↗</a>`,
 });
 const alle = [...seiten, ...einzel];
@@ -366,8 +369,8 @@ for (const domain of [web, docs]) {
       url.pathname.endsWith('/') ? 'index.html' : '',
     );
   if (doku) {
-    for (const a of familie)
-      cpSync('../profile/grafik/' + a.id + '.webp', join(root, 'grafik', a.id + '.webp'));
+    for (const name of [...familie.map((a) => a.id), 'monitor'])
+      cpSync('../profile/grafik/' + name + '.webp', join(root, 'grafik', name + '.webp'));
     const index = alle.map((s) => ({
       titel: s.titel,
       url: lokal ? s.pfad.slice(1) + 'index.html' : s.pfad,

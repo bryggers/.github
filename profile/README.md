@@ -115,6 +115,19 @@ Repo: noch nicht öffentlich
 </details>
 <br clear="right">
 
+### Nur gucken, nicht anfassen
+
+<picture>
+  <source media="(max-width: 1011px)" srcset="grafik/monitor.webp" width="620">
+  <img src="grafik/monitor.webp" width="340" align="right" alt="Hus auf einem Monitor in der Küche, große Schrift auf Schwarz: 17:10 Uhr, draußen 2 Grad, drinnen 22. Fenster Ida gekippt, seit 11:50. 2,1 kW aus dem Netz. Biomüll in 2 Tagen, Spülmaschine bis 18:40, Waschmaschine bis 17:35, Kombi 540 km. Rechts die Grundrisse beider Etagen, wo Licht brennt, ist es gelb.">
+</picture>
+
+Bei uns in der Küche hängt ein Monitor, über der Tür zum Bryggers. Mit Absicht kein Touchscreen: Zum Schalten sind die Schalter an der Wand da und zur Not das Handy.
+
+Auf dem Monitor zeigt **Hus**, was man im Vorbeigehen wissen will. Oben ist noch ein Fenster gekippt, die Waschmaschine läuft bis 17:35, und der Biomüll ist in zwei Tagen dran. Ist alles zu, steht da „Alles zu“.
+
+Wer zu Hause ist und was die Kameras sehen, steht dort nicht. In der Küche steht auch mal Besuch.<br clear="right">
+
 ### Einer bleibt an
 
 <picture>
