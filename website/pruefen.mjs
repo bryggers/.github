@@ -65,6 +65,6 @@ for (const ziel of ['dist', 'beta', 'lokal']) {
       }
     }
   }
-  assert.equal(seiten, 27);
+  assert.equal(seiten, 28);
   console.log(ziel, seiten, 'HTML-Dateien,', anzahl, 'interne Ziele geprüft');
 }

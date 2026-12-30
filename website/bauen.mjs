@@ -177,6 +177,7 @@ const gruppen = {
   'Je nach Aufbau': [
     ['wenn-du-home-assistant-verwendest', 'home-assistant', 'Home Assistant'],
     ['mit-portainer-oder-dockge', 'portainer', 'Portainer oder Dockge'],
+    ['in-proxmox-oder-mit-podman', 'proxmox', 'Proxmox oder Podman'],
     ['docker-dienste-im-heimnetz-freigeben', 'heimnetz', 'Im Heimnetz freigeben'],
   ],
   Betrieb: [
@@ -197,6 +198,7 @@ const weg = seiten.filter((s) => s.gruppe !== 'Je nach Aufbau');
 const daneben = {
   'home-assistant': ['installation', 'https'],
   portainer: ['installation', 'starten'],
+  proxmox: ['installation', 'https'],
   heimnetz: ['verbinden', 'erster-alarm'],
 };
 const einstieg = seiten[0];
@@ -235,7 +237,7 @@ einstieg.md = einstieg.md.replace(tabelle.raw, '');
 // Auf GitHub stehen die Abschnitte untereinander, hier hat jeder seine Seite. Was dort nach oben oder unten
 // zeigt, bekommt deshalb einen Link. Steht eine Stelle nicht mehr in der Anleitung, stoppt der Bau.
 const verweise = {
-  installation: [['das steht am Ende', 'hier steht, wie']],
+  installation: [['Was dort anders ist, steht am Ende.', 'Was dort anders ist, steht auf den beiden Seiten.']],
   'home-assistant': [
     ['Die Befehle unten ausführen.', 'Die Befehle ab [HTTPS](/https/) ausführen.'],
     [
@@ -274,7 +276,7 @@ for (const s of seiten) {
   const vorher = {
     https: 'Beginne mit den [Voraussetzungen für Docker Compose](/installation/).',
     ordner:
-      'Lass die Bash aus dem [HTTPS-Schritt](/https/) offen. Dort ist der Rechnername in `HAUS` gesetzt. Führe die folgenden Befehle in derselben Bash aus. Wechsle vorher in einen leeren Ordner, dort kommen die Apps hinein.',
+      'Lass die Bash aus dem [HTTPS-Schritt](/https/) offen. Dort ist der Rechnername in `HAUS` gesetzt. Führe die folgenden Befehle in derselben Bash aus. Wechsle vorher in einen leeren Ordner, dort kommen die Apps hinein. Läuft eine App schon, nimm den Ordner, in dem ihrer liegt.',
     starten:
       'Dafür brauchst du die [vorbereiteten Ordner](/ordner/). Führe den Block dort aus, wo sie liegen. Gibt er nichts aus, stehst du im falschen Ordner.',
     portainer:
@@ -358,6 +360,7 @@ const installation = seiten.find((s) => s.id === 'installation');
 const wofuer = {
   'home-assistant': 'Lies das vor dem ersten Schritt.',
   portainer: 'Das ersetzt die Befehle zum Anlegen und Starten.',
+  proxmox: 'Was du vorher einschaltest.',
   heimnetz: 'Nur nötig, wenn eine App in Home Assistant die anderen sonst nicht erreicht.',
 };
 const punkte = (gruppe) =>

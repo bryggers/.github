@@ -20,7 +20,9 @@ Für Kvit brauchst du außerdem
 [Paperless-ngx ab 3.1](https://github.com/bryggers/kvit/blob/main/docs/betrieb.md).
 Die Befehle sind für einen leeren Ordner und einen Rechner ohne frühere
 Installationen dieser Apps gedacht. Führe sie in derselben Bash aus.
-Mit Portainer oder Dockge geht es auch, [das steht am Ende](ZUSAMMEN.md#mit-portainer-oder-dockge).
+Mit [Portainer oder Dockge](ZUSAMMEN.md#mit-portainer-oder-dockge) geht es auch, ebenso
+[in Proxmox oder mit Podman](ZUSAMMEN.md#in-proxmox-oder-mit-podman). Was dort anders ist,
+steht am Ende.
 
 ## Wenn du Home Assistant verwendest
 
@@ -87,7 +89,8 @@ Vink läuft separat und hat eine [Integration](https://github.com/bryggers/vink-
 ## HTTPS
 
 Das Beispiel nutzt [Tailscale Serve](https://tailscale.com/kb/1312/serve)
-auf dem Rechner selbst. Hast du schon einen HTTPS-Proxy, brauchst du Tailscale nicht.
+auf dem Rechner selbst. Hast du schon einen HTTPS-Proxy wie Caddy, Traefik oder Nginx
+Proxy Manager, brauchst du Tailscale nicht.
 Sonst [installiere es](https://tailscale.com/download) dort und auf deinem Telefon und
 melde beide im selben privaten Netz an.
 Aktiviere MagicDNS und HTTPS. Schalte in der Tailscale-Verwaltung unter
@@ -152,7 +155,8 @@ Der Block legt je App einen Ordner an und verbindet die Apps über ein
 gemeinsames Docker-Netz namens `bryggers`. Dort heißen sie `styr`, `pleje`,
 `vink` und `kvit` und lauschen alle auf Port 3000. Untereinander brauchen sie
 den HTTPS-Namen nicht. Lass die Zeile jeder App weg, die du nicht willst. Ein
-zweiter Lauf lässt fertige Ordner in Ruhe.
+zweiter Lauf lässt fertige Ordner in Ruhe. Läuft eine App auf diesem Rechner schon in
+einem anderen Ordner, bleibt sie dort, und der Block sagt, wo es weitergeht.
 
 `ADDRESS_HEADER` sagt den Apps, in welcher Kopfzeile dein HTTPS-Proxy die Adresse
 des Geräts nennt. Ohne sie sperrt, wer sich zu oft vertippt, alle anderen mit aus.
@@ -167,6 +171,8 @@ vorbereiten() {
     else echo "$app läuft schon, aber noch ohne das gemeinsame Netz. Weiter bei „Eine App läuft schon“."; fi
     return
   fi
+  local da; da=$(docker ps -a --filter "label=com.docker.compose.project=$app" --format '{{.Label "com.docker.compose.project.working_dir"}}' | head -n 1)
+  if test -n "$da"; then echo "$app gibt es auf diesem Rechner schon, in $da. Weiter bei „Eine App läuft schon“. Fehlt der Ordner, zuerst: docker compose -p $app down"; return; fi
   mkdir -p "$app/sicherungen" || return 1
   test ! -e "$app/docker-compose.yml" || cp -p "$app/docker-compose.yml" "$app/docker-compose.yml.vorher"
   curl -fsSL "https://raw.githubusercontent.com/$org/$app/main/docker/docker-compose.yml" -o "$app/docker-compose.yml" || return 1
@@ -196,12 +202,12 @@ Beide Apps brauchen das, sonst fehlt der Rückweg. Das Beispiel gilt für Pleje,
 Ordner mit der `docker-compose.yml`. Für eine andere App setzt du überall deren Namen ein
 und statt 3100 ihren Port: Styr 3000, Vink 3300, Kvit 3400.
 
-Läuft die App mit eigenem Tailscale-Container wie `pleje-ts`, gelten stattdessen die
-Schritte bei
-[Styr](https://github.com/sty-re/styr/blob/main/docker/beispiele/tailscale/LIESMICH.md#mit-den-anderen-apps-verbinden),
-[Pleje](https://github.com/bryggers/pleje/blob/main/docker/beispiele/tailscale/LIESMICH.md#mit-den-anderen-apps-verbinden),
-[Vink](https://github.com/bryggers/vink/blob/main/docker/beispiele/tailscale/LIESMICH.md#mit-den-anderen-apps-verbinden) oder
-[Kvit](https://github.com/bryggers/kvit/blob/main/docker/beispiele/tailscale/LIESMICH.md#mit-styr-verbinden).
+Läuft die App mit einem Container namens `pleje-ts`, dem alten Aufbau mit Tailscale,
+gelten stattdessen die Schritte bei
+[Styr](https://github.com/sty-re/styr/blob/main/docker/beispiele/tailscale/ALTE-FASSUNG.md#mit-den-anderen-apps-verbinden),
+[Pleje](https://github.com/bryggers/pleje/blob/main/docker/beispiele/tailscale/ALTE-FASSUNG.md#mit-den-anderen-apps-verbinden),
+[Vink](https://github.com/bryggers/vink/blob/main/docker/beispiele/tailscale/ALTE-FASSUNG.md#mit-den-anderen-apps-verbinden) oder
+[Kvit](https://github.com/bryggers/kvit/blob/main/docker/beispiele/tailscale/ALTE-FASSUNG.md#mit-styr-verbinden).
 Die `LIESMICH.md` in ihrem Ordner kann dafür zu alt sein. Unter „Gefunden“ stehen danach
 nur Apps, die auch so einen Container haben. Die anderen verbindest du mit einem Schlüssel
 und der Adresse `http://pleje-ts:3000`.
@@ -259,7 +265,9 @@ den einmaligen Link. Öffne ihn nur selbst in einem neuen Tab. Trage die Adresse
 Sicht des Containers und den API-Token aus dem Profil des Dienstkontos ein.
 Auf demselben Rechner kann `http://host.docker.internal:8000` passen, wenn
 Paperless auf Port 8000 auch vom Docker-Netz aus erreichbar ist. Eine Bindung
-nur an `127.0.0.1` genügt dafür unter Linux nicht. Lass „Nur lesen“ zum Ausprobieren an.
+nur an `127.0.0.1` genügt dafür unter Linux nicht. Sagt Kvit, dass Paperless unter
+diesem Namen nicht antwortet,
+[fehlt er dort](https://github.com/bryggers/kvit/blob/main/docs/betrieb.md#einrichten). Lass „Nur lesen“ zum Ausprobieren an.
 Trägt in Paperless fast alles noch das Eingangs-Tag,
 [nimm es vorher weg](https://github.com/bryggers/kvit/blob/main/docs/betrieb.md#einrichten).
 [So erlaubst du Kvit später Änderungen](https://github.com/bryggers/kvit/blob/main/docs/betrieb.md#einrichten).
@@ -411,9 +419,9 @@ der Rechner da aus, holt sie es nach dem Einschalten nach. Sieh ab und zu nach, 
 es einen Stand von heute gibt.
 Kopiere den Ordner `sicherungen` zusammen mit den beiden Compose-Dateien und der
 privaten `.env` verschlüsselt auf einen zweiten Rechner. Paperless braucht eine
-eigene Sicherung. Läuft eine App mit eigenem Tailscale-Container wie `pleje-ts`, gilt für
-sie die `LIESMICH.md` in ihrem Ordner. Tailscale Serve aus dem Schritt
-[HTTPS](ZUSAMMEN.md#https) ist damit nicht gemeint.
+eigene Sicherung. Gibt es in einem Ordner eine `tailscale.yml`, kopierst du sie und die
+`serve.json` mit. Läuft eine App mit einem Container namens `pleje-ts`, dem alten Aufbau
+mit Tailscale, gilt für sie die `LIESMICH.md` in ihrem Ordner.
 
 Zum Aktualisieren im jeweiligen Ordner. Steht in der `docker-compose.yml` noch kein
 `ENV_DATEI`, holst du vorher einmal
@@ -446,7 +454,7 @@ for app in styr pleje vink kvit; do
   (cd "$app" && mkdir -p sicherungen && touch .env &&
     { test -e docker-compose.yml.vorher || cp docker-compose.yml docker-compose.yml.vorher; } &&
     curl -fsSLO "https://raw.githubusercontent.com/$org/$app/main/docker/docker-compose.yml" &&
-    docker compose up -d && sudo chown -R "$USER" sicherungen && chmod -R u+w sicherungen) || echo "$app ist noch nicht so weit."
+    docker compose up -d && { test "$(id -u)" = 0 || sudo chown -R "$USER" sicherungen; } && chmod -R u+w sicherungen) || echo "$app ist noch nicht so weit."
 done
 ```
 
@@ -559,3 +567,31 @@ Sicherungen legst du vorher an, dann gehören sie dir. Ohne `SICHERUNGEN` lösch
   in die Werte wie oben. Sonst ist es weg.
 - **Der Link zum Einrichten von Kvit:** `cat /tmp/kvit-einrichten` in `kvit-kvit-1`, aber
   mit `/bin/sh` statt `/bin/bash`.
+
+## In Proxmox oder mit Podman
+
+**Proxmox:** Ein unprivilegierter LXC-Container reicht. Unter **Optionen › Features** muss
+**Nesting** an sein, `keyctl` nicht. Ohne Nesting sehen `docker version` und
+`docker compose version` gut aus, aber beim Starten endet die Meldung mit
+`err: permission denied`. Schalte es ein und starte den LXC-Container neu. In der Vorlage
+für Debian 13 fehlen zwei Programme: `apt install -y sudo curl`. Tailscale braucht im
+Container [`/dev/net/tun`](https://tailscale.com/kb/1130/lxc-unprivileged). Schalte unter
+**Optionen** auch **Beim Booten starten** ein, sonst bleibt nach einem Stromausfall alles aus.
+
+**Sicherungen auf dem Proxmox-Rechner:** Ein eingebundener Ordner gehört im Container
+`nobody`, dann meldet die Sicherung „In den Ordner sicherungen lässt sich nichts
+schreiben“. Einmal auf dem Proxmox-Rechner hilft `chown 100000:100000 /srv/sicherungen`.
+Eine Samba-Freigabe hängst du dort mit `uid=100000,gid=100000` ein.
+
+**Podman:** Unter Debian 13 geht es als root mit allen Befehlen dieser Anleitung, wenn du
+vorher einmal das hier ausführst. `podman-compose` reicht nicht: Es kennt `--wait` nicht
+und setzt Vorgaben aus der Compose-Datei nicht ein.
+
+```sh
+apt install -y podman podman-docker docker-compose
+mkdir -p /etc/systemd/system/podman-restart.service.d
+printf '[Service]\nExecStart=/usr/bin/podman start --all --filter restart-policy=unless-stopped\n' > /etc/systemd/system/podman-restart.service.d/apps.conf
+systemctl enable --now podman.socket podman-restart.service
+```
+
+Ohne die Datei startet nach dem Einschalten des Rechners keine App.
