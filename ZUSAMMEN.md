@@ -10,8 +10,8 @@ curl. `docker version` und `docker compose version` zeigen beide Fassungen. Fehl
 Befehl oder ist eine zu alt, nimm Docker aus dem
 [Paketverzeichnis von Docker](https://docs.docker.com/engine/install/). Das Snap-Paket, das Ubuntu
 beim Installieren anbietet, findet die Dateien nur im eigenen Home-Ordner. Woanders
-heißt es „no configuration file provided: not found“. Darf dein Benutzer `docker` nur mit
-`sudo` aufrufen, nimm ihn
+heißt es „no configuration file provided: not found“. Geht `docker` nur mit `sudo`, nimm
+deinen Benutzer
 [in die Gruppe `docker` auf](https://docs.docker.com/engine/install/linux-postinstall/)
 und melde dich neu an.
 Der Rechner sollte 2 GB Arbeitsspeicher haben, Paperless nicht mitgerechnet. Mit
@@ -70,9 +70,9 @@ Vink läuft separat und hat eine [Integration](https://github.com/bryggers/vink-
    HA-Seitenleiste gilt nur für deine Sitzung. Ein interner Supervisor-Name ist von Docker aus in der
    Regel unerreichbar. Überspringe in diesem Fall die automatische Kopplung
    im HA-Dialog und verbinde die Dienste direkt.
-4. Fehlt die andere App in Pleje unter [**Gefunden**](ZUSAMMEN.md#verbinden), dort
-   unter **Profilbild › Verbindungen › Schlüssel** für jeden Partner einen eigenen
-   Schlüssel mit allen Rechten erzeugen.
+4. Steht die andere App in Pleje nicht unter [**Gefunden**](ZUSAMMEN.md#verbinden) oder
+   fehlt dieser Abschnitt ganz, dort unter **Profilbild › Verbindungen › Schlüssel**
+   für jeden Partner einen eigenen Schlüssel mit allen Rechten erzeugen.
    Die direkte Pleje-Adresse und den jeweiligen Schlüssel in Styr unter
    **Einstellungen › Verbindungen** bzw. in Vink unter **Profilbild › Apps › Pleje**
    einsetzen. Bietet Pleje neben dem Schlüssel `pleje:3000` oder
@@ -87,8 +87,9 @@ Vink läuft separat und hat eine [Integration](https://github.com/bryggers/vink-
 ## HTTPS
 
 Das Beispiel nutzt [Tailscale Serve](https://tailscale.com/kb/1312/serve)
-auf dem Rechner selbst. [Installiere Tailscale](https://tailscale.com/download) dort und
-auf deinem Telefon und melde beide im selben privaten Netz an.
+auf dem Rechner selbst. Hast du schon einen HTTPS-Proxy, brauchst du Tailscale nicht.
+Sonst [installiere es](https://tailscale.com/download) dort und auf deinem Telefon und
+melde beide im selben privaten Netz an.
 Aktiviere MagicDNS und HTTPS. Schalte in der Tailscale-Verwaltung unter
 **Machines** für diesen Rechner „Disable key expiry“ ein, sonst fällt er nach
 180 Tagen aus dem Netz. Erlaube während der Einrichtung nur dir den Zugriff.
@@ -192,9 +193,18 @@ vorbereiten bryggers kvit 3400
 
 Hast du eine App vorher einzeln installiert, hängst du sie von Hand an dasselbe Netz.
 Beide Apps brauchen das, sonst fehlt der Rückweg. Das Beispiel gilt für Pleje, im
-Ordner mit der `docker-compose.yml`. Für eine andere App setzt du überall deren Namen ein.
+Ordner mit der `docker-compose.yml`. Für eine andere App setzt du überall deren Namen ein
+und statt 3100 ihren Port: Styr 3000, Vink 3300, Kvit 3400.
+
 Läuft die App mit eigenem Tailscale-Container wie `pleje-ts`, gelten stattdessen die
-Schritte in der `LIESMICH.md` in ihrem Ordner.
+Schritte bei
+[Styr](https://github.com/sty-re/styr/blob/main/docker/beispiele/tailscale/LIESMICH.md#mit-den-anderen-apps-verbinden),
+[Pleje](https://github.com/bryggers/pleje/blob/main/docker/beispiele/tailscale/LIESMICH.md#mit-den-anderen-apps-verbinden),
+[Vink](https://github.com/bryggers/vink/blob/main/docker/beispiele/tailscale/LIESMICH.md#mit-den-anderen-apps-verbinden) oder
+[Kvit](https://github.com/bryggers/kvit/blob/main/docker/beispiele/tailscale/LIESMICH.md#mit-styr-verbinden).
+Die `LIESMICH.md` in ihrem Ordner kann dafür zu alt sein. Unter „Gefunden“ stehen danach
+nur Apps, die auch so einen Container haben. Die anderen verbindest du mit einem Schlüssel
+und der Adresse `http://pleje-ts:3000`.
 
 1. Gibt es das Netz noch nicht, `docker network create bryggers` ausführen.
 2. Die Datei `docker-compose.override.yml` anlegen:
@@ -339,9 +349,9 @@ aus Tailscale kennt Home Assistant OS ohne weitere Schritte nicht. Erreicht die
 HA-App den Dienst so nicht, fehlt der Rückweg. Das Beispiel gibt dafür Vink auf
 einem Rechner mit der festen Adresse `192.168.1.21` frei.
 
-[Verbinde](ZUSAMMEN.md#verbinden) vorher die Docker-Apps untereinander. `EIGENE_ADRESSE`
-fasst nur eine Adresse. Nach Schritt 2 brauchen sie füreinander einen Schlüssel und den
-Namen im Docker-Netz, etwa `http://vink:3000`.
+Laufen mehrere Apps in Docker, [verbinde](ZUSAMMEN.md#verbinden) sie vorher, das bleibt
+danach bestehen. `EIGENE_ADRESSE` fasst nur eine Adresse. Was du erst nach Schritt 2
+verbindest, braucht einen Schlüssel und den Namen im Docker-Netz, etwa `http://vink:3000`.
 
 1. In `vink/docker-compose.override.yml` die Zeile mit `ports` ergänzen:
 
