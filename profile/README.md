@@ -16,7 +16,7 @@ Ich bin kein Entwickler. Die Apps habe ich mit KI gebaut.
 
 [Styr](#keine-mehr-im-vorrat), [Pleje](#gewechselt-und-jetzt), [Vink](#eine-batterie-wird-leer) und [Kvit](#der-schornsteinfeger-war-da) kann jeder benutzen. [Hus](#unten-brennt-noch-licht) ist noch im Bau: Bei uns läuft es schon, das Repo ist aber noch nicht öffentlich.
 
-[Welche App brauche ich?](https://github.com/bryggers/.github/blob/main/EINSTIEG.md) · [Vier Apps auf einem Rechner installieren](https://github.com/bryggers/.github/blob/main/ZUSAMMEN.md)<br clear="right">
+[brygge.rs](https://brygge.rs/) · [Welche App brauche ich?](https://github.com/bryggers/.github/blob/main/EINSTIEG.md) · [Vier Apps auf einem Rechner installieren](https://github.com/bryggers/.github/blob/main/ZUSAMMEN.md)<br clear="right">
 
 ### Eine Batterie wird leer
 
