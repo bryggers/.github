@@ -43,13 +43,19 @@ umgekehrt nicht.
 | Docker | Docker | Docker | Die Befehle unten ausführen. HA ist optional. |
 | HA-App | Docker | Docker | Styr in den Befehlen auslassen. Den Styr-Port für Pleje erreichbar machen. |
 | Docker | HA-App | Docker | Pleje auslassen. Den Pleje-Port für Styr und Vink erreichbar machen. |
-| HA-App | HA-App | Docker | Nur Vink mit Docker starten. Styr und Pleje über HA verbinden. Für Vink nur Pleje direkt erreichbar machen. |
-| HA-App | HA-App | HA-App | Styr und Pleje über HA verbinden. In Vink unter **Apps** die gefundene Pleje-App wählen. |
+| HA-App | HA-App | Docker | Nur Vink mit Docker starten. Styr und Pleje per Zahl verbinden. Für Vink nur Pleje direkt erreichbar machen. |
+| HA-App | HA-App | HA-App | In Pleje unter **Gefunden** zuerst Styr, dann Vink verbinden. |
 
 Lass für jede HA-App auch die entsprechende Portweiterleitung im
 Tailscale-Block und den Aufruf von `vorbereiten` weg. Kvit bleibt optional.
 Kassenbons nimmt Styr ab 0.3.0 an. Welche Fassung in der HA-App steckt, zeigt
 ihre Versionsnummer im App-Store.
+
+**Auf demselben Home Assistant** finden sich Styr und Pleje selbst. Öffne in Pleje
+dein Profilbild und tippe unter **Gefunden** bei Styr auf **Verbinden**. Öffne
+Styr, prüfe die Adresse und vergleiche die zweistellige Zahl. Stimmt sie in
+beiden Apps überein, tippe auf **Erlauben**. Das geht auch von Styr aus unter
+**Einstellungen › Verbindungen**. Eine bestehende Verbindung kannst du so lassen.
 
 **Vink** kannst du auf Home Assistant OS [als App installieren](https://github.com/bryggers/vink-homeassistant#vink-als-app-installieren).
 Lege vor dem Start unter **Konfiguration** das erste Konto an. Leere nach der Anmeldung
@@ -68,10 +74,16 @@ Läuft Paperless-ngx dort ebenfalls als App, findet Kvit das Archiv selbst.
 Öffne nach dem Start die Benutzeroberfläche und melde dich einmal als Paperless-Administrator an.
 Kvit richtet nach deiner Zustimmung ein eigenes Lesekonto für vorhandene und neue Dokumente ein.
 Für den Alltag meldest du dich mit deinem persönlichen Paperless-Konto an.
+Für Kassenbons tippst du mit einem Paperless-Administratorkonto in Kvit unter
+**Einstellungen › Verbindungen** bei Styr auf **Verbinden**. Vergleiche die Zahl
+und bestätige in Styr.
 
 **Hus** verbindet sich nur mit Home Assistant. Auf Home Assistant OS kannst du
 [Hus als App installieren](https://github.com/bryggers/hus-homeassistant#deutsch).
-Dann ist es sofort verbunden. Für Docker folgst du dieser Anleitung und
+Dann ist Hus sofort mit Home Assistant verbunden. Für die Pflege richte dort
+auch die [Pleje-Integration](https://github.com/bryggers/pleje-homeassistant) ein.
+Öffne in Hus das Gerät und bestätige, welches Gerät in Pleje dazugehört.
+Für Docker folgst du dieser Anleitung und
 [verbindest Hus nach dem Start](ZUSAMMEN.md#hus-mit-home-assistant-verbinden).
 Schloss und Tor öffnen, Mitteilungen und das Symbol auf dem Home-Bildschirm
 brauchen in beiden Fällen eine eigene HTTPS-Adresse für Hus.
@@ -84,7 +96,7 @@ brauchen in beiden Fällen eine eigene HTTPS-Adresse für Hus.
    einschalten, starten und dort öffnen. Beim ersten Start legen sie ihre
    Integration selbst in Home Assistant ab. Danach HA einmal neu starten.
    Unter **Einstellungen › Geräte & Dienste** zuerst Styr, dann Pleje
-   bestätigen. Sind beide HA-Apps, die Verbindung zu Styr in Pleje auswählen.
+   bestätigen. Hast du die Apps bereits per Zahl verbunden, bist du damit fertig.
 2. Für jeden Zugriff von Docker auf eine HA-App unter **Konfiguration › Netzwerk**
    den internen Port `3000/tcp` einem freien Host-Port zuordnen, etwa 3000
    für Styr oder 3100 für Pleje. Bei **Öffentliche Adresse (ORIGIN, optional)**
@@ -363,9 +375,9 @@ anderen App die Zahl vergleichen und bei Übereinstimmung erlauben. Dort steht
 `pleje:3000` dabei.
 
 **Kvit ohne KI.** Mit festen Regeln erkennt Kvit unter anderem Zahlungsdaten
-aus E-Rechnungen und GiroCodes. Einzelne Artikel aus Kassenbons brauchen
-eine KI, die Bilder lesen kann. Ohne sie kannst du die Verbindung zu Styr
-überspringen. Ohne weitere Angaben ist die KI aus,
+aus E-Rechnungen und GiroCodes. Ab Kvit 0.8.9 liest Kvit Artikel und Mengen direkt aus dem
+Bontext von Paperless. Prüfe die Zuordnung in Kvit, bevor du den Bon in Styr einräumst.
+Die zusätzliche Bilderkennung ist freiwillig,
 [so schaltest du sie ein](https://github.com/bryggers/kvit/blob/main/docs/betrieb.md#lesen-mit-und-ohne-ki).
 „Nur lesen“ regelt unabhängig davon, ob Kvit das Archiv ändern darf.
 
@@ -373,15 +385,17 @@ Wer Kvit mit Styr verbinden möchte, findet Styr in den Einstellungen von Kvit.
 Dafür muss die angemeldete Person in Paperless Superuser sein. Prüfe wie bei
 Pleje die Adresse und die Zahl.
 
-Hus steht nie unter „Gefunden“. Es verbindet sich nur
-[mit Home Assistant](ZUSAMMEN.md#hus-mit-home-assistant-verbinden).
+Für die Pflege in Hus genügt die Pleje-Integration im selben
+[Home Assistant](ZUSAMMEN.md#hus-mit-home-assistant-verbinden). Deshalb
+erscheint Hus nicht unter **Gefunden**.
 
-Fehlt unter „Gefunden“ eine App, sieh in den Ordnern beider Apps nach. In
+Fehlt unter **Gefunden** eine App, öffne die Einstellungen erneut, sobald beide
+Apps laufen. Bei einer leeren Suche prüft die App dann sofort wieder. Fehlt der
+Eintrag weiter, sieh in den Docker-Ordnern beider Apps nach. In
 `docker-compose.override.yml` muss das Netz `bryggers` stehen und in `.env` die
 `EIGENE_ADRESSE` mit dem Namen der App, etwa `http://pleje:3000`. Führe nach einer
-Änderung dort `docker compose up -d` aus. Die Apps suchen höchstens einmal in der
-Minute. Fehlt sie nach zwei Minuten immer noch, hilft im Ordner der suchenden App
-`docker compose restart`. Die Ports in `.env` bleiben an `127.0.0.1` gebunden.
+Änderung dort `docker compose up -d` aus. Die Ports in `.env` bleiben an
+`127.0.0.1` gebunden.
 
 Eine App in Home Assistant erreicht das Docker-Netz nicht. Für sie gilt
 [ein eigener Abschnitt](ZUSAMMEN.md#wenn-du-home-assistant-verwendest). Auch die
