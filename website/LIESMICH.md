@@ -1,6 +1,6 @@
 # Fünf Apps, ein Haus
 
-Der Quelltext von [brygge.rs](https://brygge.rs/) und [docs.brygge.rs](https://docs.brygge.rs/). Eine statische Startseite und die Doku. Die zwei Markdown-Dateien [Welche App brauche ich?](../EINSTIEG.md) und [Vier Apps auf einem Rechner](../ZUSAMMEN.md) sind die Quelle. Neue Überschriften in der Zuordnung in [bauen.mjs](bauen.mjs) ergänzen. Dort stehen auch die kurzen Beispiele der Apps und die für das Zusammenspiel. Jedes davon braucht im Kapitel „Wie die Apps zusammenarbeiten“ dieselbe Überschrift, sonst stoppt der Bau. Hus hat nur eine Beschreibung aus dem öffentlichen Profil.
+Der Quelltext von [brygge.rs](https://brygge.rs/) und [docs.brygge.rs](https://docs.brygge.rs/). Eine statische Startseite und die Doku. Die zwei Markdown-Dateien [Welche App brauche ich?](../EINSTIEG.md) und [Fünf Apps auf einem Rechner](../ZUSAMMEN.md) sind die Quelle. Neue Überschriften in der Zuordnung in [bauen.mjs](bauen.mjs) ergänzen. Dort stehen auch die kurzen Beispiele der Apps und die für das Zusammenspiel. Jedes davon braucht im Kapitel „Wie die Apps zusammenarbeiten“ dieselbe Überschrift, sonst stoppt der Bau.
 
 Auf GitHub stehen die Kapitel untereinander, hier hat jedes seine Seite. Drei Dinge regelt deshalb [bauen.mjs](bauen.mjs):
 

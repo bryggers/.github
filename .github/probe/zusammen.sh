@@ -15,8 +15,8 @@ trap 'kill "$proxy" 2>/dev/null || true' EXIT
 
 # Ein neuer Haushalt lädt die öffentlichen Abbilder mit der Compose-Datei.
 # Die Quellen dienen nur zum Abgleich und für das nachgestellte Paperless.
-apps=(styr pleje vink)
-seiten=(styr:3000 pleje:3100 vink:3300)
+apps=(styr pleje hus vink)
+seiten=(styr:3000 pleje:3100 hus:3200 vink:3300)
 wege=(styr:pleje pleje:styr pleje:vink vink:pleje)
 if test "$MIT_PAPERLESS" = ja; then
   apps+=(kvit)

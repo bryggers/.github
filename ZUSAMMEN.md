@@ -1,9 +1,10 @@
-# Vier Apps auf einem Rechner
+# Fünf Apps auf einem Rechner
 
 Styr führt Einkaufsliste und Vorrat. Pleje kennt die Geräte und ihre Batterien.
-Vink meldet Alarme. Kvit liest Belege aus Paperless-ngx. Jede App hat ihre
-eigene Datenbank und funktioniert auch allein. Wenn du erst einmal eine
-App ausprobieren möchtest, hilft dir [die Auswahl](EINSTIEG.md).
+Vink meldet Alarme. Kvit liest Belege aus Paperless-ngx. Hus zeigt das Haus als
+Grundriss und schaltet es über Home Assistant. Jede App hat ihre eigene Datenbank.
+Du kannst jede einzeln installieren. Wenn du erst einmal eine App ausprobieren
+möchtest, hilft dir [die Auswahl](EINSTIEG.md).
 
 Du brauchst ein Linux mit 64 Bit, Docker Engine ab 24, Compose ab 2.20, Bash und
 curl. `docker version` und `docker compose version` zeigen beide Fassungen. Fehlt ein
@@ -14,10 +15,11 @@ heißt es „no configuration file provided: not found“. Geht `docker` nur mit
 deinen Benutzer
 [in die Gruppe `docker` auf](https://docs.docker.com/engine/install/linux-postinstall/)
 und melde dich neu an.
-Der Rechner sollte 2 GB Arbeitsspeicher haben, Paperless nicht mitgerechnet. Mit
-1 GB laufen alle vier auch, aber ein PDF ab etwa 40 MB bringt Kvit zum Absturz.
-Für Kvit brauchst du außerdem
-[Paperless-ngx ab 3.1](https://github.com/bryggers/kvit/blob/main/docs/betrieb.md).
+Der Rechner sollte 2 GB Arbeitsspeicher haben, Home Assistant und Paperless
+nicht mitgerechnet. Mit 1 GB laufen Styr, Pleje, Vink und Kvit auch, aber ein PDF ab
+etwa 40 MB bringt Kvit zum Absturz. Für Kvit brauchst du außerdem
+[Paperless-ngx ab 3.1](https://github.com/bryggers/kvit/blob/main/docs/betrieb.md),
+für Hus Home Assistant.
 Die Befehle sind für einen leeren Ordner und einen Rechner ohne frühere
 Installationen dieser Apps gedacht. Führe sie in derselben Bash aus.
 Mit [Portainer oder Dockge](ZUSAMMEN.md#mit-portainer-oder-dockge) geht es auch, ebenso
@@ -32,7 +34,8 @@ bindet einen laufenden Server in Home Assistant ein. Installiere jeden Server
 nur einmal. HA Container kann Integrationen laden, hat aber keinen App-Store.
 Aus einer HA-App ziehst du später noch nach Docker um
 ([Styr](https://docs.sty.re/home-assistant/#von-der-app-nach-docker-umziehen),
-[Pleje](https://github.com/bryggers/pleje/blob/main/docs/installation.md#von-der-app-in-home-assistant-nach-docker)),
+[Pleje](https://github.com/bryggers/pleje/blob/main/docs/installation.md#von-der-app-in-home-assistant-nach-docker),
+[Hus](https://github.com/bryggers/hus/blob/main/docs/installation.md#von-der-app-in-home-assistant-nach-docker)),
 umgekehrt nicht.
 
 | Styr | Pleje | Vink | Vorgehen |
@@ -47,6 +50,13 @@ Tailscale-Block und den Aufruf von `vorbereiten` weg. Kvit bleibt optional.
 Kassenbons nimmt Styr ab 0.3.0 an. Welche Fassung in der HA-App steckt, zeigt
 ihre Versionsnummer im App-Store.
 Vink läuft separat und hat eine [Integration](https://github.com/bryggers/vink-homeassistant).
+
+**Hus** verbindet sich nur mit Home Assistant. Auf Home Assistant OS kannst du
+[Hus als App installieren](https://github.com/bryggers/hus-homeassistant#deutsch).
+Dann ist es sofort verbunden. Für Docker folgst du dieser Anleitung und
+[verbindest Hus nach dem Start](ZUSAMMEN.md#hus-mit-home-assistant-verbinden).
+Schloss und Tor öffnen, Mitteilungen und das Symbol auf dem Home-Bildschirm
+brauchen in beiden Fällen eine eigene HTTPS-Adresse für Hus.
 
 ### HA-Apps und Docker verbinden
 
@@ -98,16 +108,16 @@ Aktiviere MagicDNS und HTTPS. Schalte in der Tailscale-Verwaltung unter
 180 Tagen aus dem Netz. Erlaube während der Einrichtung nur dir den Zugriff.
 Unter demselben Namen teilt der Browser die Cookies über Portgrenzen hinweg.
 Betreibe dort nur Dienste, denen du vertraust.
-Die erste Person, die Styr, Pleje oder Vink öffnet, kann das erste Konto anlegen.
+Die erste Person, die Styr, Pleje, Vink oder Hus öffnet, kann das erste Konto anlegen.
 
 Setze `HAUS` auf den vollständigen DNS-Namen des Rechners. Bei Tailscale steht er in der
 Verwaltung unter **Machines** auf der Seite des Rechners, etwa `haus.tail1234.ts.net`.
 Wer bereits einen HTTPS-Proxy hat, nimmt dessen Namen und überspringt den Tailscale-Block.
 Die HTTPS-Ports in der Tabelle und in `ORIGIN` bleiben gleich.
-Ohne Kvit streichst du im Tailscale-Block die 3400.
+Ohne Kvit streichst du im Tailscale-Block die 3400, ohne Hus die 3200.
 
 **Eigener Name je App auf Port 443:** Leite ihn an `127.0.0.1` und den Port aus der
-Tabelle weiter. Die vier `.env` legt erst der nächste Abschnitt an. Trag dort vor dem
+Tabelle weiter. Die `.env` der Apps legt erst der nächste Abschnitt an. Trag dort vor dem
 Start die Namen ein, etwa `ORIGIN=https://styr.example.net` in `styr/.env`, und öffne
 später diese Adressen statt der aus der Tabelle.
 
@@ -127,9 +137,9 @@ andere Ports. Ändere dann vor dem Start zum Beispiel in `styr/.env` nur
 weiter, die anderen Apps genauso.
 
 **Proxy in einem Container:** Dort zeigt `127.0.0.1` auf den Proxy selbst. Leite an
-`http://styr:3000`, `http://pleje:3000`, `http://vink:3000` und `http://kvit:3000` weiter
-und hänge den Proxy an das Docker-Netz `bryggers`, sobald es der nächste Abschnitt
-angelegt hat: mit `docker network connect bryggers <Name des Containers>` und einem
+`http://styr:3000`, `http://pleje:3000`, `http://hus:3000`, `http://vink:3000` und
+`http://kvit:3000` weiter und hänge den Proxy an das Docker-Netz `bryggers`, sobald es
+der nächste Abschnitt angelegt hat: mit `docker network connect bryggers <Name des Containers>` und einem
 Neustart des Containers. Steht er in einer Compose-Datei, bekommt er dort dieselben Zeilen
 mit `networks` wie unter [Eine App läuft schon](#eine-app-läuft-schon). Belegt er die Ports
 3000 bis 3400 selbst, brauchen die Apps vor dem Start andere, etwa
@@ -143,7 +153,7 @@ read -rp 'DNS-Name des Rechners: ' HAUS
 ```
 
 ```bash tailscale
-for port in 3000 3100 3300 3400; do
+for port in 3000 3100 3200 3300 3400; do
   sudo tailscale serve --bg --https="$port" "http://127.0.0.1:$port"
 done
 sudo tailscale serve status
@@ -152,11 +162,12 @@ sudo tailscale serve status
 ## Ein Ordner je App
 
 Der Block legt je App einen Ordner an und verbindet die Apps über ein
-gemeinsames Docker-Netz namens `bryggers`. Dort heißen sie `styr`, `pleje`,
+gemeinsames Docker-Netz namens `bryggers`. Dort heißen sie `styr`, `pleje`, `hus`,
 `vink` und `kvit` und lauschen alle auf Port 3000. Untereinander brauchen sie
-den HTTPS-Namen nicht. Lass die Zeile jeder App weg, die du nicht willst. Ein
-zweiter Lauf lässt fertige Ordner in Ruhe. Läuft eine App auf diesem Rechner schon in
-einem anderen Ordner, bleibt sie dort, und der Block sagt, wo es weitergeht.
+den HTTPS-Namen nicht. Lass die Zeile jeder App weg, die du nicht willst, ohne
+Home Assistant also die mit `hus`. Ein zweiter Lauf lässt fertige Ordner in Ruhe.
+Läuft eine App auf diesem Rechner schon in einem anderen Ordner, bleibt sie dort,
+und der Block sagt, wo es weitergeht.
 
 `ADDRESS_HEADER` sagt den Apps, in welcher Kopfzeile dein HTTPS-Proxy die Adresse
 des Geräts nennt. Ohne sie sperrt, wer sich zu oft vertippt, alle anderen mit aus.
@@ -177,10 +188,12 @@ vorbereiten() {
   test ! -e "$app/docker-compose.yml" || cp -p "$app/docker-compose.yml" "$app/docker-compose.yml.vorher"
   curl -fsSL "https://raw.githubusercontent.com/$org/$app/main/docker/docker-compose.yml" -o "$app/docker-compose.yml" || return 1
   printf 'services:\n  %s:\n    networks: [default, bryggers]\nnetworks:\n  bryggers:\n    external: true\n' "$app" > "$app/docker-compose.override.yml"
-  printf 'ORIGIN=https://%s:%s\n%s_PORT=127.0.0.1:%s\nADDRESS_HEADER=x-forwarded-for\nEIGENE_ADRESSE=http://%s:3000\n' "${HAUS:?}" "$port" "$(printf '%s' "$app" | tr '[:lower:]' '[:upper:]')" "$port" "$app" > "$app/.env"
+  printf 'ORIGIN=https://%s:%s\n%s_PORT=127.0.0.1:%s\nADDRESS_HEADER=x-forwarded-for\n' "${HAUS:?}" "$port" "$(printf '%s' "$app" | tr '[:lower:]' '[:upper:]')" "$port" > "$app/.env"
+  if test "$app" != hus; then printf 'EIGENE_ADRESSE=http://%s:3000\n' "$app" >> "$app/.env"; fi
 }
 vorbereiten sty-re styr 3000
 vorbereiten bryggers pleje 3100
+vorbereiten bryggers hus 3200
 vorbereiten bryggers vink 3300
 ```
 
@@ -200,7 +213,8 @@ vorbereiten bryggers kvit 3400
 Hast du eine App vorher einzeln installiert, hängst du sie von Hand an dasselbe Netz.
 Beide Apps brauchen das, sonst fehlt der Rückweg. Das Beispiel gilt für Pleje, im
 Ordner mit der `docker-compose.yml`. Für eine andere App setzt du überall deren Namen ein
-und statt 3100 ihren Port: Styr 3000, Vink 3300, Kvit 3400.
+und statt 3100 ihren Port: Styr 3000, Hus 3200, Vink 3300, Kvit 3400. Hus braucht
+das Netz nur, wenn dein HTTPS-Proxy in einem Container steckt.
 
 Läuft die App mit einem Container namens `pleje-ts`, dem alten Aufbau mit Tailscale,
 gelten stattdessen die Schritte bei
@@ -224,8 +238,9 @@ und der Adresse `http://pleje-ts:3000`.
        external: true
    ```
 
-3. In `.env` die Zeile `EIGENE_ADRESSE=http://pleje:3000` ergänzen. Soll die App
-   wie die anderen über HTTPS laufen, kommen `PLEJE_PORT=127.0.0.1:3100` und
+3. In `.env` die Zeile `EIGENE_ADRESSE=http://pleje:3000` ergänzen. Bei Hus entfällt
+   diese Zeile. Soll die App wie die anderen über HTTPS laufen, kommen
+   `PLEJE_PORT=127.0.0.1:3100` und
    `ADDRESS_HEADER=x-forwarded-for` dazu, und `ORIGIN` wird
    `https://haus.example.net:3100` mit deinem DNS-Namen. Unter der alten Adresse
    antwortet die App danach nicht mehr. Trag die neue überall ein, wo die alte steht:
@@ -239,7 +254,7 @@ Falls ein Download fehlgeschlagen ist, führe zuerst den betroffenen Block noch
 einmal aus. Er holt nur nach, was fehlt.
 
 ```bash
-for app in styr pleje vink kvit; do
+for app in styr pleje hus vink kvit; do
   if test -d "$app"; then
     (cd "$app" && docker compose up -d --wait --wait-timeout 420) || echo "$app läuft noch nicht. Warum, steht darüber."
   fi
@@ -278,6 +293,7 @@ Trägt in Paperless fast alles noch das Eingangs-Tag,
 |---|---|
 | `https://haus.example.net:3000` | In Styr das erste Konto anlegen und etwas auf die Einkaufsliste setzen. |
 | `https://haus.example.net:3100` | In Pleje ein Konto und ein Gerät anlegen. Batterien kommen dazu, sobald Home Assistant verbunden ist. |
+| `https://haus.example.net:3200` | In Hus das erste Konto anlegen und [Home Assistant verbinden](ZUSAMMEN.md#hus-mit-home-assistant-verbinden). Hus rät den Grundriss aus den Namen der Zimmer. Unter **Einstellungen › Grundriss** schiebst du sie an ihren Platz. |
 | `https://haus.example.net:3300` | In Vink das erste Konto anlegen. Ohne eigenes Monitoring kannst du „Quellen“ überspringen und unten mit Pleje den ersten Alarm ausprobieren. |
 | `https://haus.example.net:3400` | In Kvit mit dem persönlichen Paperless-Konto anmelden. Suche unter „Ablage“ nach einem bekannten Beleg. „Neu“ kann anfangs leer sein. |
 
@@ -300,6 +316,12 @@ besondere Kinderrolle gibt es dort nicht.
 Zum Ausprobieren setzt du in Styr Milch auf die Liste. Die zweite Person hakt
 sie ab. Sobald du die Milch im Wagen siehst, ergänze Brot. Es sollte bei der
 anderen Person ohne Neuladen erscheinen.
+
+In Hus tippst du unter **Einstellungen › Personen** auf **Darf alles** oder **Als Kind**
+und bestätigst mit deinem Passkey oder Passwort. Kinder schalten nur Licht, Rollläden
+und Szenen und sehen keine Kameras. Auch dieser Link gilt einmal und sieben Tage.
+Für Schloss und Tor richtet jede erwachsene Person auf ihrem Telefon unter
+**Einstellungen › Konto** einen eigenen Passkey ein.
 
 Für Kvit braucht jede Person ein eigenes Paperless-Konto. Hake dort unter
 „Benutzer & Gruppen“ in den Zeilen „Document“ und „UISettings“ die Spalte „Anzeigen“
@@ -328,6 +350,9 @@ Wer Kvit mit Styr verbinden möchte, findet Styr in den Einstellungen von Kvit.
 Dafür muss die angemeldete Person in Paperless Superuser sein. Prüfe wie bei
 Pleje die Adresse und die Zahl.
 
+Hus steht nie unter „Gefunden“. Es verbindet sich nur
+[mit Home Assistant](ZUSAMMEN.md#hus-mit-home-assistant-verbinden).
+
 Fehlt unter „Gefunden“ eine App, sieh in den Ordnern beider Apps nach. In
 `docker-compose.override.yml` muss das Netz `bryggers` stehen und in `.env` die
 `EIGENE_ADRESSE` mit dem Namen der App, etwa `http://pleje:3000`. Führe nach einer
@@ -349,6 +374,61 @@ verbunden hat, enden ihre Verbindungen. So verbindest du neu:
   Einstellungen neu, tippe unter „Gefunden“ auf **Verbinden** und erlaube es in Styr.
 - Kvit und Styr: in Styr **Einstellungen › Verbindungen**, bei Kvit auf
   **Verbinden** tippen. In Kvit erlaubt es, wer in Paperless Superuser ist.
+
+## Hus mit Home Assistant verbinden
+
+Hus liest Räume, Etagen und Geräte aus Home Assistant. Am besten ordnest du dort
+jedes Gerät einem Bereich zu und jeden Bereich einer Etage. Läuft Hus als App in
+Home Assistant OS, ist es schon verbunden. Mit Docker hast du zwei Möglichkeiten.
+
+**Mit einem Token** muss nur Hus Home Assistant erreichen. Dafür brauchst du
+Home Assistant ab 2022.9.
+
+1. Lege in Home Assistant unter **Einstellungen › Personen › Benutzer** einen Benutzer
+   „Hus“ ohne Administratorrechte an.
+2. Melde dich in einem privaten Browserfenster als dieser Benutzer an. Tippe auf
+   deinen Namen, dann auf **Sicherheit** und bei **Langlebige Zugriffstoken** auf
+   **Token erstellen**. Kopiere den Token, er ist nur dieses eine Mal zu sehen.
+3. Öffne in Hus **Einstellungen › Technik › Adresse und Token**, trage beides ein und
+   tippe auf **Verbinden**. Als Adresse genügt meist die IP-Adresse im Heimnetz,
+   etwa `192.168.1.10`. Hus probiert Port 8123 und 80 selbst aus. Mit `localhost`
+   meint der Container sich selbst, Namen auf `.local` findet er nicht.
+4. Melde den Benutzer „Hus“ im privaten Browserfenster wieder ab.
+
+**Mit der [Integration](https://github.com/bryggers/hus-homeassistant#deutsch)**
+legt Home Assistant ab 2026.12 Benutzer und Token selbst an. Außerdem erfährt es,
+ob alles zu ist und was bei „Ins Bett gehen“ hängt. Dafür muss es Hus erreichen.
+Kennt Home Assistant deinen Tailscale-Namen nicht,
+[gibst du Hus im Heimnetz frei](ZUSAMMEN.md#docker-dienste-im-heimnetz-freigeben).
+
+1. Lege in Hus unter **Einstellungen › Technik › Schlüssel für Programme** einen
+   Schlüssel an und wähle **schalten und lesen**.
+2. Öffne in Home Assistant **Einstellungen › Marketplace › Über Link hinzufügen**.
+   Trage `https://github.com/bryggers/hus-homeassistant` ein und installiere **Hus**.
+3. Füge unter **Einstellungen › Geräte & Dienste** die Integration **Hus** hinzu.
+   Trage Adresse und Schlüssel von Hus ein und lass die Integration den Zugang
+   zu Home Assistant einrichten.
+
+**Türen durchgehen.** Such in den Einstellungen von Hus nach **Türen durchgehen**.
+Prüfe, was nach draußen führt, welcher Antrieb ein Tor ist und welche Tür zu welchem
+Schloss gehört. Öffne jede Tür, jedes Tor und jedes Fenster einmal. Was unter
+**Türen** fehlt, fehlt auch in „Alles zu“. Vor welcher Tür ein Rollladen hängt, sagst du im Raum unter
+**Bearbeiten**. Sonst fährt er auch bei offener Terrassentür herunter.
+
+**Schloss und Tor** öffnet Hus nur mit einem Passkey, etwa Face ID. Unter
+**Einstellungen › Technik › Was Hus schaltet** kannst du das Öffnen für alle sperren.
+Prüfe auch [Schalter und Skripte](https://github.com/bryggers/hus/blob/main/docs/einrichtung.md#in-der-app),
+die eine Tür öffnen. Erkennt Hus sie nicht von selbst, such sie in den Einstellungen
+und schalte dort **Nur mit Face ID** ein.
+
+**Pflege aus Pleje.** Ist in Home Assistant auch die
+[Integration von Pleje](https://github.com/bryggers/pleje-homeassistant) eingerichtet,
+steht in Hus am Gerät, was daran zu tun ist. Abhaken geht gleich dort. Heißt ein
+Gerät in beiden Apps gleich, fragt Hus einmal, ob es dasselbe ist. Heißt es anders,
+wählst du es unter **Einstellungen › Raum › Gerät › Pflege** aus.
+
+Startet der Rechner nach einem Stromausfall vor Home Assistant, zeigt Hus
+„Home Assistant antwortet nicht“ und verbindet sich von selbst, sobald es wieder geht.
 
 ## Docker-Dienste im Heimnetz freigeben
 
@@ -385,7 +465,8 @@ verbindest, braucht einen Schlüssel und den Namen im Docker-Netz, etwa `http://
    sudo sysctl --system
    ```
 
-Für Styr nimmst du Port 3000, für Pleje 3100. Das `:3000` am Ende der Zeile mit
+Für Styr nimmst du Port 3000, für Pleje 3100, für Hus 3200. Bei Hus entfällt Schritt 2,
+es hat keine `EIGENE_ADRESSE`. Das `:3000` am Ende der Zeile mit
 `ports` bleibt immer gleich. Lauscht dein HTTPS-Proxy auf der Netzadresse schon
 mit demselben Port, nimm an beiden Stellen einen anderen, etwa 13300. Dieser Weg
 ist unverschlüsselt und gehört nur ins eigene Netz. Die Bremse gegen Passwortraten
@@ -419,7 +500,10 @@ der Rechner da aus, holt sie es nach dem Einschalten nach. Sieh ab und zu nach, 
 es einen Stand von heute gibt.
 Kopiere den Ordner `sicherungen` zusammen mit den beiden Compose-Dateien und der
 privaten `.env` verschlüsselt auf einen zweiten Rechner. Paperless braucht eine
-eigene Sicherung. Gibt es in einem Ordner eine `tailscale.yml`, kopierst du sie und die
+eigene Sicherung. In der Sicherung von Hus steht der Token für Home Assistant im
+Klartext. Kommt sie abhanden, [ersetze sofort den Token](https://github.com/bryggers/hus/blob/main/docs/installation.md#eine-sicherung-ist-abhandengekommen).
+
+Gibt es in einem Ordner eine `tailscale.yml`, kopierst du sie und die
 `serve.json` mit. Läuft eine App mit einem Container namens `pleje-ts`, dem alten Aufbau
 mit Tailscale, gilt für sie die `LIESMICH.md` in ihrem Ordner.
 
@@ -475,9 +559,10 @@ Sekunden einträgt, geht verloren. Fällt dabei der Strom aus, führst du beide 
 aus. Startet die Datenbank nicht mehr, steht in der Anleitung der App, was dann hilft.
 
 Personen, Passwörter, Anmeldungen und Schlüssel sind danach wieder die von damals: Wen du
-seitdem entfernt hast, den entfernst du noch einmal. Passt alles, sicherst du gleich noch
-einmal mit `docker compose run --rm sicherung jetzt`. Sonst ist der jüngste Stand bis zur
-Nacht der, den du gerade verworfen hast.
+seitdem entfernt hast, den entfernst du noch einmal. In Hus sind danach alle abgemeldet,
+offene Einladungen verfallen. Passt alles, sicherst du gleich noch einmal mit
+`docker compose run --rm sicherung jetzt`. Sonst ist der jüngste Stand bis zur Nacht
+der, den du gerade verworfen hast.
 
 Ohne `ersetzen` sagt der Befehl nur, ob der Stand in Ordnung oder beschädigt ist, und
 ändert nichts, solange dort Daten stehen. Probier ihn nicht in einem zweiten Ordner auf demselben
@@ -492,9 +577,9 @@ der Nacht dazukam, und beide schicken Mitteilungen. Kopiere dann die Ordner vor 
 Start auf den neuen und leg mit `docker network create bryggers` das Netz an. Heißt der
 Rechner anders, änderst du in jeder `.env` die Zeile `ORIGIN`. Richte dort auch
 [HTTPS](ZUSAMMEN.md#https) ein, mit Tailscale also den Block mit `tailscale serve`. Eine Freigabe im
-Heimnetz braucht in `docker-compose.override.yml` und `EIGENE_ADRESSE` die neue
-Netzadresse. Erreicht Kvit Paperless von dort nicht mehr unter der alten Adresse, trägst
-du in `kvit/.env` auch `PAPERLESS_URL` und `PAPERLESS_TOKEN` ein.
+Heimnetz braucht in `docker-compose.override.yml` die neue Netzadresse. Außer bei Hus
+änderst du auch `EIGENE_ADRESSE`. Erreicht Kvit Paperless von dort nicht mehr unter
+der alten Adresse, trägst du in `kvit/.env` auch `PAPERLESS_URL` und `PAPERLESS_TOKEN` ein.
 
 Dann in jedem Ordner, statt `2026-12-28` mit dem jüngsten Stand aus `sicherungen/`, samt
 Uhrzeit, wenn eine dabeisteht:
@@ -516,12 +601,16 @@ Heißt der Rechner anders, trägst du die neue Adresse auch in Home Assistant ei
 überall, wo jemand Alarme an Vink schickt, etwa in Alertmanager und Grafana. Löse dort
 danach einen Probealarm aus. Auf jedem Telefon legst du die Apps unter der neuen Adresse
 neu auf den Home-Bildschirm und schaltest dort die Mitteilungen wieder ein.
+Ändert sich der Name von Hus, richtet jede Person auch ihren Passkey neu ein.
+Zieht Home Assistant um, trägst du in Hus unter **Einstellungen › Technik › Adresse
+und Token** die neue Adresse und den Token ein.
 
 ## Mit Portainer oder Dockge
 
 Leg je App einen Stack an, der wie sie heißt, und füg ihre Compose-Datei ein:
 [Styr](https://raw.githubusercontent.com/sty-re/styr/main/docker/docker-compose.yml),
 [Pleje](https://raw.githubusercontent.com/bryggers/pleje/main/docker/docker-compose.yml),
+[Hus](https://raw.githubusercontent.com/bryggers/hus/main/docker/docker-compose.yml),
 [Vink](https://raw.githubusercontent.com/bryggers/vink/main/docker/docker-compose.yml),
 [Kvit](https://raw.githubusercontent.com/bryggers/kvit/main/docker/docker-compose.yml).
 Damit sich die Apps finden, kommt in jeder unter die Zeile mit `env_file`, gleich weit
@@ -549,7 +638,7 @@ ENV_DATEI=stack.env
 ```
 
 Für die anderen Apps setzt du überall deren Namen ein und statt 3100 ihren Port: Styr
-3000, Vink 3300, Kvit 3400.
+3000, Hus 3200, Vink 3300, Kvit 3400. Für Hus lässt du `EIGENE_ADRESSE` weg.
 
 Ohne HTTPS-Proxy lässt du die zweite und dritte Zeile weg und trägst als `ORIGIN` die
 Adresse des Rechners ein, etwa `http://192.168.1.20:3100`. Den Ordner für die

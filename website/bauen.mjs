@@ -85,6 +85,16 @@ const apps = [
     'Du brauchst ein bestehendes Paperless-ngx ab 3.1. Starte mit „Nur lesen“. Kvit liest Zahlungsdaten unter anderem aus E-Rechnungen und GiroCodes. Überweisen musst du selbst.',
     'https://github.com/bryggers/kvit',
   ],
+  [
+    'hus',
+    'Hus',
+    'Licht und Türen',
+    'Unten brennt noch Licht. Hus zeigt dir, wo.',
+    'Im Wohnzimmer',
+    'Grundriss in Hus am Abend. Im Wohnzimmer und im Flur ist Licht an.',
+    'Hus liest Räume und Geräte aus Home Assistant. Im Grundriss siehst du, ob die Terrassentür offen steht. Tippe auf ein Zimmer, um das Licht zu schalten oder die Rollläden zu öffnen.',
+    'https://github.com/bryggers/hus',
+  ],
 ].map(([id, name, thema, beispiel, raum, alt, mehr, repo]) => ({
   id,
   name,
@@ -139,7 +149,6 @@ const beispiele = [
     titel: 'Die Wäsche läuft noch',
     weg: ['pleje', 'Home Assistant', 'hus'],
     text: 'Seit wann, steht in Hus. Darunter erinnert Pleje daran, die Trommel zu reinigen. Abhaken geht gleich dort.',
-    hinweis: 'Hus ist noch nicht öffentlich',
   },
 ];
 
@@ -166,7 +175,7 @@ const gruppen = {
     ['wie-die-apps-zusammenarbeiten', 'zusammenspiel', 'Zusammenspiel'],
   ],
   Installation: [
-    ['vier-apps-auf-einem-rechner', 'installation', 'Docker Compose'],
+    ['fünf-apps-auf-einem-rechner', 'installation', 'Docker Compose'],
     ['https', 'https', 'HTTPS'],
     ['ein-ordner-je-app', 'ordner', 'Ordner anlegen'],
     ['starten', 'starten', 'Erster Start'],
@@ -178,6 +187,7 @@ const gruppen = {
     ['wenn-du-home-assistant-verwendest', 'home-assistant', 'Home Assistant'],
     ['mit-portainer-oder-dockge', 'portainer', 'Portainer oder Dockge'],
     ['in-proxmox-oder-mit-podman', 'proxmox', 'Proxmox oder Podman'],
+    ['hus-mit-home-assistant-verbinden', 'hus-verbinden', 'Hus verbinden'],
     ['docker-dienste-im-heimnetz-freigeben', 'heimnetz', 'Im Heimnetz freigeben'],
   ],
   Betrieb: [
@@ -199,6 +209,7 @@ const daneben = {
   'home-assistant': ['installation', 'https'],
   portainer: ['installation', 'starten'],
   proxmox: ['installation', 'https'],
+  'hus-verbinden': ['starten', 'einladen'],
   heimnetz: ['verbinden', 'erster-alarm'],
 };
 const einstieg = seiten[0];
@@ -210,16 +221,6 @@ apps.forEach((app, i) => {
   assert(token.text.startsWith(app.name));
   Object.assign(app, { probe: probe.text, install: token.href, aktion: token.text, zweck: zweck.text });
 });
-// Für Hus gibt es nur das öffentliche Beispiel aus dem Profil.
-const hus = {
-  id: 'hus',
-  raum: 'Im Wohnzimmer',
-  name: 'Hus',
-  thema: 'Licht und Türen',
-  beispiel: 'Unten brennt noch Licht. Hus zeigt dir, wo.',
-  zweck: 'Das Haus im Grundriss sehen · Noch nicht öffentlich',
-};
-const familie = [...apps, hus];
 // Die App-Icons der fremden Projekte, wie sie sie selbst veröffentlichen. Eine eigene Kachel um das nackte Logo erlaubt
 // Home Assistant nicht. Quellen, Regeln und Lizenzen stehen in grafik/LOGOS.txt.
 const fremd = {
@@ -227,7 +228,7 @@ const fremd = {
   'Paperless-ngx': { bild: '<img class="fremd weiss" src="/grafik/paperless-ngx.png" width="44" height="44" alt="">', link: 'https://docs.paperless-ngx.com/' },
 };
 const wegbild = ({ weg }) => {
-  const namen = weg.map((w) => (fremd[w] ? w : familie.find((a) => a.id === w).name));
+  const namen = weg.map((w) => (fremd[w] ? w : apps.find((a) => a.id === w).name));
   const teile = weg.map((w) => fremd[w]?.bild ?? symbol(w));
   return `<div class="weg" role="img" aria-label="${namen.join(', dann ')}">${teile.join(pfeil)}</div>`;
 };
@@ -335,32 +336,33 @@ function start() {
   const [gross, ...klein] = beispiele;
   return `<main id="inhalt"><div class="blau"><div class="breite auftakt">
     <div><h1>Fünf Apps,<br>ein Haus.</h1>
-    <p>Einkauf, Wartung, Alarme, Post und das Licht im Flur. Vier der fünf Apps kannst du schon auf deinem eigenen Server betreiben.</p>
+    <p>Einkauf, Wartung, Alarme, Post und das Licht im Flur. Alle fünf Apps kannst du auf deinem eigenen Server betreiben.</p>
     <div class="wege"><a class="knopf" href="${docs}/">Welche App passt? ${pfeil}</a><a href="${docs}/installation/">${buch} Installation</a></div></div>
     <div class="garten" role="group" aria-label="Wähle eine App im Grundriss">
     <img class="haus" src="/grafik/haus.svg" alt="Grundriss mit Küche, Hauswirtschaftsraum, Bad, Wohnzimmer und Büro">
-    ${familie.map((a) => `<a class="ort ${a.id}" href="${docs}/${a.id}/" title="${a.raum} · ${a.name}" aria-label="${a.raum} · ${a.name} · ${a.thema}">${symbol(a.id)}</a>`).join('')}
+    ${apps.map((a) => `<a class="ort ${a.id}" href="${docs}/${a.id}/" title="${a.raum} · ${a.name}" aria-label="${a.raum} · ${a.name} · ${a.thema}">${symbol(a.id)}</a>`).join('')}
     </div>
   </div></div>
   <section id="apps" class="breite"><div class="zeile"><h2>Die Apps</h2><a href="${docs}/voraussetzungen/">Was du brauchst ${pfeil}</a></div>
-    <div class="karten">${familie.map((a) => `<a class="karte" href="${docs}/${a.id}/"><div>${symbol(a.id)}<h3>${a.name}</h3>${pfeil}</div><strong>${a.thema}</strong><p>${a.beispiel}</p>${a === hus ? '<small>Noch nicht öffentlich</small>' : ''}</a>`).join('')}</div>
+    <div class="karten">${apps.map((a) => `<a class="karte" href="${docs}/${a.id}/"><div>${symbol(a.id)}<h3>${a.name}</h3>${pfeil}</div><strong>${a.thema}</strong><p>${a.beispiel}</p></a>`).join('')}</div>
   </section>
   <section id="zusammen" class="breite"><div class="zeile"><h2>Zusammenspiel</h2><a href="${docs}/zusammenspiel/">Einrichten ${pfeil}</a></div>
     <div class="beispiel">${lage(gross)}<p>${gross.text}</p>
       <ol>${gross.schritte.map(([id, was, text]) => `<li>${symbol(id)}<div><strong>${was}</strong><p>${text}</p></div></li>`).join('')}</ol></div>
-    <div class="faelle">${klein.map((b) => `<div class="fall">${wegbild(b)}${lage(b)}<p>${b.text}</p>${b.hinweis ? `<small>${b.hinweis}</small>` : ''}</div>`).join('')}</div>
+    <div class="faelle">${klein.map((b) => `<div class="fall">${wegbild(b)}${lage(b)}<p>${b.text}</p></div>`).join('')}</div>
     <p class="gaeste">${Object.entries(fremd).map(([name, { bild, link }]) => `<a href="${link}">${bild}${name}</a>`).join(' und ')} spielen mit, gehören aber nicht zu Bryggers.</p>
   </section>
   <section class="breite schluss"><h2>Warum Bryggers?</h2><p>So heißt auf Dänisch der Hauswirtschaftsraum. Bei uns ist es der gemeinsame Name für die Apps. Du kannst mit einer anfangen und die anderen später verbinden. Ein zentrales Konto brauchst du dafür nicht.</p><a href="${docs}/verbinden/">So verbindest du die Apps ${pfeil}</a></section></main>`;
 }
 const reihe = (a) =>
   `<a class="wahl" href="/${a.id}/">${symbol(a.id)}<div><strong>${a.name}</strong><span>${a.zweck}</span></div>${pfeil}</a>`;
-einstieg.html += `<div class="liste">${familie.map(reihe).join('')}</div><a class="knopf" href="/installation/">Mehrere Apps installieren ${pfeil}</a>`;
+einstieg.html += `<div class="liste">${apps.map(reihe).join('')}</div><a class="knopf" href="/installation/">Mehrere Apps installieren ${pfeil}</a>`;
 const installation = seiten.find((s) => s.id === 'installation');
 const wofuer = {
   'home-assistant': 'Lies das vor dem ersten Schritt.',
   portainer: 'Das ersetzt die Befehle zum Anlegen und Starten.',
   proxmox: 'Was du vorher einschaltest.',
+  'hus-verbinden': 'Nach dem ersten Start von Hus mit Docker.',
   heimnetz: 'Nur nötig, wenn eine App in Home Assistant die anderen sonst nicht erreicht.',
 };
 const punkte = (gruppe) =>
@@ -371,6 +373,14 @@ const punkte = (gruppe) =>
 installation.html +=
   `<h2>Schritt für Schritt</h2><ol>${punkte('Installation')}</ol>` +
   `<h2>Je nach Aufbau</h2><ul>${punkte('Je nach Aufbau')}</ul>`;
+const ergaenzung = {
+  styr: '<p><a href="https://docs.sty.re/">Zur vollständigen Styr-Doku ↗</a></p>',
+  hus: `<p><a href="/hus-verbinden/">Hus mit Home Assistant verbinden</a></p>
+  <h2>Am Ende des Tages</h2><p>Ein Tipp auf „Ins Bett gehen“ genügt. Home Assistant schließt das Garagentor, verriegelt die Tür und löscht unten das Licht. Hus schaut nach, ob alles geklappt hat.</p>
+  <h2>Nur gucken, nicht anfassen</h2><p>Bei uns in der Küche hängt ein Monitor, über der Tür zum Bryggers. Mit Absicht kein Touchscreen: Zum Schalten sind die Schalter an der Wand da und zur Not das Handy. Auf dem Monitor zeigt Hus, was man im Vorbeigehen wissen will. Oben ist noch ein Fenster gekippt, die Waschmaschine läuft bis 17:35, und der Biomüll ist in zwei Tagen dran.</p>
+  <img class="aufnahme" alt="Hus auf einem Monitor in der Küche: Uhr, Wetter, ein gekipptes Fenster, Strom, Biomüll, Spülmaschine, Waschmaschine, Auto und beide Grundrisse." src="/grafik/monitor.webp">
+  <p>Wer zu Hause ist und was die Kameras sehen, steht dort nicht. In der Küche steht auch mal Besuch.</p>`,
+};
 const einzel = apps.map((a) => ({
   pfad: '/' + a.id + '/',
   gruppe: 'Apps',
@@ -380,29 +390,13 @@ const einzel = apps.map((a) => ({
   html: `<p>${a.beispiel} ${a.mehr}</p><div class="wege"><a class="knopf" href="${a.install}">${a.aktion} ↗</a><a href="${a.repo}">Quellcode ↗</a></div>
   <h2>Erste Probe</h2><p>${marked.parseInline(a.probe)}</p>
   <img class="aufnahme" alt="${a.alt}" src="/grafik/${a.id}.webp">
-  ${a.id === 'styr' ? '<p><a href="https://docs.sty.re/">Zur vollständigen Styr-Doku ↗</a></p>' : ''}`,
+  ${ergaenzung[a.id] ?? ''}`,
 }));
-einzel.push({
-  pfad: '/hus/',
-  gruppe: 'Apps',
-  id: 'hus',
-  kurz: 'Hus',
-  titel: 'Hus',
-  beschreibung: 'Hus zeigt das Haus als Grundriss. Jede Lampe leuchtet dort, wo sie hängt. Noch nicht öffentlich.',
-  html: `<p class="status">Noch nicht öffentlich</p>
-  <p>Hus zeigt das Haus als Grundriss. Jede Lampe leuchtet dort, wo sie hängt. So siehst du vom Sofa aus, ob im Flur noch Licht brennt oder die Terrassentür offen steht.</p>
-  <img class="aufnahme" alt="Grundriss in Hus am Abend. Im Wohnzimmer und im Flur ist Licht an." src="/grafik/hus.webp">
-  <h2>Am Ende des Tages</h2><p>Ein Tipp auf „Ins Bett gehen“ genügt. Home Assistant schließt das Garagentor, verriegelt die Tür und löscht unten das Licht. Hus schaut nach, ob alles geklappt hat.</p>
-  <h2>Nur gucken, nicht anfassen</h2><p>Bei uns in der Küche hängt ein Monitor, über der Tür zum Bryggers. Mit Absicht kein Touchscreen: Zum Schalten sind die Schalter an der Wand da und zur Not das Handy. Auf dem Monitor zeigt Hus, was man im Vorbeigehen wissen will. Oben ist noch ein Fenster gekippt, die Waschmaschine läuft bis 17:35, und der Biomüll ist in zwei Tagen dran.</p>
-  <img class="aufnahme" alt="Hus auf einem Monitor in der Küche: Uhr, Wetter, ein gekipptes Fenster, Strom, Biomüll, Spülmaschine, Waschmaschine, Auto und beide Grundrisse." src="/grafik/monitor.webp">
-  <p>Wer zu Hause ist und was die Kameras sehen, steht dort nicht. In der Küche steht auch mal Besuch.</p>
-  <p>Wir nutzen Hus zu Hause. Der Quellcode ist noch privat. Für Styr, Pleje, Vink und Kvit brauchst du Hus nicht.</p><a href="${github}#unten-brennt-noch-licht">Mehr über Hus auf GitHub ↗</a>`,
-});
 const alle = [...seiten, ...einzel];
 const verweis = (s, richtung) => (s ? `<a href="${s.pfad}"><small>${richtung}</small>${s.kurz}</a>` : '');
 function nachbarn(s) {
   if (daneben[s.id]) return daneben[s.id].map((id) => seiten.find((t) => t.id === id));
-  if (s.gruppe === 'Apps') return [einstieg, s.id === 'hus' ? undefined : seiten[1]];
+  if (s.gruppe === 'Apps') return [einstieg, seiten[1]];
   const n = weg.indexOf(s);
   return [weg[n - 1], weg[n + 1]];
 }
@@ -443,7 +437,7 @@ for (const domain of [web, docs]) {
       url.pathname.endsWith('/') ? 'index.html' : '',
     );
   if (doku) {
-    for (const name of [...familie.map((a) => a.id), 'monitor'])
+    for (const name of [...apps.map((a) => a.id), 'monitor'])
       cpSync('../profile/grafik/' + name + '.webp', join(root, 'grafik', name + '.webp'));
     const index = alle.map((s) => ({
       titel: s.titel,
@@ -459,7 +453,7 @@ for (const domain of [web, docs]) {
           pfad: '/',
           titel: 'Fünf Apps, ein Haus',
           beschreibung:
-            'Styr, Pleje, Vink, Kvit und Hus für deinen Haushalt. Vier der fünf Apps kannst du schon selbst betreiben.',
+            'Styr, Pleje, Vink, Kvit und Hus für deinen Haushalt. Alle fünf Apps kannst du selbst betreiben.',
         },
       ];
   const links = inhalt.map((s) => domain + s.pfad);

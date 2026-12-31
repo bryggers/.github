@@ -14,9 +14,9 @@
 
 Ich bin kein Entwickler. Die Apps habe ich mit KI gebaut.
 
-[Styr](#keine-mehr-im-vorrat), [Pleje](#gewechselt-und-jetzt), [Vink](#eine-batterie-wird-leer) und [Kvit](#der-schornsteinfeger-war-da) kann jeder benutzen. [Hus](#unten-brennt-noch-licht) ist noch im Bau: Bei uns läuft es schon, das Repo ist aber noch nicht öffentlich.
+[Styr](#keine-mehr-im-vorrat), [Pleje](#gewechselt-und-jetzt), [Vink](#eine-batterie-wird-leer), [Kvit](#der-schornsteinfeger-war-da) und [Hus](#unten-brennt-noch-licht) kann jeder benutzen.
 
-[brygge.rs](https://brygge.rs/) · [Welche App brauche ich?](https://github.com/bryggers/.github/blob/main/EINSTIEG.md) · [Vier Apps auf einem Rechner installieren](https://github.com/bryggers/.github/blob/main/ZUSAMMEN.md)<br clear="right">
+[brygge.rs](https://brygge.rs/) · [Welche App brauche ich?](https://github.com/bryggers/.github/blob/main/EINSTIEG.md) · [Fünf Apps auf einem Rechner installieren](https://github.com/bryggers/.github/blob/main/ZUSAMMEN.md)<br clear="right">
 
 ### Eine Batterie wird leer
 
@@ -96,14 +96,14 @@ Repo: [kvit](https://github.com/bryggers/kvit)
 
 Abends reicht ein Tipp auf „Ins Bett gehen“. Home Assistant macht das Garagentor zu, schließt ab und löscht unten das Licht. Hus sieht nach, ob das geklappt hat.
 
-Repo: noch nicht öffentlich
+Repo: [hus](https://github.com/bryggers/hus) · für Home Assistant: [hus-homeassistant](https://github.com/bryggers/hus-homeassistant)
 
 <details>
 <summary>Was Hus noch kann</summary>
 
 - Wände halten im Plan das Licht auf, durch offene Türen scheint es nach nebenan.
 - Steht die Terrassentür offen, bleibt der Rollladen davor oben. So sperrt sich keiner aus.
-- Schloss und Garagentor öffnen nur mit Face ID. Schließen geht ohne.
+- Schloss und Garagentor öffnet Hus nur mit einem Passkey, etwa mit Face ID oder Fingerabdruck.
 - Der Mähroboter fährt im Plan mit. Hell ist der Rasen, wo er schon war.
 - Kameras gibt es live, aber nur für Erwachsene. Kinder schalten Licht, Rollläden und Szenen, sonst nichts.
 - Auf der Startseite steht, wer da ist. Sind alle weg, steht dort, ob abgeschlossen ist und ob der Backofen noch heizt.
@@ -139,7 +139,7 @@ Wer zu Hause ist und was die Kameras sehen, steht dort nicht. In der Küche steh
 
 Hus braucht außerdem [Home Assistant](https://www.home-assistant.io). Pleje bekommt von dort Zähler, Batterien und Wetter, Vink die Alarme aus dem Haus. Kvit braucht [Paperless-ngx](https://github.com/paperless-ngx/paperless-ngx), das Archiv für Post und Belege.
 
-Wie Styr, Pleje, Vink und Kvit auf einem Rechner laufen, zeigt die [gemeinsame Anleitung](https://github.com/bryggers/.github/blob/main/ZUSAMMEN.md). Wie man eine App installiert, steht in ihrem Repo.
+Wie alle fünf auf einem Rechner laufen, zeigt die [gemeinsame Anleitung](https://github.com/bryggers/.github/blob/main/ZUSAMMEN.md). Wie man eine App installiert, steht in ihrem Repo.
 
 <details>
 <summary>Nicht nötig, aber sinnvoll</summary>
@@ -154,7 +154,7 @@ Wie Styr, Pleje, Vink und Kvit auf einem Rechner laufen, zeigt die [gemeinsame A
 
 ### Wie sie zusammenarbeiten
 
-Styr, Pleje und Vink laufen auch allein. Auf einem Rechner finden sich die Apps über ihre Standardports. Zum Verbinden prüfst du die Adresse und vergleichst die Zahl auf beiden Seiten.
+Styr, Pleje und Vink laufen auch allein. Auf einem Rechner findet Pleje Styr und Vink über ihre Standardports. So findet auch Kvit Styr. Zum Verbinden prüfst du die Adresse und vergleichst die Zahl auf beiden Seiten. Hus verbindet sich nur mit Home Assistant.
 
 Im Bild zeigt die Farbe, von welcher App etwas kommt. Grau kommt von den anderen Programmen.
 
@@ -163,7 +163,7 @@ Im Bild zeigt die Farbe, von welcher App etwas kommt. Grau kommt von den anderen
     <source media="(min-width: 1012px) and (prefers-color-scheme: dark)" srcset="grafik/zusammenspiel-dunkel.svg?v=12">
     <source media="(max-width: 1011px) and (prefers-color-scheme: dark)" srcset="grafik/zusammenspiel-schmal-dunkel.svg?v=12" width="400">
     <source media="(max-width: 1011px)" srcset="grafik/zusammenspiel-schmal-hell.svg?v=12" width="400">
-    <img src="grafik/zusammenspiel-hell.svg?v=12" width="100%" alt="Kvit holt Belege aus Paperless-ngx, trägt Betrag und Frist dort ein und räumt in Styr ein, was auf Kassenbons steht. Styr sagt Pleje, welche Batterien im Vorrat sind. Pleje bucht dort Verbrauchtes aus, setzt Fehlendes auf die Einkaufsliste und sagt, was fällig ist. Vink erfährt von Pleje, was überfällig ist, welche Batterie ein Gerät braucht und ob noch eine da ist. Zurück kommt, was erledigt ist und was fehlt. Home Assistant schickt Zähler, Batterien und Wetter an Pleje, Alarme aus dem Haus an Vink, den Stand der Geräte an Hus und Änderungen an Liste und Essensplan an Styr. Es bekommt Liste und Essensplan von Styr, Aufgaben von Pleje und alle Alarme von Vink, und Hus schaltet darüber die Geräte. Alle fünf schicken Metriken an VictoriaMetrics oder Prometheus. Pleje holt sich dort alte Zählerstände, Vink die Kurve zum Alarm, Hus die Stromkurven. Alarme von dort laufen über Alertmanager zu Vink, und Vink schaltet dort stumm.">
+    <img src="grafik/zusammenspiel-hell.svg?v=12" width="100%" alt="Kvit holt Belege aus Paperless-ngx, trägt Betrag und Frist dort ein und räumt in Styr ein, was auf Kassenbons steht. Styr sagt Pleje, welche Batterien im Vorrat sind. Pleje bucht dort Verbrauchtes aus, setzt Fehlendes auf die Einkaufsliste und sagt, was fällig ist. Vink erfährt von Pleje, was überfällig ist, welche Batterie ein Gerät braucht und ob noch eine da ist. Zurück kommt, was erledigt ist und was fehlt. Home Assistant schickt Zähler, Batterien und Wetter an Pleje, Alarme aus dem Haus an Vink, den Stand der Geräte an Hus und Änderungen an Liste und Essensplan an Styr. Es bekommt Liste und Essensplan von Styr, Aufgaben von Pleje und alle Alarme von Vink, und Hus schaltet darüber die Geräte. Auch die Aufgaben aus Pleje kommen über Home Assistant zu Hus. Wer sie dort abhakt, erledigt sie damit in Pleje. Alle fünf schicken Metriken an VictoriaMetrics oder Prometheus. Pleje holt sich dort alte Zählerstände, Vink die Kurve zum Alarm, Hus die Stromkurven. Alarme von dort laufen über Alertmanager zu Vink, und Vink schaltet dort stumm.">
   </picture>
 </p>
 
@@ -177,6 +177,7 @@ Im Bild zeigt die Farbe, von welcher App etwas kommt. Grau kommt von den anderen
 **Und sonst:**
 
 - Den Kassenbon scannt man wie jeden anderen Beleg. Mit einer passenden KI liest Kvit die Artikel, und ein Tipp räumt den Einkauf in Styr in den Vorrat. Von der Einkaufsliste ist er dann auch weg.
+- In Hus steht bei der Waschmaschine, wann die Trommel gereinigt werden muss. Ein Tipp dort hakt die Aufgabe in Pleje ab.
 - Bleibt eine wichtige Wartung liegen, meldet sich Vink. Abhaken kann man sie gleich dort.
 - Fehlt in den nächsten 30 Tagen ein Filter, steht er in Pleje unter „Bestellen“, mit Teilenummer und Link.
 - In Home Assistant stehen Einkaufsliste, Essensplan, Wartung und Alarme als normale Entitäten, für Dashboards und Automationen.

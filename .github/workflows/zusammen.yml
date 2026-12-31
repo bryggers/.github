@@ -1,4 +1,4 @@
-name: Vier Apps auf einem Rechner
+name: Fünf Apps auf einem Rechner
 on:
   workflow_dispatch:
   pull_request:
