@@ -54,9 +54,13 @@ ihre Versionsnummer im App-Store.
 **Vink** kannst du auf Home Assistant OS [als App installieren](https://github.com/bryggers/vink-homeassistant#vink-als-app-installieren).
 Lege vor dem Start unter **Konfiguration** das erste Konto an. Leere nach der Anmeldung
 das Passwortfeld in der Konfiguration, speichere und bestätige den Neustart.
-Laufen beide Apps auf demselben Gerät, findet Vink Pleje ohne zusätzlichen Netzwerkport.
-Wähle unter **Profilbild › Apps** den Eintrag **Pleje**. Fragt Vink nach einem Schlüssel,
-[lege ihn in Pleje an](https://github.com/bryggers/vink-homeassistant/blob/main/vink/DOCS.md#pleje-auf-demselben-gerät).
+
+Laufen Vink ab 0.6.5 und Pleje ab 0.5.4 auf demselben Home Assistant, tippe in Vink
+unter **Profilbild › Apps** bei Pleje auf **Verbinden**. Öffne Pleje in der
+Seitenleiste. Zeigen beide Apps dieselbe Zahl, tippe in Pleje auf **Erlauben**.
+Die Apps tauschen ihre Schlüssel selbst aus. Der Pleje-Port kann geschlossen bleiben.
+[Hilfe für ältere Versionen](https://github.com/bryggers/vink-homeassistant/blob/main/vink/DOCS.md#pleje-auf-demselben-gerät)
+
 Damit Home Assistant selbst Alarme meldet, richte auch die [Integration Vink](https://github.com/bryggers/vink-homeassistant#install-the-integration) ein.
 
 **Kvit** kannst du auf Home Assistant OS [als App installieren](https://github.com/bryggers/kvit-homeassistant).
