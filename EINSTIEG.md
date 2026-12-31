@@ -26,11 +26,12 @@ die App vom Home-Bildschirm aus und erlaubst dort die Mitteilungen.
   Vink braucht jemanden, der Alarm schlägt. Das kann schon Pleje sein.
 - **Mit Home Assistant OS** kannst du [Styr](https://docs.sty.re/home-assistant/),
   [Pleje](https://github.com/bryggers/pleje-homeassistant),
+  [Vink](https://github.com/bryggers/vink-homeassistant#vink-als-app-installieren),
   [Kvit](https://github.com/bryggers/kvit-homeassistant) und
   [Hus](https://github.com/bryggers/hus-homeassistant) auch als Apps
   installieren. Welche Zelle in ein Gerät gehört, weiß Pleje mit Battery Notes.
-  [Vink](https://github.com/bryggers/vink-homeassistant) kann Meldungen aus
-  Home Assistant entgegennehmen. [Docker und HA-Apps kombinieren](ZUSAMMEN.md#wenn-du-home-assistant-verwendest).
+  Für Alarme aus Home Assistant brauchst du zusätzlich die
+  [Integration Vink](https://github.com/bryggers/vink-homeassistant#install-the-integration). [Docker und HA-Apps kombinieren](ZUSAMMEN.md#wenn-du-home-assistant-verwendest).
 - **Für Kvit** brauchst du ein bestehendes Paperless-ngx ab 3.1. Ohne KI
   erkennt Kvit unter anderem Zahlungsdaten aus E-Rechnungen und GiroCodes.
   Für die einzelnen Artikel auf einem Kassenbon braucht es ein Modell, das

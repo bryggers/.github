@@ -44,12 +44,20 @@ umgekehrt nicht.
 | HA-App | Docker | Docker | Styr in den Befehlen auslassen. Den Styr-Port für Pleje erreichbar machen. |
 | Docker | HA-App | Docker | Pleje auslassen. Den Pleje-Port für Styr und Vink erreichbar machen. |
 | HA-App | HA-App | Docker | Nur Vink mit Docker starten. Styr und Pleje über HA verbinden. Für Vink nur Pleje direkt erreichbar machen. |
+| HA-App | HA-App | HA-App | Styr und Pleje über HA verbinden. In Vink unter **Apps** die gefundene Pleje-App wählen. |
 
 Lass für jede HA-App auch die entsprechende Portweiterleitung im
 Tailscale-Block und den Aufruf von `vorbereiten` weg. Kvit bleibt optional.
 Kassenbons nimmt Styr ab 0.3.0 an. Welche Fassung in der HA-App steckt, zeigt
 ihre Versionsnummer im App-Store.
-Vink läuft separat und hat eine [Integration](https://github.com/bryggers/vink-homeassistant).
+
+**Vink** kannst du auf Home Assistant OS [als App installieren](https://github.com/bryggers/vink-homeassistant#vink-als-app-installieren).
+Lege vor dem Start unter **Konfiguration** das erste Konto an. Leere nach der Anmeldung
+das Passwortfeld in der Konfiguration, speichere und bestätige den Neustart.
+Laufen beide Apps auf demselben Gerät, findet Vink Pleje ohne zusätzlichen Netzwerkport.
+Wähle unter **Profilbild › Apps** den Eintrag **Pleje**. Fragt Vink nach einem Schlüssel,
+[lege ihn in Pleje an](https://github.com/bryggers/vink-homeassistant/blob/main/vink/DOCS.md#pleje-auf-demselben-gerät).
+Damit Home Assistant selbst Alarme meldet, richte auch die [Integration Vink](https://github.com/bryggers/vink-homeassistant#install-the-integration) ein.
 
 **Kvit** kannst du auf Home Assistant OS [als App installieren](https://github.com/bryggers/kvit-homeassistant).
 Läuft Paperless-ngx dort ebenfalls als App, findet Kvit das Archiv selbst.
