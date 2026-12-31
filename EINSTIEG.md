@@ -25,7 +25,8 @@ die App vom Home-Bildschirm aus und erlaubst dort die Mitteilungen.
 - **Ohne Home Assistant** kannst du einkaufen und Geräte nach Datum warten.
   Vink braucht jemanden, der Alarm schlägt. Das kann schon Pleje sein.
 - **Mit Home Assistant OS** kannst du [Styr](https://docs.sty.re/home-assistant/),
-  [Pleje](https://github.com/bryggers/pleje-homeassistant) und
+  [Pleje](https://github.com/bryggers/pleje-homeassistant),
+  [Kvit](https://github.com/bryggers/kvit-homeassistant) und
   [Hus](https://github.com/bryggers/hus-homeassistant) auch als Apps
   installieren. Welche Zelle in ein Gerät gehört, weiß Pleje mit Battery Notes.
   [Vink](https://github.com/bryggers/vink-homeassistant) kann Meldungen aus

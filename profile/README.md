@@ -70,7 +70,7 @@ Seine Rechnung kommt per Mail. Kurz darauf meldet **Kvit** aufs Handy „Schorns
 
 Wer überwiesen hat, hakt sie ab, und der andere erfährt es auch. Selbst überweist Kvit nichts, und Zugang zu einem Konto hat es auch nicht.
 
-Repo: [kvit](https://github.com/bryggers/kvit)
+Repo: [kvit](https://github.com/bryggers/kvit) · für Home Assistant: [kvit-homeassistant](https://github.com/bryggers/kvit-homeassistant)
 
 <details>
 <summary>Was Kvit noch kann</summary>

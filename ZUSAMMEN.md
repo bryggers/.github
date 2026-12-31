@@ -51,6 +51,12 @@ Kassenbons nimmt Styr ab 0.3.0 an. Welche Fassung in der HA-App steckt, zeigt
 ihre Versionsnummer im App-Store.
 Vink läuft separat und hat eine [Integration](https://github.com/bryggers/vink-homeassistant).
 
+**Kvit** kannst du auf Home Assistant OS [als App installieren](https://github.com/bryggers/kvit-homeassistant).
+Läuft Paperless-ngx dort ebenfalls als App, findet Kvit das Archiv selbst.
+Öffne nach dem Start die Benutzeroberfläche und melde dich einmal als Paperless-Administrator an.
+Kvit richtet nach deiner Zustimmung ein eigenes Lesekonto für vorhandene und neue Dokumente ein.
+Für den Alltag meldest du dich mit deinem persönlichen Paperless-Konto an.
+
 **Hus** verbindet sich nur mit Home Assistant. Auf Home Assistant OS kannst du
 [Hus als App installieren](https://github.com/bryggers/hus-homeassistant#deutsch).
 Dann ist es sofort verbunden. Für Docker folgst du dieser Anleitung und
@@ -198,8 +204,13 @@ vorbereiten bryggers vink 3300
 ```
 
 Wer kein Paperless hat, überspringt diesen Block und die Schritte für Kvit.
-Lege für Kvit ein eigenes Dienstkonto in Paperless an und schalte dort „Superuser“
-ein, sonst sieht Kvit nicht, was einer Person gehört. Die Adresse des Archivs
+Lege für Kvit ein eigenes Dienstkonto in Paperless an. Für „Nur lesen“ lässt du
+„Superuser“ aus. Gib dem Konto die [nötigen Leserechte](https://github.com/bryggers/kvit/blob/main/docs/betrieb.md#einrichten).
+Ergänze bei den vorhandenen Belegen das Recht „Anzeigen“ für dieses Konto.
+Lass die Eigentümer und übrigen Freigaben stehen. Richte für neue Belege einen
+Workflow ein, der das Leserecht beim Hinzufügen vergibt.
+
+Die Adresse des Archivs
 und den API-Token trägst du nach dem Start in Kvit ein. Falls der Browser für Paperless
 eine andere Adresse braucht als der Container, trage sie nach diesem Block vor dem Start
 als `PAPERLESS_LINK=https://papier.example.net` in `kvit/.env` ein.
