@@ -62,6 +62,7 @@ export function einrichten({ apps, symbol, docs, downloads }) {
   </details>
   <details><summary>Docker-Apps mit Home Assistant verbinden</summary>
     <p id="integrationen">Deine App und ihre Daten bleiben auf dem Server. Installiere in Home Assistant nur die Integration.</p>
+    <p>Wenn der Marketplace nach GitHub fragt, verbinde dein Konto. Öffne danach denselben Link erneut.</p>
     ${integrationen}
     <p>Gib in Home Assistant die Adresse der App ein und lass das Schlüsselfeld leer. Öffne den Link, vergleiche die Zahl und tippe in der App auf „Erlauben“. Bestätige in Home Assistant.</p>
     <p><a href="${docs}/integrationen/">Anleitung für alle fünf Apps</a></p>

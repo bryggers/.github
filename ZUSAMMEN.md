@@ -134,11 +134,16 @@ Deine App und ihre Daten bleiben in Docker. In Home Assistant OS oder
 Home Assistant Container installierst du nur die Integration. Melde dich dafür
 in Home Assistant als Administrator und in deiner App mit deinem eigenen Konto an.
 
+Für alle fünf Integrationen braucht der Marketplace ein GitHub-Konto.
+Erscheint **GitHub verbinden**, wähle **Fortfahren**. Gib den angezeigten Code
+auf [github.com/login/device](https://github.com/login/device) ein und bestätige
+die Verbindung. Öffne danach den Marketplace-Link deiner App noch einmal.
+Die Verbindung gilt auch für die anderen vier Apps.
+
 ### So geht es mit Pleje
 
 1. Öffne [Pleje im Marketplace](https://my.home-assistant.io/redirect/marketplace_repository/?owner=bryggers&repository=pleje-homeassistant&category=integration).
    Bestätige die Adresse von Home Assistant und tippe auf **Installieren**.
-   Beim ersten Mal bittet dich der Marketplace eventuell, GitHub zu verbinden.
 2. Öffne **Einstellungen › Geräte & Dienste › Integration hinzufügen › Pleje**,
    falls die Einrichtung nicht von selbst startet.
 3. Gib die Adresse ein, unter der Home Assistant Pleje erreicht, zum Beispiel
@@ -179,6 +184,8 @@ den Zugang zu Home Assistant einrichten, damit Hus deine Geräte steuern kann.
 
 ### Wenn es hakt
 
+- **Im Marketplace fehlt die Version.** Aktualisiere die Angaben zur Integration.
+  Meldet Home Assistant, dass GitHub die Anfragen begrenzt, versuche es später erneut.
 - **Der Link öffnet die App nicht.** Öffne sie wie gewohnt, wähle in den Einstellungen
   die Home-Assistant-Integration und gib dort die Zahl ein.
 - **Home Assistant erreicht die App nicht.** Verwende die Serveradresse samt Port.
