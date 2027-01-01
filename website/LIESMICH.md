@@ -23,6 +23,19 @@ npm test
 
 Der [Workflow](../.github/workflows/webseiten.yml) prüft Änderungen. Einspielen ist erst aktiv, wenn `WEB_ENABLED` auf `true` gesetzt ist. Ein Push auf main aktualisiert dann die Beta. Live ist eine ausdrückliche Auswahl im manuellen Lauf auf main. Vorher braucht der Lauf noch den Schritt, der die Kontaktdaten einsetzt. Der Server erwartet getrennte, auf das jeweilige Ziel beschränkte rsync-Schlüssel. Dazu gehören die Secrets `WEB_DEPLOY_KEY_BETA` und `WEB_DEPLOY_KEY_LIVE` sowie die Variablen `WEB_HOST` und `WEB_KNOWN_HOSTS`.
 
+## Docker und Home Assistant
+
+Unter [/einrichten/](https://brygge.rs/einrichten/) führen getrennte Links zu den Apps für Home Assistant OS und zu den fünf Integrationen. Die [Anleitung für laufende Docker-Apps](https://docs.brygge.rs/integrationen/) stammt aus ZUSAMMEN.md.
+
+Für die Downloads setze vor dem Bau `BRYGGERS_PAKETE` auf den absoluten Pfad zum Ausgabeordner des Linux-Assistenten. Der Bau prüft die SHA-256-Prüfsummen und übernimmt nur diese vier Dateien.
+
+- `bryggers-linux-amd64.tar.gz`
+- `bryggers-linux-arm64.tar.gz`
+- `bryggers-quellcode.tar.gz`
+- `SHA256SUMS`
+
+Ohne Paketpfad zeigt die Website die Anleitungen für Docker Compose und die Integrationen. Beim Einspielen muss der Paketpfad gesetzt sein, damit die Linux-Downloads erhalten bleiben.
+
 ## Lokaler Webserver
 
 Nach `npm test` startet `node vorfuehren.mjs` im Ordner der Website die [Startseite](http://127.0.0.1:4323/) und die [Doku](http://127.0.0.1:4324/). Der Server liest beim Start den aktuellen Stand aus `dist/` und passt die Adressen im Speicher an. Nach Änderungen neu bauen und den Server neu starten. Im Terminal beendet Strg+C den Prozess.

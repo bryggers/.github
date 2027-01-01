@@ -1,6 +1,7 @@
 import { readFileSync, mkdirSync, writeFileSync, cpSync, rmSync } from 'node:fs';
 import { join, relative, dirname } from 'node:path';
 import { mitKontakt, rechtliches } from './recht.mjs';
+import { einrichten, kopierePakete } from './einrichten.mjs';
 import { marked } from 'marked';
 import assert from 'node:assert/strict';
 
@@ -185,6 +186,7 @@ const gruppen = {
   ],
   'Je nach Aufbau': [
     ['wenn-du-home-assistant-verwendest', 'home-assistant', 'Home Assistant'],
+    ['docker-apps-mit-home-assistant-verbinden', 'integrationen', 'Integrationen'],
     ['mit-portainer-oder-dockge', 'portainer', 'Portainer oder Dockge'],
     ['in-proxmox-oder-mit-podman', 'proxmox', 'Proxmox oder Podman'],
     ['hus-mit-home-assistant-verbinden', 'hus-verbinden', 'Hus verbinden'],
@@ -207,6 +209,7 @@ assert.equal(new Set(seiten.map((s) => s.key)).size, abschnitte.size);
 const weg = seiten.filter((s) => s.gruppe !== 'Je nach Aufbau');
 const daneben = {
   'home-assistant': ['installation', 'https'],
+  integrationen: ['starten', 'verbinden'],
   portainer: ['installation', 'starten'],
   proxmox: ['installation', 'https'],
   'hus-verbinden': ['starten', 'einladen'],
@@ -325,11 +328,11 @@ function kopf(doku) {
   ${doku ? '' : `<a href="${docs}/">Doku</a>`}<a href="${github}" aria-label="GitHub">${gitIcon}<span class="gross">GitHub</span></a></nav></div></header>`;
 }
 const fuss = `<footer><div class="breite"><span>Bryggers · Freie Software</span><a href="${web}/impressum/">Impressum</a><a href="${web}/datenschutz/">Datenschutz</a><a href="${docs}/hilfe/">Hilfe</a><a href="${github}/styleguide">Gestaltung</a><a href="/grafik/OFL.txt">Schriftlizenz</a><a href="/grafik/LOGOS.txt">Logos</a><a href="/grafik/AGPL.txt">AGPL</a></div></footer>`;
-function rechtsseite(s) {
+function unterseite(s, recht) {
   return `<main id="inhalt" class="breite recht"><article>
     <div class="pfad"><a href="/">Bryggers</a> <span>›</span> ${s.titel}</div>
     <h1>${s.titel}</h1>${s.html}
-    <p class="stand">Stand 30. Dezember 2026</p>
+    ${recht ? '<p class="stand">Stand 30. Dezember 2026</p>' : ''}
   </article></main>`;
 }
 function start() {
@@ -337,7 +340,7 @@ function start() {
   return `<main id="inhalt"><div class="blau"><div class="breite auftakt">
     <div><h1>Fünf Apps,<br>ein Haus.</h1>
     <p>Einkauf, Wartung, Alarme, Post und das Licht im Flur. Alle fünf Apps kannst du auf deinem eigenen Server betreiben.</p>
-    <div class="wege"><a class="knopf" href="${docs}/">Welche App passt? ${pfeil}</a><a href="${docs}/installation/">${buch} Installation</a></div></div>
+    <div class="wege"><a class="knopf" href="${docs}/">Welche App passt? ${pfeil}</a><a href="/einrichten/">${buch} Einrichten</a></div></div>
     <div class="garten" role="group" aria-label="Wähle eine App im Grundriss">
     <img class="haus" src="/grafik/haus.svg" alt="Grundriss mit Küche, Hauswirtschaftsraum, Bad, Wohnzimmer und Büro">
     ${apps.map((a) => `<a class="ort ${a.id}" href="${docs}/${a.id}/" title="${a.raum} · ${a.name}" aria-label="${a.raum} · ${a.name} · ${a.thema}">${symbol(a.id)}</a>`).join('')}
@@ -360,6 +363,7 @@ einstieg.html += `<div class="liste">${apps.map(reihe).join('')}</div><a class="
 const installation = seiten.find((s) => s.id === 'installation');
 const wofuer = {
   'home-assistant': 'Lies das vor dem ersten Schritt.',
+  integrationen: 'Für Apps, die schon auf deinem Server laufen.',
   portainer: 'Das ersetzt die Befehle zum Anlegen und Starten.',
   proxmox: 'Was du vorher einschaltest.',
   'hus-verbinden': 'Nach dem ersten Start von Hus mit Docker.',
@@ -429,6 +433,8 @@ function artikel(s) {
     ${s.datei ? `<a class="quelle" href="${github}/.github/blob/main/${s.datei}#${s.key}">Anleitung auf GitHub ↗</a>` : ''}</article></main>`;
 }
 rmSync(ziel, { recursive: true, force: true });
+const downloads = process.env.BRYGGERS_PAKETE;
+if (downloads) kopierePakete(downloads, join(ziel, 'brygge.rs/downloads'));
 for (const domain of [web, docs]) {
   const doku = domain === docs;
   const ordner = doku ? 'docs.brygge.rs' : 'brygge.rs';
@@ -462,6 +468,7 @@ for (const domain of [web, docs]) {
           beschreibung:
             'Styr, Pleje, Vink, Kvit und Hus für deinen Haushalt. Alle fünf Apps kannst du selbst betreiben.',
         },
+        { pfad: '/einrichten/', titel: 'Apps einrichten', html: einrichten({ apps, symbol, docs, downloads }) },
       ];
   const links = inhalt.map((s) => domain + s.pfad);
   schreiben(
@@ -484,7 +491,7 @@ for (const domain of [web, docs]) {
           lesen('../ZUSAMMEN.md'),
           ...einzel.map((s) => '# ' + s.titel + '\n\n' + text(s.html)),
         ].join('\n\n')
-      : text(start()),
+      : text(start() + inhalt.map((s) => s.html || '').join('')),
   );
   for (const s of [
     ...inhalt,
@@ -500,7 +507,7 @@ for (const domain of [web, docs]) {
       ? `<main id="inhalt" class="breite schluss"><h1>Seite nicht gefunden</h1><a href="/">Zur ${doku ? 'Doku' : 'Startseite'} →</a></main>`
       : doku
         ? artikel(s)
-        : s.pfad === '/' ? start() : rechtsseite(s);
+        : s.pfad === '/' ? start() : unterseite(s, !inhalt.includes(s));
     let html = `<!doctype html><html lang="de"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(name)}</title><meta name="description" content="${beschreibung}">

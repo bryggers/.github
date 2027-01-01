@@ -17,6 +17,23 @@ for (const ziel of ['dist', 'beta', 'lokal']) {
           ['docs.brygge.rs', 'docs.brygge.rs'],
         ],
   );
+  const einrichtung = lesen(join(basis, 'brygge.rs/einrichten/index.html'));
+  assert.doesNotMatch(einrichtung, /Lokales Testpaket|\.img\.xz/);
+  const links = [...einrichtung.matchAll(/<a download href="[^"]*downloads\/([^"]+)"/g)].map(([, name]) => name);
+  assert.deepEqual(links.sort(), process.env.BRYGGERS_PAKETE
+    ? ['SHA256SUMS', 'bryggers-linux-amd64.tar.gz', 'bryggers-linux-arm64.tar.gz', 'bryggers-quellcode.tar.gz'] : []);
+  assert.match(einrichtung, /addon=fd31855b_vink&amp;repository_url=https%3A%2F%2Fgithub.com%2Fbryggers%2Fvink-homeassistant/);
+  assert.match(einrichtung, /addon=8a37b347_kvit&amp;repository_url=https%3A%2F%2Fgithub.com%2Fbryggers%2Fkvit-homeassistant/);
+  const integrationen = [...einrichtung.matchAll(/href="https:\/\/my\.home-assistant\.io\/redirect\/marketplace_repository\/\?([^"]+)"/g)]
+    .map(([, query]) => {
+      const z = new URLSearchParams(query.replaceAll('&amp;', '&'));
+      assert.equal(z.get('category'), 'integration');
+      return z.get('owner') + '/' + z.get('repository');
+    });
+  assert.deepEqual(integrationen.sort(), [
+    'bryggers/hus-homeassistant', 'bryggers/kvit-homeassistant', 'bryggers/pleje-homeassistant',
+    'bryggers/vink-homeassistant', 'sty-re/styr-homeassistant',
+  ]);
   let anzahl = 0,
     seiten = 0;
   for (const [host, ordner] of hosts) {
@@ -65,6 +82,6 @@ for (const ziel of ['dist', 'beta', 'lokal']) {
       }
     }
   }
-  assert.equal(seiten, 29);
+  assert.equal(seiten, 31);
   console.log(ziel, seiten, 'HTML-Dateien,', anzahl, 'interne Ziele geprüft');
 }

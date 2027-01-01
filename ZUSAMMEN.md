@@ -28,6 +28,8 @@ steht am Ende.
 
 ## Wenn du Home Assistant verwendest
 
+Deine App läuft schon in Docker? [Installiere nur die Integration](ZUSAMMEN.md#docker-apps-mit-home-assistant-verbinden).
+
 Entscheide vor dem Start für jeden Dienst, wo seine Daten liegen. Eine HA-App
 bringt einen eigenen Server und eine eigene Datenbank mit. Die Integration
 bindet einen laufenden Server in Home Assistant ein. Installiere jeden Server
@@ -125,6 +127,65 @@ brauchen in beiden Fällen eine eigene HTTPS-Adresse für Hus.
    Bei einseitiger Verbindung die Rückadresse und die Erreichbarkeit aus dem
    anderen Netz prüfen. Vink erhält Vorratsdaten über Pleje. Es braucht keinen
    eigenen Styr-Schlüssel.
+
+## Docker-Apps mit Home Assistant verbinden
+
+Deine App und ihre Daten bleiben in Docker. In Home Assistant OS oder
+Home Assistant Container installierst du nur die Integration. Melde dich dafür
+in Home Assistant als Administrator und in deiner App mit deinem eigenen Konto an.
+
+### So geht es mit Pleje
+
+1. Öffne [Pleje im Marketplace](https://my.home-assistant.io/redirect/marketplace_repository/?owner=bryggers&repository=pleje-homeassistant&category=integration).
+   Bestätige die Adresse von Home Assistant und tippe auf **Installieren**.
+   Beim ersten Mal bittet dich der Marketplace eventuell, GitHub zu verbinden.
+2. Öffne **Einstellungen › Geräte & Dienste › Integration hinzufügen › Pleje**,
+   falls die Einrichtung nicht von selbst startet.
+3. Gib die Adresse ein, unter der Home Assistant Pleje erreicht, zum Beispiel
+   `https://haus.example.net:3100`. Lass den API-Schlüssel leer.
+4. Öffne den Link neben der sechsstelligen Zahl. Vergleiche die Zahl in Pleje
+   mit der in Home Assistant. Stimmen beide überein, tippe in Pleje auf
+   **Erlauben**. Die Zahl gilt fünf Minuten.
+5. Kehre zu Home Assistant zurück und bestätige. Wähle, ob Pleje auch
+   Geräte, Batterien und Zählerstände aus Home Assistant lesen darf.
+
+Unter **Geräte & Dienste › Pleje** siehst du jetzt deine Integration.
+
+### So geht es mit Kvit
+
+1. Verbinde Kvit zuerst mit Paperless-ngx. Melde dich in Kvit mit einem Konto an,
+   das in Paperless Superuser ist.
+2. Öffne in Kvit **Einstellungen › Verbindungen › Home Assistant › Integration einrichten**.
+   Tippe auf **Im Marketplace öffnen** und installiere [Kvit](https://my.home-assistant.io/redirect/marketplace_repository/?owner=bryggers&repository=kvit-homeassistant&category=integration).
+3. Füge bei Bedarf unter **Einstellungen › Geräte & Dienste** die Integration **Kvit** hinzu.
+   Gib die Adresse von Kvit ein, zum Beispiel `https://haus.example.net:3400`.
+   Lass **Kvit-Schlüssel** leer und tippe auf **Weiter**.
+4. Öffne den Link in Home Assistant. Vergleiche die sechsstellige Zahl in Kvit mit
+   der in Home Assistant. Tippe nur auf **Erlauben**, wenn die Zahlen übereinstimmen
+   und du die Einrichtung selbst gestartet hast.
+5. Tippe innerhalb von fünf Minuten in Home Assistant auf **Weiter**.
+
+Home Assistant sieht, wie viele gemeinsame Rechnungen und Antworten offen sind
+und wann sie fällig werden. **Summen je Währung teilen** kannst du später in
+Kvit einschalten. Persönliche und vertrauliche Belege bleiben privat.
+
+### Die anderen Apps
+
+Genauso geht es mit [Styr](https://my.home-assistant.io/redirect/marketplace_repository/?owner=sty-re&repository=styr-homeassistant&category=integration),
+[Hus](https://my.home-assistant.io/redirect/marketplace_repository/?owner=bryggers&repository=hus-homeassistant&category=integration)
+und [Vink](https://my.home-assistant.io/redirect/marketplace_repository/?owner=bryggers&repository=vink-homeassistant&category=integration).
+In Hus bestätigt ein Erwachsener den Zugriff. Lass die Integration anschließend
+den Zugang zu Home Assistant einrichten, damit Hus deine Geräte steuern kann.
+
+### Wenn es hakt
+
+- **Der Link öffnet die App nicht.** Öffne sie wie gewohnt, wähle in den Einstellungen
+  die Home-Assistant-Integration und gib dort die Zahl ein.
+- **Home Assistant erreicht die App nicht.** Verwende die Serveradresse samt Port.
+  Mit `localhost` erreicht Home Assistant nur sich selbst. Nutze HTTPS oder
+  [eine Adresse im vertrauten Heimnetz](ZUSAMMEN.md#docker-dienste-im-heimnetz-freigeben).
+- **Es erscheint keine Zahl.** Aktualisiere die App und die Integration. Bei älteren
+  Versionen kannst du weiter einen eigenen Schlüssel für Home Assistant eintragen.
 
 ## HTTPS
 
@@ -418,6 +479,12 @@ Hus liest Räume, Etagen und Geräte aus Home Assistant. Am besten ordnest du do
 jedes Gerät einem Bereich zu und jeden Bereich einer Etage. Läuft Hus als App in
 Home Assistant OS, ist es schon verbunden. Mit Docker hast du zwei Möglichkeiten.
 
+**[Mit der Integration](ZUSAMMEN.md#docker-apps-mit-home-assistant-verbinden)**
+legt Home Assistant ab 2026.12 Benutzer und Token selbst an. Außerdem erfährt es,
+ob alles zu ist und was bei „Ins Bett gehen“ hängt. Dafür muss es Hus erreichen.
+Kennt Home Assistant deinen Tailscale-Namen nicht,
+[gibst du Hus im Heimnetz frei](ZUSAMMEN.md#docker-dienste-im-heimnetz-freigeben).
+
 **Mit einem Token** muss nur Hus Home Assistant erreichen. Dafür brauchst du
 Home Assistant ab 2022.9.
 
@@ -431,20 +498,6 @@ Home Assistant ab 2022.9.
    etwa `192.168.1.10`. Hus probiert Port 8123 und 80 selbst aus. Mit `localhost`
    meint der Container sich selbst, Namen auf `.local` findet er nicht.
 4. Melde den Benutzer „Hus“ im privaten Browserfenster wieder ab.
-
-**Mit der [Integration](https://github.com/bryggers/hus-homeassistant#deutsch)**
-legt Home Assistant ab 2026.12 Benutzer und Token selbst an. Außerdem erfährt es,
-ob alles zu ist und was bei „Ins Bett gehen“ hängt. Dafür muss es Hus erreichen.
-Kennt Home Assistant deinen Tailscale-Namen nicht,
-[gibst du Hus im Heimnetz frei](ZUSAMMEN.md#docker-dienste-im-heimnetz-freigeben).
-
-1. Lege in Hus unter **Einstellungen › Technik › Schlüssel für Programme** einen
-   Schlüssel an und wähle **schalten und lesen**.
-2. Öffne in Home Assistant **Einstellungen › Marketplace › Über Link hinzufügen**.
-   Trage `https://github.com/bryggers/hus-homeassistant` ein und installiere **Hus**.
-3. Füge unter **Einstellungen › Geräte & Dienste** die Integration **Hus** hinzu.
-   Trage Adresse und Schlüssel von Hus ein und lass die Integration den Zugang
-   zu Home Assistant einrichten.
 
 **Türen durchgehen.** Such in den Einstellungen von Hus nach **Türen durchgehen**.
 Prüfe, was nach draußen führt, welcher Antrieb ein Tor ist und welche Tür zu welchem

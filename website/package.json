@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "build": "node bauen.mjs && node bauen.mjs --beta && node bauen.mjs --lokal",
-    "test": "npm run build && node pruefen.mjs"
+    "test": "npm run build && node pruefen.mjs && node --test downloads.test.mjs"
   },
   "dependencies": {
     "marked": "18.4.4"

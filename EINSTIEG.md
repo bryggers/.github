@@ -24,6 +24,7 @@ die App vom Home-Bildschirm aus und erlaubst dort die Mitteilungen.
 
 - **Ohne Home Assistant** kannst du einkaufen und Geräte nach Datum warten.
   Vink braucht jemanden, der Alarm schlägt. Das kann schon Pleje sein.
+- **Deine App läuft in Docker?** [Verbinde sie über die Integration mit Home Assistant](ZUSAMMEN.md#docker-apps-mit-home-assistant-verbinden).
 - **Mit Home Assistant OS** kannst du [Styr](https://docs.sty.re/home-assistant/),
   [Pleje](https://github.com/bryggers/pleje-homeassistant),
   [Vink](https://github.com/bryggers/vink-homeassistant#vink-als-app-installieren),
