@@ -377,9 +377,16 @@ const ergaenzung = {
   styr: '<p><a href="https://docs.sty.re/">Zur vollständigen Styr-Doku ↗</a></p>',
   hus: `<p><a href="/hus-verbinden/">Hus mit Home Assistant verbinden</a></p>
   <h2>Am Ende des Tages</h2><p>Ein Tipp auf „Ins Bett gehen“ genügt. Home Assistant schließt das Garagentor, verriegelt die Tür und löscht unten das Licht. Hus schaut nach, ob alles geklappt hat.</p>
-  <h2>Nur gucken, nicht anfassen</h2><p>Bei uns in der Küche hängt ein Monitor, über der Tür zum Bryggers. Mit Absicht kein Touchscreen: Zum Schalten sind die Schalter an der Wand da und zur Not das Handy. Auf dem Monitor zeigt Hus, was man im Vorbeigehen wissen will. Oben ist noch ein Fenster gekippt, die Waschmaschine läuft bis 17:35, und der Biomüll ist in zwei Tagen dran.</p>
-  <img class="aufnahme" alt="Hus auf einem Monitor in der Küche: Uhr, Wetter, ein gekipptes Fenster, Strom, Biomüll, Spülmaschine, Waschmaschine, Auto und beide Grundrisse." src="/grafik/monitor.webp">
-  <p>Wer zu Hause ist und was die Kameras sehen, steht dort nicht. In der Küche steht auch mal Besuch.</p>`,
+  <h2>Im Vorbeigehen</h2>
+  <p>Bei uns in der Küche hängt ein Monitor über der Tür zum Bryggers. Mit Absicht kein Touchscreen. Zum Schalten sind die Schalter an der Wand da und zur Not das Handy.</p>
+  <p>Wer zu Hause ist und was die Kameras sehen, steht dort nicht. In der Küche steht auch mal Besuch.</p>
+  <p>Es ist 17:10 Uhr. Ich will noch schnell Milch holen, bevor die Waschmaschine um 17:35 Uhr fertig ist. Auf dem Monitor zeigt Hus, dass Idas Fenster noch gekippt ist. Im Grundriss leuchtet Emils Zimmer gelb.</p>
+  <div class="bildschirme">
+    <img class="aufnahme" alt="Küchenmonitor um 17:10 Uhr. Idas Fenster ist seit 11:50 Uhr gekippt. Im oberen Grundriss brennt bei Emil Licht. Draußen 2 Grad, drinnen 22. 2,1 kW aus dem Netz. Biomüll in zwei Tagen, Spülmaschine bis 18:40 Uhr, Waschmaschine bis 17:35 Uhr, Kombi 540 km." src="/grafik/monitor.webp">
+    <img class="aufnahme" alt="Echo Show im Flur um 17:10 Uhr. Unter „Fenster Ida schließen.“ steht „Emil · Licht an“. Unten zeigt „Licht oben · 1 an“, dass in einem Zimmer Licht brennt." src="/grafik/echo-show.webp">
+  </div>
+  <p>Der Echo Show 8 im Flur erinnert mich an beides. Um das Licht auszuschalten, tippe ich auf „Licht oben“ und dann auf „Emil“. Für Idas Fenster muss ich doch noch mal die Treppe hoch.</p>
+  <p>Auf dem Echo läuft <a href="https://github.com/HuskerMinion/techo5">techo5</a>. Diese Ansicht gibt es nur in unserer Hus-Version.</p>`,
 };
 const einzel = apps.map((a) => ({
   pfad: '/' + a.id + '/',
@@ -437,7 +444,7 @@ for (const domain of [web, docs]) {
       url.pathname.endsWith('/') ? 'index.html' : '',
     );
   if (doku) {
-    for (const name of [...apps.map((a) => a.id), 'monitor'])
+    for (const name of [...apps.map((a) => a.id), 'monitor', 'echo-show'])
       cpSync('../profile/grafik/' + name + '.webp', join(root, 'grafik', name + '.webp'));
     const index = alle.map((s) => ({
       titel: s.titel,

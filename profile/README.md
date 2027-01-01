@@ -115,18 +115,28 @@ Repo: [hus](https://github.com/bryggers/hus) · für Home Assistant: [hus-homeas
 </details>
 <br clear="right">
 
-### Nur gucken, nicht anfassen
+### Im Vorbeigehen
 
-<picture>
-  <source media="(max-width: 1011px)" srcset="grafik/monitor.webp" width="620">
-  <img src="grafik/monitor.webp" width="340" align="right" alt="Hus auf einem Monitor in der Küche, große Schrift auf Schwarz: 17:10 Uhr, draußen 2 Grad, drinnen 22. Fenster Ida gekippt, seit 11:50. 2,1 kW aus dem Netz. Biomüll in 2 Tagen, Spülmaschine bis 18:40, Waschmaschine bis 17:35, Kombi 540 km. Rechts die Grundrisse beider Etagen, wo Licht brennt, ist es gelb.">
-</picture>
+Bei uns in der Küche hängt ein Monitor über der Tür zum Bryggers. Mit Absicht kein Touchscreen. Zum Schalten sind die Schalter an der Wand da und zur Not das Handy.
 
-Bei uns in der Küche hängt ein Monitor, über der Tür zum Bryggers. Mit Absicht kein Touchscreen: Zum Schalten sind die Schalter an der Wand da und zur Not das Handy.
+Wer zu Hause ist und was die Kameras sehen, steht dort nicht. In der Küche steht auch mal Besuch.
 
-Auf dem Monitor zeigt **Hus**, was man im Vorbeigehen wissen will. Oben ist noch ein Fenster gekippt, die Waschmaschine läuft bis 17:35, und der Biomüll ist in zwei Tagen dran. Ist alles zu, steht da „Alles zu“.
+Es ist 17:10 Uhr. Ich will noch schnell Milch holen, bevor die Waschmaschine um 17:35 Uhr fertig ist. Auf dem Monitor zeigt **Hus**, dass Idas Fenster noch gekippt ist. Im Grundriss leuchtet Emils Zimmer gelb.
 
-Wer zu Hause ist und was die Kameras sehen, steht dort nicht. In der Küche steht auch mal Besuch.<br clear="right">
+<p align="center">
+  <picture>
+    <source media="(max-width: 1011px)" srcset="grafik/monitor.webp" width="540">
+    <img src="grafik/monitor.webp" width="49%" alt="Küchenmonitor um 17:10 Uhr. Idas Fenster ist seit 11:50 Uhr gekippt. Im oberen Grundriss brennt bei Emil Licht. Draußen 2 Grad, drinnen 22. 2,1 kW aus dem Netz. Biomüll in zwei Tagen, Spülmaschine bis 18:40 Uhr, Waschmaschine bis 17:35 Uhr, Kombi 540 km.">
+  </picture>
+  <picture>
+    <source media="(max-width: 1011px)" srcset="grafik/echo-show.webp" width="540">
+    <img src="grafik/echo-show.webp" width="49%" alt="Echo Show im Flur um 17:10 Uhr. Unter „Fenster Ida schließen.“ steht „Emil · Licht an“. Unten zeigt „Licht oben · 1 an“, dass in einem Zimmer Licht brennt.">
+  </picture>
+</p>
+
+Der Echo Show 8 im Flur erinnert mich an beides. Um das Licht auszuschalten, tippe ich auf „Licht oben“ und dann auf „Emil“. Für Idas Fenster muss ich doch noch mal die Treppe hoch.
+
+Auf dem Echo läuft [techo5](https://github.com/HuskerMinion/techo5). Diese Ansicht gibt es nur in unserer Hus-Version.
 
 ### Einer bleibt an
 

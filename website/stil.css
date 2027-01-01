@@ -706,6 +706,12 @@ li::marker {
   height: auto;
   margin: 8px 0 6px;
 }
+.bildschirme {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 288px), 1fr));
+  justify-items: center;
+  column-gap: 16px;
+}
 .weiter {
   display: flex;
   gap: 24px;
