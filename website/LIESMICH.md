@@ -20,6 +20,7 @@ npm test
 - Suche und Kopieren nutzen JavaScript. Alle Inhalte und Links funktionieren ohne JavaScript. Die Suche läuft im Browser.
 - Symbole, Wortmarke, Albert Sans und Lizenztexte stammen aus dem [Styleguide](https://github.com/bryggers/styleguide). Die fünf App-Bilder, der Küchenmonitor und der Echo Show im Flur kommen aus [dem Profil](../profile/grafik/). Der Grundriss und das Bild zum Teilen liegen als fertige Dateien unter `grafik/`.
 - Die App-Icons von Home Assistant und Paperless-ngx sind die der Projekte. Um das nackte Logo von Home Assistant kommt keine eigene Kachel, das verbieten [seine Regeln](https://contributors.home-assistant.io/brand/name-and-logo/).
+- Das Schaubild „Wer wem was schickt“ steht als `schaubild-breit.svg` und `schaubild-schmal.svg` hier im Ordner, [bauen.mjs](bauen.mjs) setzt es in die Seite. Die Logos von VictoriaMetrics und Prometheus darin sind unverändert, das schwarze ist auf dunklem Grund weiß. Kommt ein fremdes Logo dazu, gehören Quelle und Regeln in [LOGOS.txt](grafik/LOGOS.txt).
 
 Der [Workflow](../.github/workflows/webseiten.yml) prüft Änderungen. Einspielen ist erst aktiv, wenn `WEB_ENABLED` auf `true` gesetzt ist. Ein Push auf main aktualisiert dann die Beta. Live ist eine ausdrückliche Auswahl im manuellen Lauf auf main. Vorher braucht der Lauf noch den Schritt, der die Kontaktdaten einsetzt. Der Server erwartet getrennte, auf das jeweilige Ziel beschränkte rsync-Schlüssel. Dazu gehören die Secrets `WEB_DEPLOY_KEY_BETA` und `WEB_DEPLOY_KEY_LIVE` sowie die Variablen `WEB_HOST` und `WEB_KNOWN_HOSTS`.
 
@@ -50,4 +51,4 @@ In `dist/` und `beta/` steht an ihrer Stelle ein Entwurfshinweis, damit die Ansc
 
 ## Lizenz
 
-[AGPL-3.0-or-later](grafik/AGPL.txt), wie die Apps. Die Schrift Albert Sans steht unter der [OFL](grafik/OFL.txt). Für die beiden fremden Icons gilt, was in [LOGOS.txt](grafik/LOGOS.txt) steht.
+[AGPL-3.0-or-later](grafik/AGPL.txt), wie die Apps. Die Schrift Albert Sans steht unter der [OFL](grafik/OFL.txt). Für die fremden Icons und Logos gilt, was in [LOGOS.txt](grafik/LOGOS.txt) steht.
