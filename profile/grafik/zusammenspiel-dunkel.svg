@@ -1,11 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 648" width="880" height="648" font-family="-apple-system,BlinkMacSystemFont,&quot;Segoe UI&quot;,Helvetica,Arial,sans-serif" role="img" aria-label="Wie Styr, Pleje, Vink, Hus und Kvit mit Home Assistant, Paperless-ngx und dem Monitoring zusammenarbeiten">
 <rect x="24" y="158" width="832" height="176" rx="18" fill="#151b23" stroke="#3d444d"/>
-<rect x="24" y="20" width="159.4" height="62" rx="14" fill="#151b23" stroke="#3d444d"/>
-<text x="103.7" y="47.0" text-anchor="middle" font-size="16" font-weight="600" fill="#f0f6fc">Paperless-ngx</text>
-<text x="103.7" y="66.0" text-anchor="middle" font-size="13" fill="#9198a1">Post und Belege</text>
-<rect x="197.4" y="20" width="658.6" height="62" rx="14" fill="#151b23" stroke="#3d444d"/>
-<text x="526.7" y="47.0" text-anchor="middle" font-size="16" font-weight="600" fill="#f0f6fc">Home Assistant</text>
-<text x="526.7" y="66.0" text-anchor="middle" font-size="13" fill="#9198a1">Geräte, Zähler, Batterien, Wetter</text>
+<rect x="24" y="20" width="130" height="62" rx="14" fill="#151b23" stroke="#3d444d"/>
+<text x="89.0" y="47.0" text-anchor="middle" font-size="16" font-weight="600" fill="#f0f6fc">Paperless-ngx</text>
+<text x="89.0" y="66.0" text-anchor="middle" font-size="13" fill="#9198a1">Post und Belege</text>
+<rect x="168" y="20" width="688" height="62" rx="14" fill="#151b23" stroke="#3d444d"/>
+<text x="512.0" y="47.0" text-anchor="middle" font-size="16" font-weight="600" fill="#f0f6fc">Home Assistant</text>
+<text x="512.0" y="66.0" text-anchor="middle" font-size="13" fill="#9198a1">Geräte, Zähler, Batterien, Wetter</text>
 <rect x="24" y="510" width="832" height="62" rx="14" fill="#151b23" stroke="#3d444d"/>
 <text x="440.0" y="537.0" text-anchor="middle" font-size="16" font-weight="600" fill="#f0f6fc">VictoriaMetrics + vmalert oder Prometheus</text>
 <text x="440.0" y="556.0" text-anchor="middle" font-size="13" fill="#9198a1">speichert Messwerte und prüft Regeln</text>
@@ -37,6 +37,8 @@
 <path class="spur" d="M778.8,191.0 L778.8,87.0 M782.9,91.6 L778.8,87.0 L774.7,91.6" fill="none" stroke="#e9c46a" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
 <text class="wort" x="758.8" y="124.3" text-anchor="end" font-size="12" font-weight="500" fill="#9198a1">Geräte</text>
 <text class="wort" x="786.8" y="124.3" text-anchor="start" font-size="12" font-weight="500" fill="#e9c46a">Schalten</text>
+<path class="spur" d="M131.2,191.0 L131.2,181.0 Q131.2,172.0 140.2,172.0 L167.0,172.0 Q176.0,172.0 176.0,163.0 L176.0,87.0 M180.1,91.6 L176.0,87.0 L171.9,91.6" fill="none" stroke="#b3aef5" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+<text class="wort" x="185.0" y="176.3" text-anchor="start" font-size="12" font-weight="500" fill="#b3aef5">Fristen</text>
 <path class="spur" d="M147.2,230.0 L233.6,230.0 M229.0,225.9 L233.6,230.0 L229.0,234.1" fill="none" stroke="#b3aef5" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
 <text class="wort" x="190.4" y="206.6" text-anchor="middle" font-size="12" font-weight="500" fill="#b3aef5">Einkäufe</text>
 <text class="wort" x="190.4" y="221.0" text-anchor="middle" font-size="12" font-weight="500" fill="#b3aef5">vom Bon</text>
@@ -92,8 +94,6 @@
 <rect x="741.3" y="198.5" width="63" height="63" rx="14.4" fill="none" stroke="#3d444d"/>
 <text x="772.8" y="284" text-anchor="middle" font-size="15" font-weight="600" fill="#e9c46a">Hus</text>
 <text x="772.8" y="303" text-anchor="middle" font-size="13" fill="#9198a1">Licht, Türen, Strom</text>
-<rect x="794.6" y="270.2" width="46.4" height="17.6" rx="8.8" fill="#0d1117" stroke="#3d444d"/>
-<text x="817.8" y="282.9" text-anchor="middle" font-size="11" fill="#9198a1">im Bau</text>
 <rect x="24" y="594" width="832" height="42" rx="12" fill="#151b23" stroke="#3d444d"/>
 <text x="440" y="620" text-anchor="middle" font-size="13.5" fill="#9198a1"><tspan font-weight="600" fill="#f0f6fc">Ein Gerüst für alle</tspan>  SvelteKit · OpenID Connect · Metriken · App auf dem Home-Bildschirm</text>
 </svg>

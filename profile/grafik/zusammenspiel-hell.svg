@@ -1,11 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 648" width="880" height="648" font-family="-apple-system,BlinkMacSystemFont,&quot;Segoe UI&quot;,Helvetica,Arial,sans-serif" role="img" aria-label="Wie Styr, Pleje, Vink, Hus und Kvit mit Home Assistant, Paperless-ngx und dem Monitoring zusammenarbeiten">
 <rect x="24" y="158" width="832" height="176" rx="18" fill="#f6f8fa" stroke="#d1d9e0"/>
-<rect x="24" y="20" width="159.4" height="62" rx="14" fill="#f6f8fa" stroke="#d1d9e0"/>
-<text x="103.7" y="47.0" text-anchor="middle" font-size="16" font-weight="600" fill="#1f2328">Paperless-ngx</text>
-<text x="103.7" y="66.0" text-anchor="middle" font-size="13" fill="#59636e">Post und Belege</text>
-<rect x="197.4" y="20" width="658.6" height="62" rx="14" fill="#f6f8fa" stroke="#d1d9e0"/>
-<text x="526.7" y="47.0" text-anchor="middle" font-size="16" font-weight="600" fill="#1f2328">Home Assistant</text>
-<text x="526.7" y="66.0" text-anchor="middle" font-size="13" fill="#59636e">Geräte, Zähler, Batterien, Wetter</text>
+<rect x="24" y="20" width="130" height="62" rx="14" fill="#f6f8fa" stroke="#d1d9e0"/>
+<text x="89.0" y="47.0" text-anchor="middle" font-size="16" font-weight="600" fill="#1f2328">Paperless-ngx</text>
+<text x="89.0" y="66.0" text-anchor="middle" font-size="13" fill="#59636e">Post und Belege</text>
+<rect x="168" y="20" width="688" height="62" rx="14" fill="#f6f8fa" stroke="#d1d9e0"/>
+<text x="512.0" y="47.0" text-anchor="middle" font-size="16" font-weight="600" fill="#1f2328">Home Assistant</text>
+<text x="512.0" y="66.0" text-anchor="middle" font-size="13" fill="#59636e">Geräte, Zähler, Batterien, Wetter</text>
 <rect x="24" y="510" width="832" height="62" rx="14" fill="#f6f8fa" stroke="#d1d9e0"/>
 <text x="440.0" y="537.0" text-anchor="middle" font-size="16" font-weight="600" fill="#1f2328">VictoriaMetrics + vmalert oder Prometheus</text>
 <text x="440.0" y="556.0" text-anchor="middle" font-size="13" fill="#59636e">speichert Messwerte und prüft Regeln</text>
@@ -37,6 +37,8 @@
 <path class="spur" d="M778.8,191.0 L778.8,87.0 M782.9,91.6 L778.8,87.0 L774.7,91.6" fill="none" stroke="#946900" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
 <text class="wort" x="758.8" y="124.3" text-anchor="end" font-size="12" font-weight="500" fill="#59636e">Geräte</text>
 <text class="wort" x="786.8" y="124.3" text-anchor="start" font-size="12" font-weight="500" fill="#946900">Schalten</text>
+<path class="spur" d="M131.2,191.0 L131.2,181.0 Q131.2,172.0 140.2,172.0 L167.0,172.0 Q176.0,172.0 176.0,163.0 L176.0,87.0 M180.1,91.6 L176.0,87.0 L171.9,91.6" fill="none" stroke="#4a42b0" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+<text class="wort" x="185.0" y="176.3" text-anchor="start" font-size="12" font-weight="500" fill="#4a42b0">Fristen</text>
 <path class="spur" d="M147.2,230.0 L233.6,230.0 M229.0,225.9 L233.6,230.0 L229.0,234.1" fill="none" stroke="#4a42b0" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
 <text class="wort" x="190.4" y="206.6" text-anchor="middle" font-size="12" font-weight="500" fill="#4a42b0">Einkäufe</text>
 <text class="wort" x="190.4" y="221.0" text-anchor="middle" font-size="12" font-weight="500" fill="#4a42b0">vom Bon</text>
@@ -87,8 +89,6 @@
 <image href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIiB3aWR0aD0iMTI4IiBoZWlnaHQ9IjEyOCI+CiAgPCEtLSBIdXMtU3ltYm9sIGFiZ2VydW5kZXQgZsO8ciBkYXMgUkVBRE1FLiBRdWVsbGU6IGRvY3MvYmlsZGVyL3N5bWJvbC1ydW5kLnN2ZyBpbSBSZXBvIGh1cy4gLS0+CiAgPHJlY3Qgd2lkdGg9IjEwMCIgaGVpZ2h0PSIxMDAiIHJ4PSIyMi41IiBmaWxsPSIjNDU1NDZBIi8+CiAgPHBhdGggZD0iTTQ1LjUgMTMuNUM0OC4zIDExLjMgNTEuNyAxMS4zIDU0LjUgMTMuNUw4OC41IDQxLjhDOTEuOCA0NC44IDkwLjMgNDkuNSA4NiA0OS41SDgyLjVWODAuNUM4Mi41IDg0LjggNzkuOCA4Ny41IDc1LjUgODcuNUgyNC41QzIwLjIgODcuNSAxNy41IDg0LjggMTcuNSA4MC41VjQ5LjVIMTRDOS43IDQ5LjUgOC4yIDQ0LjggMTEuNSA0MS44WiIgZmlsbD0iI0YzRURFMCIvPgogIDxyZWN0IHg9IjI1LjUiIHk9IjQzLjUiIHdpZHRoPSIyMS41IiBoZWlnaHQ9IjE2IiByeD0iMy4yIiBmaWxsPSIjNDU1NDZBIi8+CiAgPHJlY3QgeD0iNTMiIHk9IjQzLjUiIHdpZHRoPSIyMS41IiBoZWlnaHQ9IjE2IiByeD0iMy4yIiBmaWxsPSIjNDU1NDZBIi8+CiAgPHJlY3QgeD0iMjUuNSIgeT0iNjUuNSIgd2lkdGg9IjIxLjUiIGhlaWdodD0iMTQuNSIgcng9IjMuMiIgZmlsbD0iIzQ1NTQ2QSIvPgogIDxyZWN0IHg9IjUzIiB5PSI2NS41IiB3aWR0aD0iMjEuNSIgaGVpZ2h0PSIxNC41IiByeD0iMy4yIiBmaWxsPSIjNDU1NDZBIi8+CiAgPHJlY3QgeD0iNTUuMiIgeT0iNDUuNyIgd2lkdGg9IjE3LjEiIGhlaWdodD0iMTEuNiIgcng9IjEiIGZpbGw9IiNFOUM0NkEiLz4KPC9zdmc+Cg==" x="740.8" y="198" width="64" height="64"/>
 <text x="772.8" y="284" text-anchor="middle" font-size="15" font-weight="600" fill="#946900">Hus</text>
 <text x="772.8" y="303" text-anchor="middle" font-size="13" fill="#59636e">Licht, Türen, Strom</text>
-<rect x="794.6" y="270.2" width="46.4" height="17.6" rx="8.8" fill="#ffffff" stroke="#d1d9e0"/>
-<text x="817.8" y="282.9" text-anchor="middle" font-size="11" fill="#59636e">im Bau</text>
 <rect x="24" y="594" width="832" height="42" rx="12" fill="#f6f8fa" stroke="#d1d9e0"/>
 <text x="440" y="620" text-anchor="middle" font-size="13.5" fill="#59636e"><tspan font-weight="600" fill="#1f2328">Ein Gerüst für alle</tspan>  SvelteKit · OpenID Connect · Metriken · App auf dem Home-Bildschirm</text>
 </svg>
