@@ -1,0 +1,95 @@
+<svg class="b720" viewBox="0 0 720 610" aria-hidden="true">
+<rect x="0" y="210" width="720" height="118" rx="18" fill="var(--hell)"/>
+<rect x="0.5" y="0.5" width="131" height="83" rx="16" fill="var(--karte)" stroke="var(--linie)"/>
+<text x="66.0" y="70" text-anchor="middle" font-size="15" font-weight="600" fill="var(--tinte)">Paperless-ngx</text>
+<rect x="144.5" y="0.5" width="575" height="83" rx="16" fill="var(--karte)" stroke="var(--linie)"/>
+<text x="432.0" y="70" text-anchor="middle" font-size="15" font-weight="600" fill="var(--tinte)">Home Assistant</text>
+<rect x="0.5" y="546.5" width="719" height="63" rx="16" fill="var(--karte)" stroke="var(--linie)"/>
+<text x="360.0" y="593.0" text-anchor="middle" font-size="13" fill="var(--grau)">speichert Messwerte und prüft Regeln</text>
+<rect x="439.5" y="412.5" width="113" height="55" rx="16" fill="var(--karte)" stroke="var(--linie)"/>
+<text x="496.0" y="455.0" text-anchor="middle" font-size="13" fill="var(--grau)">bündelt Alarme</text>
+<text x="496" y="436" text-anchor="middle" font-size="15" font-weight="600" fill="var(--tinte)">Alertmanager</text>
+<svg class="victoriametrics" x="174" y="558.6" width="20" height="20" viewBox="0 0 48 48"><path d="M24.5475 0C10.3246.0265251 1.11379 3.06365 4.40623 6.10077c0 0 12.32997 11.23333 16.58217 14.84083.8131.6896 2.1728 1.1936 3.5191 1.2201h.1199c1.3463-.0265 2.706-.5305 3.5191-1.2201 4.2522-3.5942 16.5422-14.84083 16.5422-14.84083C48.0478 3.06365 38.8636.0265251 24.6674 0"/><path d="M28.1579 27.0159c-.8131.6896-2.1728 1.1936-3.5191 1.2201h-.12c-1.3463-.0265-2.7059-.5305-3.519-1.2201-2.9725-2.5067-13.35639-11.87-17.26201-15.3979v5.4112c0 .5968.22661 1.3793.6265 1.7506C7.00358 21.1936 17.2675 30.5437 20.9731 33.6737c.8132.6896 2.1728 1.1936 3.5191 1.2201h.12c1.3463-.0265 2.7059-.5305 3.519-1.2201 3.679-3.13 13.9429-12.4536 16.6089-14.8939.4132-.3713.6265-1.1538.6265-1.7506V11.618c-3.9323 3.5411-14.3162 12.931-17.2354 15.3979h.0267Z"/><path d="M28.1579 39.748c-.8131.6897-2.1728 1.1937-3.5191 1.2202h-.12c-1.3463-.0265-2.7059-.5305-3.519-1.2202-2.9725-2.4933-13.35639-11.8567-17.26201-15.3978v5.4111c0 .5969.22661 1.3793.6265 1.7507C7.00358 33.9258 17.2675 43.2759 20.9731 46.4058c.8132.6897 2.1728 1.1937 3.5191 1.2202h.12c1.3463-.0265 2.7059-.5305 3.519-1.2202 3.679-3.1299 13.9429-12.4535 16.6089-14.8938.4132-.3714.6265-1.1538.6265-1.7507v-5.4111c-3.9323 3.5411-14.3162 12.931-17.2354 15.3978h.0267Z"/></svg>
+<text x="290.5" y="574" text-anchor="middle" font-size="15" font-weight="600" fill="var(--tinte)">VictoriaMetrics + vmalert</text>
+<text x="407" y="574" text-anchor="middle" font-size="15" fill="var(--grau)">oder</text>
+<svg class="prometheus" x="435" y="558.6" width="20" height="20" viewBox="-3.94 -1.44 438.62 432.87"><path fill="#E75225" d="M215.926 7.068c115.684.024 210.638 93.784 210.493 207.844-.148 115.793-94.713 208.252-212.912 208.169C97.95 423 4.52 329.143 4.601 213.221 4.68 99.867 99.833 7.044 215.926 7.068zm-63.947 73.001c2.652 12.978.076 25.082-3.846 36.988-2.716 8.244-6.47 16.183-8.711 24.539-3.694 13.769-7.885 27.619-9.422 41.701-2.21 20.25 5.795 38.086 19.493 55.822L86.527 225.94c.11 1.978-.007 2.727.21 3.361 5.968 17.43 16.471 32.115 28.243 45.957 1.246 1.465 4.082 2.217 6.182 2.221 62.782.115 125.565.109 188.347.028 1.948-.003 4.546-.369 5.741-1.618 13.456-14.063 23.746-30.079 30.179-50.257l-66.658 12.976c4.397-8.567 9.417-16.1 12.302-24.377 9.869-28.315 5.779-55.69-8.387-81.509-11.368-20.72-21.854-41.349-16.183-66.32-12.005 11.786-16.615 26.79-19.541 42.253-2.882 15.23-4.58 30.684-6.811 46.136-.317-.467-.728-.811-.792-1.212-.258-1.621-.499-3.255-.587-4.893-1.355-25.31-6.328-49.696-16.823-72.987-6.178-13.71-12.99-27.727-6.622-44.081-4.31 2.259-8.205 4.505-10.997 7.711-8.333 9.569-11.779 21.062-12.666 33.645-.757 10.75-1.796 21.552-3.801 32.123-2.107 11.109-5.448 21.998-12.956 32.209-3.033-21.81-3.37-43.38-22.928-57.237zm161.877 216.523H116.942v34.007h196.914v-34.007zm-157.871 51.575c-.163 28.317 28.851 49.414 64.709 47.883 29.716-1.269 56.016-24.51 53.755-47.883H155.985z"/></svg>
+<text x="504.5" y="574" text-anchor="middle" font-size="15" font-weight="600" fill="var(--tinte)">Prometheus</text>
+<path class="spur" d="M64.0,90.0 L64.0,227.0 M59.9,222.4 L64.0,227.0 L68.1,222.4" fill="none" stroke="var(--pfeil)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="spur" d="M76.0,227.0 L76.0,90.0 M80.1,94.6 L76.0,90.0 L71.9,94.6" fill="none" stroke="var(--kvit)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+<text class="wort" x="56.0" y="199.7" text-anchor="end" font-size="13" font-weight="500" fill="var(--grau)">Belege</text>
+<text class="wort" x="84.0" y="114.9" text-anchor="start" font-size="13" font-weight="500" fill="var(--kvit)">Betrag,</text>
+<text class="wort" x="84.0" y="130.5" text-anchor="start" font-size="13" font-weight="500" fill="var(--kvit)">Frist</text>
+<path class="spur" d="M206.0,90.0 L206.0,227.0 M201.9,222.4 L206.0,227.0 L210.1,222.4" fill="none" stroke="var(--pfeil)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="spur" d="M218.0,227.0 L218.0,90.0 M222.1,94.6 L218.0,90.0 L213.9,94.6" fill="none" stroke="var(--styr)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+<text class="wort" x="198.0" y="199.7" text-anchor="end" font-size="13" font-weight="500" fill="var(--grau)">Änderungen</text>
+<text class="wort" x="226.0" y="114.9" text-anchor="start" font-size="13" font-weight="500" fill="var(--styr)">Liste,</text>
+<text class="wort" x="226.0" y="130.5" text-anchor="start" font-size="13" font-weight="500" fill="var(--styr)">Essensplan</text>
+<path class="spur" d="M348.0,90.0 L348.0,227.0 M343.9,222.4 L348.0,227.0 L352.1,222.4" fill="none" stroke="var(--pfeil)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="spur" d="M360.0,227.0 L360.0,90.0 M364.1,94.6 L360.0,90.0 L355.9,94.6" fill="none" stroke="var(--pleje)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+<text class="wort" x="340.0" y="191.9" text-anchor="end" font-size="13" font-weight="500" fill="var(--grau)">Zähler,</text>
+<text class="wort" x="340.0" y="207.5" text-anchor="end" font-size="13" font-weight="500" fill="var(--grau)">Batterien</text>
+<text class="wort" x="368.0" y="122.7" text-anchor="start" font-size="13" font-weight="500" fill="var(--pleje)">Aufgaben</text>
+<path class="spur" d="M490.0,90.0 L490.0,227.0 M485.9,222.4 L490.0,227.0 L494.1,222.4" fill="none" stroke="var(--pfeil)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="spur" d="M502.0,227.0 L502.0,90.0 M506.1,94.6 L502.0,90.0 L497.9,94.6" fill="none" stroke="var(--vink)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+<text class="wort" x="482.0" y="191.9" text-anchor="end" font-size="13" font-weight="500" fill="var(--grau)">Alarme aus</text>
+<text class="wort" x="482.0" y="207.5" text-anchor="end" font-size="13" font-weight="500" fill="var(--grau)">dem Haus</text>
+<text class="wort" x="510.0" y="114.9" text-anchor="start" font-size="13" font-weight="500" fill="var(--vink)">alle</text>
+<text class="wort" x="510.0" y="130.5" text-anchor="start" font-size="13" font-weight="500" fill="var(--vink)">Alarme</text>
+<path class="spur" d="M632.0,90.0 L632.0,227.0 M627.9,222.4 L632.0,227.0 L636.1,222.4" fill="none" stroke="var(--pfeil)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="spur" d="M644.0,227.0 L644.0,90.0 M648.1,94.6 L644.0,90.0 L639.9,94.6" fill="none" stroke="var(--hus)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+<text class="wort" x="624.0" y="199.7" text-anchor="end" font-size="13" font-weight="500" fill="var(--grau)">Geräte</text>
+<text class="wort" x="652.0" y="122.7" text-anchor="start" font-size="13" font-weight="500" fill="var(--hus)">Schalten</text>
+<path class="spur" d="M90.0,227.0 L90.0,157.0 Q90.0,148.0 99.0,148.0 L151.0,148.0 Q160.0,148.0 160.0,139.0 L160.0,90.0 M164.1,94.6 L160.0,90.0 L155.9,94.6" fill="none" stroke="var(--kvit)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+<text class="wort" x="125.0" y="166.4" text-anchor="middle" font-size="13" font-weight="500" fill="var(--kvit)">Fristen</text>
+<path class="spur" d="M101.0,258.0 L181.0,258.0 M176.4,253.9 L181.0,258.0 L176.4,262.1" fill="none" stroke="var(--kvit)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+<text class="wort" x="141.0" y="233.4" text-anchor="middle" font-size="13" font-weight="500" fill="var(--kvit)">Einkäufe</text>
+<text class="wort" x="141.0" y="249.0" text-anchor="middle" font-size="13" font-weight="500" fill="var(--kvit)">vom Bon</text>
+<path class="spur" d="M243.0,252.0 L323.0,252.0 M318.4,247.9 L323.0,252.0 L318.4,256.1" fill="none" stroke="var(--styr)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="spur" d="M323.0,264.0 L243.0,264.0 M247.6,268.1 L243.0,264.0 L247.6,259.9" fill="none" stroke="var(--pleje)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+<text class="wort" x="283.0" y="227.4" text-anchor="middle" font-size="13" font-weight="500" fill="var(--styr)">Vorrat an</text>
+<text class="wort" x="283.0" y="243.0" text-anchor="middle" font-size="13" font-weight="500" fill="var(--styr)">Batterien</text>
+<text class="wort" x="283.0" y="282.4" text-anchor="middle" font-size="13" font-weight="500" fill="var(--pleje)">Verbrauchtes,</text>
+<text class="wort" x="283.0" y="298.0" text-anchor="middle" font-size="13" font-weight="500" fill="var(--pleje)">Fehlendes</text>
+<path class="spur" d="M385.0,252.0 L465.0,252.0 M460.4,247.9 L465.0,252.0 L460.4,256.1" fill="none" stroke="var(--pleje)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="spur" d="M465.0,264.0 L385.0,264.0 M389.6,268.1 L385.0,264.0 L389.6,259.9" fill="none" stroke="var(--vink)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+<text class="wort" x="425.0" y="227.4" text-anchor="middle" font-size="13" font-weight="500" fill="var(--pleje)">Überfälliges,</text>
+<text class="wort" x="425.0" y="243.0" text-anchor="middle" font-size="13" font-weight="500" fill="var(--pleje)">Batterien</text>
+<text class="wort" x="425.0" y="282.4" text-anchor="middle" font-size="13" font-weight="500" fill="var(--vink)">Erledigtes,</text>
+<text class="wort" x="425.0" y="298.0" text-anchor="middle" font-size="13" font-weight="500" fill="var(--vink)">Fehlendes</text>
+<defs><linearGradient id="alle-720" gradientUnits="userSpaceOnUse" x1="133.5" x2="148.5" y1="0" y2="0"><stop offset="0.1" stop-color="var(--kvit)"/><stop offset="0.3" stop-color="var(--styr)"/><stop offset="0.5" stop-color="var(--pleje)"/><stop offset="0.7" stop-color="var(--vink)"/><stop offset="0.9" stop-color="var(--hus)"/></linearGradient></defs>
+<path class="spur" d="M135.0,334.0 L135.0,533.0" fill="none" stroke="var(--kvit)" stroke-width="1.5" stroke-linecap="round"/>
+<path class="spur" d="M138.0,334.0 L138.0,536.0" fill="none" stroke="var(--styr)" stroke-width="1.5" stroke-linecap="round"/>
+<path class="spur" d="M141.0,334.0 L141.0,539.0" fill="none" stroke="var(--pleje)" stroke-width="1.5" stroke-linecap="round"/>
+<path class="spur" d="M144.0,334.0 L144.0,536.0" fill="none" stroke="var(--vink)" stroke-width="1.5" stroke-linecap="round"/>
+<path class="spur" d="M147.0,334.0 L147.0,533.0" fill="none" stroke="var(--hus)" stroke-width="1.5" stroke-linecap="round"/>
+<path class="spur" d="M131.3,530.3 L141.0,540.0 L150.7,530.3" fill="none" stroke="url(#alle-720)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+<text class="wort" x="157.0" y="516.7" text-anchor="start" font-size="13" font-weight="500" fill="var(--tinte)">Metriken von allen</text>
+<path class="spur" d="M354.0,540.0 L354.0,316.0 M358.1,320.6 L354.0,316.0 L349.9,320.6" fill="none" stroke="var(--pfeil)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+<text class="wort" x="362.0" y="508.9" text-anchor="start" font-size="13" font-weight="500" fill="var(--grau)">alte</text>
+<text class="wort" x="362.0" y="524.5" text-anchor="start" font-size="13" font-weight="500" fill="var(--grau)">Zählerstände</text>
+<path class="spur" d="M638.0,540.0 L638.0,316.0 M642.1,320.6 L638.0,316.0 L633.9,320.6" fill="none" stroke="var(--pfeil)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+<text class="wort" x="646.0" y="508.9" text-anchor="start" font-size="13" font-weight="500" fill="var(--grau)">Strom-</text>
+<text class="wort" x="646.0" y="524.5" text-anchor="start" font-size="13" font-weight="500" fill="var(--grau)">kurven</text>
+<path class="spur" d="M567.0,540.0 L567.0,270.0 Q567.0,258.0 555.0,258.0 L527.0,258.0 M531.6,262.1 L527.0,258.0 L531.6,253.9" fill="none" stroke="var(--pfeil)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+<text class="wort" x="575.0" y="516.7" text-anchor="start" font-size="13" font-weight="500" fill="var(--grau)">Kurven</text>
+<path class="spur" d="M496.0,540.0 L496.0,474.0 M500.1,478.6 L496.0,474.0 L491.9,478.6" fill="none" stroke="var(--pfeil)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+<text class="wort" x="504.0" y="516.7" text-anchor="start" font-size="13" font-weight="500" fill="var(--grau)">Alarme</text>
+<path class="spur" d="M490.0,316.0 L490.0,406.0 M485.9,401.4 L490.0,406.0 L494.1,401.4" fill="none" stroke="var(--vink)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="spur" d="M502.0,406.0 L502.0,316.0 M506.1,320.6 L502.0,316.0 L497.9,320.6" fill="none" stroke="var(--pfeil)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+<text class="wort" x="482.0" y="364.9" text-anchor="end" font-size="13" font-weight="500" fill="var(--vink)">Stumm-</text>
+<text class="wort" x="482.0" y="380.5" text-anchor="end" font-size="13" font-weight="500" fill="var(--vink)">schalten</text>
+<text class="wort" x="510.0" y="372.7" text-anchor="start" font-size="13" font-weight="500" fill="var(--grau)">Alarme</text>
+<image href="/grafik/kvit-rund.svg" x="46" y="234" width="48" height="48"/>
+<text x="70" y="304" text-anchor="middle" font-size="16" font-weight="600" fill="var(--kvit)">Kvit</text>
+<image href="/grafik/styr-rund.svg" x="188" y="234" width="48" height="48"/>
+<text x="212" y="304" text-anchor="middle" font-size="16" font-weight="600" fill="var(--styr)">Styr</text>
+<image href="/grafik/pleje-rund.svg" x="330" y="234" width="48" height="48"/>
+<text x="354" y="304" text-anchor="middle" font-size="16" font-weight="600" fill="var(--pleje)">Pleje</text>
+<image href="/grafik/vink-rund.svg" x="472" y="234" width="48" height="48"/>
+<text x="496" y="304" text-anchor="middle" font-size="16" font-weight="600" fill="var(--vink)">Vink</text>
+<image href="/grafik/hus-rund.svg" x="614" y="234" width="48" height="48"/>
+<text x="638" y="304" text-anchor="middle" font-size="16" font-weight="600" fill="var(--hus)">Hus</text>
+<clipPath id="rund-paperless-ngx-alle-720"><rect x="48" y="14" width="36" height="36" rx="8.1"/></clipPath><image href="/grafik/paperless-ngx.png" x="48" y="14" width="36" height="36" clip-path="url(#rund-paperless-ngx-alle-720)"/>
+<rect class="rand" x="48.5" y="14.5" width="35" height="35" rx="8.1" fill="none"/>
+<clipPath id="rund-home-assistant-alle-720"><rect x="414" y="14" width="36" height="36" rx="8.1"/></clipPath><image href="/grafik/home-assistant.png" x="414" y="14" width="36" height="36" clip-path="url(#rund-home-assistant-alle-720)"/>
+</svg>

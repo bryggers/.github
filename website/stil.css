@@ -752,6 +752,58 @@ article button {
   padding: 10px 0;
   font-size: 16px;
 }
+/* Das Schaubild unter „Wer wem was schickt“. Die Farben der Apps wie auf GitHub, aus dem Styleguide. */
+.schaubild {
+  --pfeil: #7d8798;
+  --kvit: #4a42b0;
+  --styr: #0b6274;
+  --pleje: #6e3b7e;
+  --vink: #a3170f;
+  --hus: #946900;
+  container-type: inline-size;
+  margin: 24px 0 34px;
+}
+.schaubild > svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.schaubild .victoriametrics {
+  fill: #000;
+}
+.schaubild .b720 {
+  display: none;
+}
+.schaubild .b360 {
+  max-width: 420px;
+  margin-inline: auto;
+}
+.schaubild .rand {
+  stroke: var(--linie);
+}
+@container (min-width: 620px) {
+  .schaubild .b720 {
+    display: block;
+  }
+  .schaubild .b360 {
+    display: none;
+  }
+}
+@media (prefers-color-scheme: dark) {
+  .schaubild {
+    --kvit: #b3aef5;
+    --styr: #6ccfdd;
+    --pleje: #c49ad6;
+    --vink: #ff6961;
+    --hus: #e9c46a;
+  }
+  .schaubild .rand {
+    stroke: none;
+  }
+  .schaubild .victoriametrics {
+    fill: #fff;
+  }
+}
 /* Wörter und Portnummern bleiben ganz. Passt es dann nicht, rollt die Tabelle seitlich. */
 .tabelle {
   overflow: auto;

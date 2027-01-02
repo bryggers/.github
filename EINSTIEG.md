@@ -145,6 +145,13 @@ Hus liest das über die Integration von Pleje in Home Assistant.
 - **Im Keller steht Wasser.** Vink weckt euch dann auch in der Nachtruhe, und eine
   Automation macht das Licht im Flur an.
 
+### Wer wem was schickt
+
+Ein Pfeil zeigt, wohin die Daten gehen, und hat die Farbe der App, von der sie
+kommen. Grau kommt von den anderen Programmen.
+
+[Zum Schaubild](https://github.com/bryggers#wie-sie-zusammenarbeiten)
+
 ## Wenn etwas schiefgeht
 
 - **Die andere App fehlt unter „Gefunden“.** Prüfe zuerst, ob beide Apps laufen

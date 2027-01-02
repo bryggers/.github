@@ -1,0 +1,87 @@
+<svg class="b360" viewBox="3.5 11.5 353 677" aria-hidden="true">
+<rect x="128" y="12" width="98" height="676" rx="16" fill="var(--hell)"/>
+<rect x="4" y="12" width="34" height="104" rx="11" fill="var(--karte)" stroke="var(--linie)"/>
+<text transform="translate(25.5 64.0) rotate(-90)" text-anchor="middle" font-size="13" font-weight="600" fill="var(--tinte)">Paperless-ngx</text>
+<rect x="4" y="124" width="34" height="564" rx="11" fill="var(--karte)" stroke="var(--linie)"/>
+<text transform="translate(25.5 406.0) rotate(-90)" text-anchor="middle" font-size="13" font-weight="600" fill="var(--tinte)">Home Assistant</text>
+<rect x="318" y="12" width="38" height="676" rx="11" fill="var(--karte)" stroke="var(--linie)"/>
+<text transform="translate(334.5 350.0) rotate(-90)" text-anchor="middle" font-size="13" font-weight="600" fill="var(--tinte)">VictoriaMetrics + vmalert</text>
+<text transform="translate(349 350.0) rotate(-90)" text-anchor="middle" font-size="11.5" fill="var(--grau)">oder Prometheus</text>
+<rect x="280" y="431" width="26" height="100" rx="9" fill="var(--karte)" stroke="var(--linie)"/>
+<text transform="translate(297 481) rotate(-90)" text-anchor="middle" font-size="12" font-weight="600" fill="var(--tinte)">Alertmanager</text>
+<path class="spur" d="M43.0,52.5 L144.0,52.5 M139.6,48.5 L144.0,52.5 L139.6,56.5" fill="none" stroke="var(--pfeil)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="spur" d="M144.0,63.5 L43.0,63.5 M47.4,67.5 L43.0,63.5 L47.4,59.5" fill="none" stroke="var(--kvit)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+<text class="wort" x="83.0" y="44.5" text-anchor="middle" font-size="13" font-weight="500" fill="var(--grau)">Belege</text>
+<text class="wort" x="83.0" y="80.9" text-anchor="middle" font-size="13" font-weight="500" fill="var(--kvit)">Betrag,</text>
+<text class="wort" x="83.0" y="96.5" text-anchor="middle" font-size="13" font-weight="500" fill="var(--kvit)">Frist</text>
+<path class="spur" d="M43.0,193.5 L144.0,193.5 M139.6,189.5 L144.0,193.5 L139.6,197.5" fill="none" stroke="var(--pfeil)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="spur" d="M144.0,204.5 L43.0,204.5 M47.4,208.5 L43.0,204.5 L47.4,200.5" fill="none" stroke="var(--styr)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+<text class="wort" x="83.0" y="185.5" text-anchor="middle" font-size="13" font-weight="500" fill="var(--grau)">Änderungen</text>
+<text class="wort" x="83.0" y="221.9" text-anchor="middle" font-size="13" font-weight="500" fill="var(--styr)">Liste,</text>
+<text class="wort" x="83.0" y="237.5" text-anchor="middle" font-size="13" font-weight="500" fill="var(--styr)">Essensplan</text>
+<path class="spur" d="M43.0,334.5 L144.0,334.5 M139.6,330.5 L144.0,334.5 L139.6,338.5" fill="none" stroke="var(--pfeil)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="spur" d="M144.0,345.5 L43.0,345.5 M47.4,349.5 L43.0,345.5 L47.4,341.5" fill="none" stroke="var(--pleje)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+<text class="wort" x="83.0" y="310.9" text-anchor="middle" font-size="13" font-weight="500" fill="var(--grau)">Zähler,</text>
+<text class="wort" x="83.0" y="326.5" text-anchor="middle" font-size="13" font-weight="500" fill="var(--grau)">Batterien</text>
+<text class="wort" x="83.0" y="362.9" text-anchor="middle" font-size="13" font-weight="500" fill="var(--pleje)">Aufgaben</text>
+<path class="spur" d="M43.0,475.5 L144.0,475.5 M139.6,471.5 L144.0,475.5 L139.6,479.5" fill="none" stroke="var(--pfeil)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="spur" d="M144.0,486.5 L43.0,486.5 M47.4,490.5 L43.0,486.5 L47.4,482.5" fill="none" stroke="var(--vink)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+<text class="wort" x="83.0" y="451.9" text-anchor="middle" font-size="13" font-weight="500" fill="var(--grau)">Alarme aus</text>
+<text class="wort" x="83.0" y="467.5" text-anchor="middle" font-size="13" font-weight="500" fill="var(--grau)">dem Haus</text>
+<text class="wort" x="83.0" y="503.9" text-anchor="middle" font-size="13" font-weight="500" fill="var(--vink)">alle</text>
+<text class="wort" x="83.0" y="519.5" text-anchor="middle" font-size="13" font-weight="500" fill="var(--vink)">Alarme</text>
+<path class="spur" d="M43.0,616.5 L144.0,616.5 M139.6,612.5 L144.0,616.5 L139.6,620.5" fill="none" stroke="var(--pfeil)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="spur" d="M144.0,627.5 L43.0,627.5 M47.4,631.5 L43.0,627.5 L47.4,623.5" fill="none" stroke="var(--hus)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+<text class="wort" x="83.0" y="608.5" text-anchor="middle" font-size="13" font-weight="500" fill="var(--grau)">Geräte</text>
+<text class="wort" x="83.0" y="644.9" text-anchor="middle" font-size="13" font-weight="500" fill="var(--hus)">Schalten</text>
+<path class="spur" d="M144.0,78.0 L131.0,78.0 Q122.0,78.0 122.0,87.0 L122.0,127.0 Q122.0,136.0 113.0,136.0 L43.0,136.0 M47.4,140.0 L43.0,136.0 L47.4,132.0" fill="none" stroke="var(--kvit)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+<text class="wort" x="83.0" y="153.4" text-anchor="middle" font-size="13" font-weight="500" fill="var(--kvit)">Fristen</text>
+<path class="spur" d="M177.0,109.0 L177.0,166.0 M173.0,161.6 L177.0,166.0 L181.0,161.6" fill="none" stroke="var(--kvit)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+<text class="wort" x="185.0" y="134.4" text-anchor="start" font-size="13" font-weight="500" fill="var(--kvit)">Einkäufe</text>
+<text class="wort" x="185.0" y="150.0" text-anchor="start" font-size="13" font-weight="500" fill="var(--kvit)">vom Bon</text>
+<path class="spur" d="M171.5,250.0 L171.5,307.0 M167.5,302.6 L171.5,307.0 L175.5,302.6" fill="none" stroke="var(--styr)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="spur" d="M182.5,307.0 L182.5,250.0 M186.5,254.4 L182.5,250.0 L178.5,254.4" fill="none" stroke="var(--pleje)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+<text class="wort" x="163.5" y="275.4" text-anchor="end" font-size="13" font-weight="500" fill="var(--styr)">Vorrat an</text>
+<text class="wort" x="163.5" y="291.0" text-anchor="end" font-size="13" font-weight="500" fill="var(--styr)">Batterien</text>
+<text class="wort" x="190.5" y="275.4" text-anchor="start" font-size="13" font-weight="500" fill="var(--pleje)">Verbrauchtes,</text>
+<text class="wort" x="190.5" y="291.0" text-anchor="start" font-size="13" font-weight="500" fill="var(--pleje)">Fehlendes</text>
+<path class="spur" d="M171.5,391.0 L171.5,448.0 M167.5,443.6 L171.5,448.0 L175.5,443.6" fill="none" stroke="var(--pleje)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="spur" d="M182.5,448.0 L182.5,391.0 M186.5,395.4 L182.5,391.0 L178.5,395.4" fill="none" stroke="var(--vink)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+<text class="wort" x="163.5" y="416.4" text-anchor="end" font-size="13" font-weight="500" fill="var(--pleje)">Überfälliges,</text>
+<text class="wort" x="163.5" y="432.0" text-anchor="end" font-size="13" font-weight="500" fill="var(--pleje)">Batterien</text>
+<text class="wort" x="190.5" y="416.4" text-anchor="start" font-size="13" font-weight="500" fill="var(--vink)">Erledigtes,</text>
+<text class="wort" x="190.5" y="432.0" text-anchor="start" font-size="13" font-weight="500" fill="var(--vink)">Fehlendes</text>
+<defs><linearGradient id="alle-360" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="96.5" y2="111.5"><stop offset="0.1" stop-color="var(--kvit)"/><stop offset="0.3" stop-color="var(--styr)"/><stop offset="0.5" stop-color="var(--pleje)"/><stop offset="0.7" stop-color="var(--vink)"/><stop offset="0.9" stop-color="var(--hus)"/></linearGradient></defs>
+<path class="spur" d="M231.0,98.0 L306.0,98.0" fill="none" stroke="var(--kvit)" stroke-width="1.5" stroke-linecap="round"/>
+<path class="spur" d="M231.0,101.0 L309.0,101.0" fill="none" stroke="var(--styr)" stroke-width="1.5" stroke-linecap="round"/>
+<path class="spur" d="M231.0,104.0 L312.0,104.0" fill="none" stroke="var(--pleje)" stroke-width="1.5" stroke-linecap="round"/>
+<path class="spur" d="M231.0,107.0 L309.0,107.0" fill="none" stroke="var(--vink)" stroke-width="1.5" stroke-linecap="round"/>
+<path class="spur" d="M231.0,110.0 L306.0,110.0" fill="none" stroke="var(--hus)" stroke-width="1.5" stroke-linecap="round"/>
+<path class="spur" d="M303.8,94.8 L313.0,104.0 L303.8,113.2" fill="none" stroke="url(#alle-360)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+<text class="wort" x="271.0" y="74.4" text-anchor="middle" font-size="13" font-weight="500" fill="var(--tinte)">Metriken</text>
+<text class="wort" x="271.0" y="90.0" text-anchor="middle" font-size="13" font-weight="500" fill="var(--tinte)">von allen</text>
+<path class="spur" d="M313.0,340.0 L210.0,340.0 M214.4,344.0 L210.0,340.0 L214.4,336.0" fill="none" stroke="var(--pfeil)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+<text class="wort" x="271.0" y="316.4" text-anchor="middle" font-size="13" font-weight="500" fill="var(--grau)">alte</text>
+<text class="wort" x="271.0" y="332.0" text-anchor="middle" font-size="13" font-weight="500" fill="var(--grau)">Zählerstände</text>
+<path class="spur" d="M313.0,622.0 L210.0,622.0 M214.4,626.0 L210.0,622.0 L214.4,618.0" fill="none" stroke="var(--pfeil)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+<text class="wort" x="271.0" y="614.0" text-anchor="middle" font-size="13" font-weight="500" fill="var(--grau)">Stromkurven</text>
+<path class="spur" d="M313.0,411.0 L300.0,411.0 Q293.0,411.0 293.0,418.0 L293.0,426.0 M289.0,421.6 L293.0,426.0 L297.0,421.6" fill="none" stroke="var(--pfeil)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+<text class="wort" x="291.0" y="403.0" text-anchor="middle" font-size="13" font-weight="500" fill="var(--grau)">Alarme</text>
+<path class="spur" d="M275.0,475.5 L210.0,475.5 M214.4,479.5 L210.0,475.5 L214.4,471.5" fill="none" stroke="var(--pfeil)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="spur" d="M210.0,486.5 L275.0,486.5 M270.6,482.5 L275.0,486.5 L270.6,490.5" fill="none" stroke="var(--vink)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+<text class="wort" x="242.5" y="467.5" text-anchor="middle" font-size="13" font-weight="500" fill="var(--grau)">Alarme</text>
+<text class="wort" x="242.5" y="503.9" text-anchor="middle" font-size="13" font-weight="500" fill="var(--vink)">Stumm-</text>
+<text class="wort" x="242.5" y="519.5" text-anchor="middle" font-size="13" font-weight="500" fill="var(--vink)">schalten</text>
+<path class="spur" d="M313.0,561.0 L189.0,561.0 Q177.0,561.0 177.0,549.0 L177.0,533.0 M181.0,537.4 L177.0,533.0 L173.0,537.4" fill="none" stroke="var(--pfeil)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+<text class="wort" x="271.0" y="553.0" text-anchor="middle" font-size="13" font-weight="500" fill="var(--grau)">Kurven</text>
+<image href="/grafik/kvit-rund.svg" x="151" y="32" width="52" height="52"/>
+<text x="177" y="101" text-anchor="middle" font-size="14" font-weight="600" fill="var(--kvit)">Kvit</text>
+<image href="/grafik/styr-rund.svg" x="151" y="173" width="52" height="52"/>
+<text x="177" y="242" text-anchor="middle" font-size="14" font-weight="600" fill="var(--styr)">Styr</text>
+<image href="/grafik/pleje-rund.svg" x="151" y="314" width="52" height="52"/>
+<text x="177" y="383" text-anchor="middle" font-size="14" font-weight="600" fill="var(--pleje)">Pleje</text>
+<image href="/grafik/vink-rund.svg" x="151" y="455" width="52" height="52"/>
+<text x="177" y="524" text-anchor="middle" font-size="14" font-weight="600" fill="var(--vink)">Vink</text>
+<image href="/grafik/hus-rund.svg" x="151" y="596" width="52" height="52"/>
+<text x="177" y="665" text-anchor="middle" font-size="14" font-weight="600" fill="var(--hus)">Hus</text>
+</svg>

@@ -1,8 +1,8 @@
-Fremde App-Icons auf brygge.rs und docs.brygge.rs
+Fremde App-Icons und Logos auf brygge.rs und docs.brygge.rs
 
-Home Assistant und Paperless-ngx sind eigene Projekte und gehören nicht zu Bryggers.
-Ihre App-Icons zeigen hier nur, wo die Apps mit ihnen zusammenarbeiten. Die AGPL dieser
-Website gilt für sie nicht.
+Home Assistant, Paperless-ngx, VictoriaMetrics und Prometheus sind eigene Projekte und
+gehören nicht zu Bryggers. Ihre Zeichen zeigen hier nur, wo die Apps mit ihnen
+zusammenarbeiten. Die AGPL dieser Website gilt für sie nicht.
 
 home-assistant.png
   Quelle: https://github.com/home-assistant/iOS, icons/release.png, nur verkleinert
@@ -13,3 +13,13 @@ home-assistant.png
 paperless-ngx.png
   Quelle: https://github.com/paperless-ngx/paperless-ngx, src-ui/src/apple-touch-icon.png, unverändert
   Lizenz: GPL-3.0, Text in GPL.txt
+
+victoriametrics.svg
+  Quelle: https://github.com/VictoriaMetrics/VictoriaMetrics, app/vmui/packages/vmui/assets/favicon.svg, unverändert,
+  auf dunklem Grund weiß
+  Lizenz: Apache-2.0, Text in APACHE.txt
+  Regeln für das Logo: https://github.com/VictoriaMetrics/VictoriaMetrics#victoriametrics-logo
+
+prometheus.svg
+  Quelle: https://github.com/cncf/artwork, projects/prometheus/icon/color/prometheus-icon-color.svg, unverändert
+  Das Logo ist eine Marke der Linux Foundation, https://www.linuxfoundation.org/trademark-usage/

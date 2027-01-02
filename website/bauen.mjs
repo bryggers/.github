@@ -21,6 +21,7 @@ const esc = (s) =>
   s.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
 const text = (s) =>
   s
+    .replace(/<figure class="schaubild"[\s\S]*?<\/figure>/g, ' ')
     .replace(/<div class="weg" role="img" aria-label="([^"]+)">.*?<\/div>/g, ' ($1) ')
     .replaceAll('<wbr>', '')
     .replace(/<[^>]*>/g, ' ')
@@ -319,6 +320,15 @@ for (const b of beispiele) {
   const stelle = `<h3 id="${slug(b.titel)}">${b.titel}</h3>`;
   assert(zusammenspiel.html.includes(stelle), 'Unter „Wie die Apps zusammenarbeiten“ fehlt „' + b.titel + '“');
   zusammenspiel.html = zusammenspiel.html.replace(stelle, () => stelle + wegbild(b));
+}
+// Auf GitHub führt ein Link zum Schaubild, hier steht es selbst. Die Beschreibung für Vorleser kommt aus dem Profil.
+// Gezeichnet sind beide Fassungen schon, stil.css zeigt die, die in die Spalte passt.
+{
+  const stelle = /<p><a href="[^"]*">Zum Schaubild<\/a><\/p>/;
+  assert(stelle.test(zusammenspiel.html), 'Der Link „Zum Schaubild“ fehlt');
+  const [, beschreibung] = lesen('../profile/README.md').match(/zusammenspiel-hell\.svg[^>]*? alt="([^"]+)"/);
+  const bilder = ['breit', 'schmal'].map((n) => lesen(`schaubild-${n}.svg`).trim()).join('');
+  zusammenspiel.html = zusammenspiel.html.replace(stelle, () => `<figure class="schaubild" role="img" aria-label="${beschreibung}">${bilder}</figure>`);
 }
 function kopf(doku) {
   return `<a class="skip" href="#inhalt">Zum Inhalt</a><header><div class="breite">
